@@ -30,11 +30,27 @@ converted points below the menu bar or `NSScreen.safeAreaInsets.top`, whichever
 is larger. The panel is created on macOS only; the Windows code path is
 unchanged.
 
+The content view now overrides `hitTest:` with a rounded island-body region:
+points inside the visible pill/card go to the webview (so hover can expand the
+island); transparent padding returns `nil`. **仅靠 `hitTest:` 不够**——macOS 的
+`NSWindow` 在 content view 返回 `nil` 后仍会消费这次点击，下层应用收不到，
+所以必须同时改 panel 的 `ignoresMouseEvents`。这一点很容易反复踩。
+
+现在用 listen-only 的 HID `CGEventTap`（`MouseMoved` + 左右键 down/up）做事件驱动
+进出判定：指针在岛体内则 `ignoresMouseEvents=false`，出去立即改 `true`；没有定时器。
+早期版本的 25 ms 主线程轮询已移除（空闲 10 秒 %CPU 中位数 1.40 -> 0.90，
+见 `docs/macos-verification.md`）。没有采用建议的 150–200 ms 退出延迟：那会让
+“刚移出就点下层”的前 150–200 ms 仍被岛吞掉，与竞态验收冲突；这里选择立即切换。
+命中区域从当前 panel 尺寸推导，自动跟随 260x56 pt 收起态和 380x260 pt blocking 态。
+`set_click_through(true)` 仍是全窗强制穿透开关，产品 UI 尚未接。
+
 Measured results, commands and screenshots are in `docs/macos-verification.md`:
 transparency, always-on-top over fullscreen Safari, no focus steal on launch or
-button click, reversible click-through, and top-centre positioning. Notch
-avoidance is implemented but unverified on this display (`safeAreaInsets.top =
-0`); a second ordinary Space was unavailable.
+button click, the three body/padding hit-test groups, and top-centre positioning.
+The older `spikes/window-layer/` click-through numbers measured whole-window
+rectangles; only that conclusion needs restating under the new hit region.
+Notch avoidance is implemented but unverified on this display
+(`safeAreaInsets.top = 0`); a second ordinary Space was unavailable.
 
 ## Contract for the React workstream
 

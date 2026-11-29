@@ -1,0 +1,57 @@
+# 收起态：窗口 260x56 pt，左上 (574,38)。岛体顶部内缩 16 pt，圆角 26 pt。
+PID=58308
+
+$ swift .amp/in/windows_for_pid.swift <pid> | grep -v layer=0
+PID=58308 number=6996 name= layer=3 alpha=1.0 onscreen=true bounds=["Width": 260, "Height": 56, "Y": 38, "X": 574]
+PID=58308 number=6995 name=Floating layer=5 alpha=1.0 onscreen=false bounds=["Width": 260, "Height": 57, "Y": 398, "X": 574]
+
+$ swift .amp/in/warp.swift 700 60   # 岛体内
+WARP 700.0,60.0 result=CGError(rawValue: 0)
+$ swift .amp/in/axhit.swift 700 60
+AX hit status=0 point=(700.0,60.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=58308
+
+$ swift .amp/in/warp.swift 580 45   # 窗口内、岛体外（顶部透明条）
+WARP 580.0,45.0 result=CGError(rawValue: 0)
+$ swift .amp/in/axhit.swift 580 45
+AX hit status=0 point=(580.0,45.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677
+
+$ swift .amp/in/click.swift 580 45  # 透明处点击后的前台
+CLICK 580.0,45.0
+$ osascript -e front
+Google Chrome
+
+# 注入 blocking 卡片（同一 Core socket），窗口扩到 380x260 pt，左上 (514,38)。
+$ ./target/debug/island-bridge --source other --event examples/fake-approval.json --socket /tmp/floating-fenghui.sock --timeout-ms 200
+FALLBACK: no decision; source must use its native prompt
+exit=2
+$ swift .amp/in/windows_for_pid.swift <pid> | grep -v layer=0
+PID=58308 number=6996 name= layer=3 alpha=1.0 onscreen=true bounds=["X": 514, "Width": 380, "Height": 260, "Y": 38]
+PID=58308 number=6995 name=Floating layer=5 alpha=1.0 onscreen=false bounds=["X": 574, "Width": 260, "Height": 57, "Y": 398]
+
+$ swift .amp/in/warp.swift 850 80   # 展开态身体内
+WARP 850.0,80.0 result=CGError(rawValue: 0)
+$ swift .amp/in/axhit.swift 850 80
+AX hit status=0 point=(850.0,80.0)
+role=Optional(AXWebArea) title=Optional() description=Optional(Floating 信息岛)
+pid=58308
+
+$ swift .amp/in/warp.swift 550 45   # 展开态窗口内、身体外
+WARP 550.0,45.0 result=CGError(rawValue: 0)
+$ swift .amp/in/axhit.swift 550 45
+AX hit status=0 point=(550.0,45.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677
+
+$ swift .amp/in/warp.swift 520 48   # 展开态左上圆角外
+WARP 520.0,48.0 result=CGError(rawValue: 0)
+$ swift .amp/in/axhit.swift 520 48
+AX hit status=0 point=(520.0,48.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677
+
+PANEL_WINDOW_ID=6996
+$ screencapture -x -l <panel-window-id> -t png docs/evidence/macos/hit-region-blocking.png
