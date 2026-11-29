@@ -150,4 +150,4 @@ SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is fo
 - 审计日志（30 天保留、导出）尚未实现。
 - 永久授权写回各工具自己的 allow 规则尚未实现；协议里预留了 `scope: always`。
 - 浏览器、Claude Code、Codex、Gemini 适配器尚未开始。
-- M0 commit `ddff9203` 已推送；M1 收口 commit `ea8edf092e59c827a43446290acd4bb7922d7933`。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
+- M0 commit `ddff9203` 已推送；M1 收口 commit 的 SHA 见本次回信。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
