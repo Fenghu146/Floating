@@ -1,0 +1,7 @@
+原始输出：
+
+```
+AMP_NATIVE_FALLBACK_OK
+```
+
+退出码 0。（实际输出结尾带 `\r\n`，是 Windows 换行符。）

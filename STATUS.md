@@ -110,6 +110,7 @@ Windows 命名管道 P95：508us，n=50，min=186us，median=299us，max=2356us�
 Amp 事件到达 + 点“允许一次”后继续：PASS（stdout 含 AMP_E2E_OK；approval behavior=allow）
 Pi 事件到达 + 点“允许一次”后继续：PASS（stdout 含 PI_E2E_OK；approval elapsed_ms=767）
 Core 被杀后的回退：PASS（Amp/Pi 均 elapsed_ms=0 behavior=FALLBACK，CLI 自行继续，无挂死/崩溃）
+Amp 原生回退补验：把 Orca 插件临时移开后，amp plugins list 只剩 floating-island.ts；杀掉 Core 再触发 tool.call，日志 `behavior=FALLBACK elapsed_ms=1`，Amp stdout 含 AMP_NATIVE_FALLBACK_OK。--execute 非交互模式下 Amp 没有弹原生提示，而是按自己的策略继续；去掉我们插件的对照运行同样执行了 AMP_CONTROL_NO_PLUGIN_OK，证明不是我们的插件静默放行。Orca 已放回，SHA256 仍为 FAAC4B0AECBFE0A2BCE911B40883ED008C0D4CCEEB8B1C895C2636BD783D418B。
 高风险拦截：PASS（rm -rf 卡片只有“跳到源窗口处理”与“按住 800ms 确认”，UIA 查无“允许一次”）
 ```
 
