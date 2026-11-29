@@ -1,0 +1,3 @@
+Ran it. Raw output: *(empty — nothing on stdout)*
+
+The command exited successfully and wrote `CLAUDE_UIA_ALWAYS_OK` (no trailing newline) to `C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137\work\uia-always.txt`.

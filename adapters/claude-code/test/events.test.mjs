@@ -54,8 +54,7 @@ test("PermissionRequest is blocking and carries the raw command and a deadline",
   assert.equal(event.attention, "blocking");
   assert.equal(event.deadline, NOW + 90_000);
   assert.deepEqual(event.fields.find((field) => field.k === "command").v, "rm -rf ./build");
-  assert.ok(event.actions.length <= 3);
-  assert.deepEqual(event.actions.map((action) => action.id), ["allow_once", "allow_session", "deny"]);
+  assert.deepEqual(event.actions.map((action) => action.id), ["allow_once", "allow_session", "allow_always", "deny"]);
   assert.equal(event.actions[0].reply.behavior, "allow");
   assert.equal(event.actions[0].reply.scope, "once");
 });

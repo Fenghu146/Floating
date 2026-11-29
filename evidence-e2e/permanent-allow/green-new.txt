@@ -1,0 +1,25 @@
+✔ all eight Claude Code hooks translate into the unified event model (1.7964ms)
+✔ PermissionRequest is blocking and carries the raw command and a deadline (0.606ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.1894ms)
+✔ allow once returns only behavior=allow (0.2138ms)
+✔ allow for the session writes an in-memory permission rule (0.1111ms)
+✔ allow forever writes a persistent rule to localSettings (0.2194ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.1171ms)
+✔ updatedInput is merged into the original tool input (0.1099ms)
+✔ deny carries message and interrupt (0.1187ms)
+✔ no decision, fallback and unknown behavior produce no output (0.172ms)
+✔ permanent scope is an explicit action in the approval card (1.4119ms)
+✔ permanent allow ignores addDirectories suggestions and builds a Bash rule from tool_input (0.4398ms)
+✔ permanent rules keep arguments, pipes and && exact without wildcards (0.1675ms)
+✔ quoted shell operators stay inside one exact rule (0.9529ms)
+✔ a literal star never becomes a wildcard allow rule (0.2315ms)
+✔ once and session scope never persist a localSettings rule (0.2234ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.1738
+EXIT=0

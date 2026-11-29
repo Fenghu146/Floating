@@ -1,0 +1,2 @@
+chrome@158.0.8127.88 D:\Amp\scratch\browsers\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe
+EXIT=0

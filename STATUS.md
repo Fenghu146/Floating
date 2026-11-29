@@ -252,6 +252,220 @@ hook 总墙钟                2825ms（日志按 Date.now 粒度记 2821ms）
 
 证据目录：`evidence-e2e/claude-code/`（baseline、install/uninstall、adapter.log、UIA 文本、审计 JSONL、stdout/stderr、构建与测试输出、耗时 marker、always 两次运行）。
 
+## M2 第二片：Claude Code 永久授权 + 浏览器只读通道（2026-11-29，Windows runner）
+
+分支 `feat/permanent-allow-and-browser`，worktree `D:/Amp/Floating-permanent-allow-and-browser`，
+基线 `99874a0`。本节覆盖上一节“第三级授权（always）实测：未通”的缺口。
+
+### 先红后绿（数字实测）
+
+命令原文 `node --test adapters/claude-code/test/permanent.test.mjs adapters/claude-code/test/events.test.mjs`
+（实现前，`permanentRules` 还不存在，且动作列表仍是 3 个）：
+
+```text
+ℹ tests 11
+ℹ pass 9
+ℹ fail 2
+ℹ skipped 0
+EXIT=1
+```
+
+证据 `evidence-e2e/permanent-allow/red-new.txt`，2874 字节，
+SHA256 `c5229bc2b6dc62cb66ba50a2082da3d02d94fa8b6906f842246f4f4de2a06749`。
+
+补上“输出重定向目标也要有 `Edit(...)` 规则”的断言后，命令原文
+`node --test adapters/claude-code/test/permanent.test.mjs`（实现前）：
+
+```text
+ℹ tests 7
+ℹ pass 5
+ℹ fail 2
+ℹ skipped 0
+EXIT=1
+```
+
+证据 `evidence-e2e/permanent-allow/red-redirect.txt`，3464 字节，
+SHA256 `0a8dc74af479db901fde2569aee86b8305920ff5f523ffab56f30a1904f9512b`。
+
+实现后命令原文 `npm run test --workspace @floating/adapter-claude-code`：
+
+```text
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
+ℹ skipped 0
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/green-all.txt`，2205 字节，
+SHA256 `d264fa3560c96a4510f8a86e33c30c52bfc3d947fa2efbe3e57411dc24473d3d`。
+
+### 永久授权反证（同一命令跑两次）
+
+命令原文 `node scripts/e2e-claude-permanent.mjs`。脚本在 `%TEMP%` 建独立
+`CLAUDE_CONFIG_DIR`，只从本机 `~/.claude/settings.json` 读 `env` 注入子进程，不改用户配置；
+假 Core 在第一次 `PermissionRequest` 回 `allow` + `scope: always`，第二次若还请求则回 `once`
+并计数。Claude 命令原文：
+
+```text
+claude -p --permission-mode default "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent.txt. Then report the raw output."
+```
+
+```text
+RUN1 exit=0 stdout_bytes=352 stderr_bytes=81 permission_requests=1
+SETTINGS path=C:\Users\35015\AppData\Local\Temp\floating-permanent-f68db5fb\work\.claude\settings.local.json bytes=134 sha256=aaf2f7c2f4d1aea32f41eda0b88d5ff8db6bebd30fa4c26cb31e8ae33ada4476
+SETTINGS allow=["Bash(printf CLAUDE_PERMANENT_OK > permanent.txt)","Edit(permanent.txt)"]
+RUN2 exit=0 stdout_bytes=335 stderr_bytes=81 permission_requests=0
+PASS second run reused ["Bash(printf CLAUDE_PERMANENT_OK > permanent.txt)","Edit(permanent.txt)"]; permanent.txt bytes=19
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/e2e-run.txt`，3643 字节，
+SHA256 `ab1ed5b5af0d1f626d8cc88cdf4e8bd4c8861a4282a10f061b37ea925341f254`。
+反证成立：第二次同命令**没有** `PermissionRequest`，规则确实落盘。
+
+规则构造：参数保持完整字符串；管道/&& 拆成精确子命令（不生成 `*` 通配）；
+输出重定向与 `tee` 目标追加 `Edit(<目标>)`；字面 `*`、`$()`、反引号不写持久化规则。
+只有点“本机永远允许”（`scope: always`）才写 localSettings；`once`/`session` 不写。
+
+### 浏览器适配器（只读）
+
+先红后绿：命令原文 `node --test adapters/browser/test/*.test.mjs`（实现前，模块不存在），
+`evidence-e2e/browser/red.txt` 2943 字节，`ℹ tests 2 / ℹ pass 0 / ℹ fail 2 / ℹ skipped 0 / EXIT=1`。
+实现后命令原文 `npm run test --workspace @floating/adapter-browser`：
+
+```text
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+ℹ skipped 0
+EXIT=0
+```
+
+证据 `evidence-e2e/browser/green.txt`，798 字节，
+SHA256 `102646eab6acdaafb4e147bdc25624c20a00e0527f5f659c93152cb7b82bc878`。
+
+真机命令原文（品牌版 Chrome 158.0.8127.37 已忽略 `--load-extension`，改用 Chrome for Testing
+`D:\Amp\scratch\browsers\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe`，仍是独立 profile）：
+
+```powershell
+$env:CHROME_PATH='D:\Amp\scratch\browsers\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe'
+node scripts/e2e-browser.mjs
+```
+
+```text
+EXTENSION_ID bgbgmlkdpmimmjnocbnhlkfcjkioilkd
+SERVICE_WORKER chrome-extension://bgbgmlkdpmimmjnocbnhlkfcjkioilkd/service-worker.js
+CORE kind=browser title=BROWSER_E2E_REPORT phase=working attention=notify actions=0
+CORE kind=browser title=下载中：browser-e2e.txt phase=working attention=none actions=0
+CORE kind=browser title=下载完成：browser-e2e.txt phase=completed attention=notify actions=0
+DOWNLOAD path=...\downloads\browser-e2e.txt bytes=20
+HOST_LOG bytes=1059 forwards=4
+PASS browser download and postMessage report reached the island as read-only events
+EXIT=0
+```
+
+证据 `evidence-e2e/browser/e2e-run.txt`，3748 字节，
+SHA256 `f4c12e22f27eb0f274805833889603a89a094ec15c9e8c38b553fa2bc6130e8e`。
+native host manifest 281 字节，SHA256 `969eb0aeb74a05d9a2ef08e1b7242f1dcaae5b05d0f279ebb04435a271f95d3c`。
+测试结束 `taskkill /PID <pid> /T /F` 已停掉 Chrome 进程树，HKCU 注册表已还原到 `none`；
+日常浏览器 profile 未触碰。
+
+临时 profile：`C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf`。删除命令：
+
+```powershell
+Remove-Item -LiteralPath 'C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf' -Recurse -Force
+```
+
+调试中发现并修掉三处真问题：Windows 路径 ID 必须按 UTF-16LE 哈希；native host 的 `SKIP`
+不能写 stdout（会污染 4 字节帧）；`chrome.downloads.onChanged.state` 是 `{current, previous}`
+对象而不是字符串。浏览器事件没有 `actions`，页面写 `attention: "blocking"` 也会降级成 `notify`，没有绕过只读边界。
+
+### 全量与 UI
+
+`npm test`：3 + 27 + 7 = 37 项，0 FAIL、0 skipped，EXIT=0（证据 `evidence-e2e/browser/npm-test-all.txt`，
+3488 字节）。`npm run build --workspace floating-desktop-ui`：32 modules，`built in 895ms`，EXIT=0
+（证据 433 字节）。`cargo test -p floating-core -p floating-protocol`：audit 6 / core 8 /
+roundtrip 2 全过，EXIT=0（证据 3448 字节）。
+
+审批卡截图 `.amp/in/artifacts/claude-permanent-actions.png`，25788 字节，DOM 实测按钮
+`允许一次 / 本会话允许 / 本机永远允许 / 拒绝 / 打开源窗口`；四个授权动作换行显示，没有遮挡。
+
+## 收口：Windows 交叉验证、负向测试与真实 UIA 路径（2026-11-29）
+
+macOS 线把共用窗口层改到 `c7c3c8a` 后，在本分支执行 `git fetch && git merge origin/main`，
+无冲突（`git merge` 输出 `Merge made by the 'ort' strategy.`）。合并后 `rg -n '^(<<<<<<<|=======|>>>>>>>)'`
+输出 `NO_CONFLICT_MARKERS`。
+
+Windows 交叉验证命令原文与结果：
+
+```text
+cargo check -p floating-desktop
+warning: unused import: `Manager`  (apps\desktop\src-tauri\src\window_layer.rs:3:13)
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.65s
+EXIT=0
+```
+
+证据 `evidence-e2e/browser/cargo-check-desktop-merge.txt`，1148 字节，
+SHA256 `7926711284c7d9c325c662bbfbb28072f5518125de602e62ddcb7e1a38ebb3dd`。
+只有既有的 `PathBuf`/`Manager` 未使用警告，无错误；MSVC 目标编译通过，macOS 的 cfg 分支没有污染 Windows 构建。
+
+合并后全量测试：
+
+```text
+npm test        ℹ tests 3 / 27 / 7，全部 0 FAIL、0 skipped，EXIT=0
+cargo test -p floating-core -p floating-protocol
+                audit 6 / core 8 / roundtrip 2 全过，EXIT=0
+```
+
+证据 `npm-test-after-merge.txt` 3487 字节、`cargo-test-after-merge.txt` 3246 字节。
+发布构建 `cargo build --release -p floating-desktop --target-dir D:\Amp\targets\floating` 也通过，
+产物 `floating-desktop.exe` 10691072 字节，EXIT=0。
+
+负向测试（只改参数的同前缀命令）命令原文 `node scripts/e2e-claude-permanent.mjs`：
+
+```text
+RUN2 ... permission_requests=0
+RUN3 ... "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent2.txt..."
+CORE ... PermissionRequest ... approval=true
+RUN3 exit=0 stdout_bytes=143 stderr_bytes=81 permission_requests=1
+PASS negative run asked once for printf CLAUDE_PERMANENT_OK > permanent2.txt; rules stayed exact
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/negative-run.txt`，5452 字节，
+SHA256 `5d58b8ad5a310d3f109cf2ab40862831bbbe058df23f2af2e91a7ab02322fdd6`。
+同前缀但参数不同的命令**仍然弹了一次** PermissionRequest，没有静默放行，规则也没有扩成前缀通配。
+
+真实 UI 路径命令原文 `node scripts/e2e-claude-uia-permanent.mjs`：
+
+```text
+UIA_CMD powershell ... uia-click-permanent.ps1 "本机永远允许"
+UIA_EXIT 0 UIA_MATCHES name=本机永远允许 count=1
+UIA_FOUND name=本机永远允许 class=action secondary rect=1,579,571,246,67
+UIA_INVOKED name=本机永远允许
+HOOK ... outcome=decided behavior=allow
+PERMANENT rules=2 destination=localSettings command=printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt | uia-always.txt
+SETTINGS bytes=137 sha256=4645e8ee1c3d292cecca52e9be272cdc48449bbb32447ec4b5cba96f3c0edbf7
+SETTINGS allow=["Bash(printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt)","Edit(uia-always.txt)"]
+ARTIFACT bytes=20
+PASS UIA click used the same scope=always path and wrote the same exact rules
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/uia-run.txt`，3296 字节，
+SHA256 `5b6c18712b7c2d2f56f1cb8ec1f4de07e65143a613269d4d2c3132d28f5dbd30`；
+UIA 树快照 2787 字节。按钮不是 mock：桌面从 Vite 1420 + release Tauri 外壳启动，
+`chrome`-free 的原生 WebView 里真实出现四个按钮，InvokePattern 点中后走同一条 `scope: always` 决策。
+
+README 已补日常使用提示：品牌版 Chrome 158 忽略 `--load-extension`，需用 Chrome for Testing /
+Chromium，或在 `chrome://extensions` 手动“加载已解压的扩展程序”；商店版另说。
+
+临时 profile 清理：先按用户给的命令删除
+`C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf`（`BEFORE_EXISTS=True`、`AFTER_EXISTS=False`），
+再把调试过程中本脚本创建的 `floating-browser-*` 全部删除，最后
+`REMAINING_BROWSER_PROFILES=0`。日常浏览器配置未触碰。
+
 ## 待验（不得写成已验证）
 
 | 项 | 状态 | 原因 |
@@ -267,10 +481,13 @@ hook 总墙钟                2825ms（日志按 Date.now 粒度记 2821ms）
 | Claude Code 原生交互提示 | 待验 | 真机只跑了 `-p`；Core 不在时 Claude Code 按自己的策略阻断，没有可点的原生提示 |
 | 高风险卡“按住 800ms 确认” | 待验 | UIA 确认按钮存在、单击通过按钮不存在；按住动作本身未点 |
 | Claude Code Linux/macOS 安装器 | 待验 | 只在 Windows 真机跑了安装、代批、回退和还原 |
+| Claude Code“本机永远允许”按钮真实 UIA 点击 | 已验（Windows） | Vite 1420 + release Tauri 外壳，InvokePattern 真点按钮，hook 走 `scope: always` 并写回精确规则 |
+| 浏览器下载失败真机事件 | 待验 | `interrupted` 翻译有单测；真机只跑了进度与完成 |
+| 品牌版 Chrome `--load-extension` | 已验不可用（158.0.8127.37） | 真机测试改用 Chrome for Testing 158.0.8127.88 + 独立 profile |
 
 ## 已知缺口
 
 - M1 切片到此为止；L3“打开源窗口”在 Linux 上只是 best-effort，真机行为依赖窗口层。
-- 审计日志已实现 30 天滚动与 `island-audit export`；永久授权写回各工具自己的 allow 规则仍未通。Claude Code 侧虽有 `scope: always → localSettings` 的回信映射，但实测回显的 `permission_suggestions` 只有 `addDirectories`，没有写入 Bash allow 规则，第二次同命令仍提示；UI 也只露出 3 个动作，没有“永久”按钮。
-- 浏览器、Codex、Gemini 适配器尚未开始；Claude Code 已完成 8 个 hook 的翻译与代批回信。
+- 审计日志已实现 30 天滚动与 `island-audit export`；Claude Code 的永久授权已按本轮反证修通（精确规则 + 重定向目标写回 `.claude/settings.local.json`）。Amp/Pi/Codex/Gemini 的永久授权写回仍未做。
+- 浏览器适配器的下载进度/完成与页面主动上报已通，DOM 观察明确不做；Codex、Gemini 适配器尚未开始。Claude Code 已完成 8 个 hook 的翻译与代批回信。
 - M0 合并 `b308a3c`、M1 合并 `f9f9a21`、窗口层与真机验证 `d11e3cd` 均已推送到 GitHub `Fenghu146/Floating`；当前 HEAD 以 `git rev-parse HEAD` 为准（本次修正的 SHA 见回信）。未打 tag、未发版。按 AGENTS.md，打 tag、发版、远端删除和 force-push 必须先问人。

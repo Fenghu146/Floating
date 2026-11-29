@@ -1,0 +1,7 @@
+Raw command output:
+
+```
+(empty — no stdout, no stderr; exit code 0)
+```
+
+The only text returned was the harness note "Shell cwd was reset to C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work", which isn't the command's own output. The file `permanent.txt` was written in that working directory.

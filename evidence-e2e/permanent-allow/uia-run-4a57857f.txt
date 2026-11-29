@@ -1,0 +1,27 @@
+2026-11-29T12:05:12.285Z INSTALL SKIP backup: settings file absent path=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-4a57857f\claude-config\settings.json
+2026-11-29T12:05:12.292Z INSTALL INSTALLED events=8 settings=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-4a57857f\claude-config\settings.json sha256=0b89cc6b3a812fd6042ecc32856608334ef2e52ab41ed59672230447b190922a
+2026-11-29T12:05:12.294Z VITE_CMD cmd.exe /d /s /c "npm run dev -w floating-desktop-ui -- --host 127.0.0.1 --port 1420"
+2026-11-29T12:05:12.335Z DESKTOP_CMD D:\Amp\targets\floating\release\floating-desktop.exe
+2026-11-29T12:05:12.412Z VITE pid=17896 ready
+2026-11-29T12:05:18.418Z DESKTOP pid=33528 exited=false
+2026-11-29T12:05:18.424Z CLAUDE_CMD C:\Users\35015\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe "-p" "--permission-mode" "default" "Use the Bash tool to run exactly: printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt. Then report the raw output."
+2026-11-29T12:05:25.592Z CARD PermissionRequest pending
+2026-11-29T12:05:27.018Z UIA_FOCUS focus requested hwnd=0x470EBA
+2026-11-29T12:05:28.892Z UIA_TREE bytes=2787 exit=0
+2026-11-29T12:05:28.895Z UIA_CMD powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" "D:\\Amp\\Floating-permanent-allow-and-browser\\scripts\\uia-click-permanent.ps1" "本机永远允许"
+2026-11-29T12:05:30.527Z UIA_EXIT 0 UIA_MATCHES name=本机永远允许 count=1
+UIA_FOUND name=本机永远允许 class=action secondary rect=1,579,571,246,67
+UIA_INVOKED name=本机永远允许
+2026-11-29T12:06:31.178Z VITE_STOP pid=17896 status=0 SUCCESS: The process with PID 2860 (child process of PID 36464) has been terminated.
+SUCCESS: The process with PID 36464 (child process of PID 32808) has been terminated.
+SUCCESS: The process with PID 32808 (child process of PID 17024) has been terminated.
+SUCCESS: The process with PID 17024 (child process of PID 17896) has been terminated.
+SUCCESS: The process with PID 17896 (child process of PID 33780) has been terminated.
+2026-11-29T12:06:31.708Z DESKTOP_STOP pid=33528 status=0 SUCCESS: The process with PID 35024 (child process of PID 37460) has been terminated.
+SUCCESS: The process with PID 38772 (child process of PID 37460) has been terminated.
+SUCCESS: The process with PID 22316 (child process of PID 37460) has been terminated.
+SUCCESS: The process with PID 8120 (child process of PID 37460) has been terminated.
+SUCCESS: The process with PID 28436 (child process of PID 37460) has been terminated.
+SUCCESS: The process with PID 37460 (child process of PID 33528) has been terminated.
+SUCCESS: The process with PID 33528 (child process of PID 33780) has been terminated.
+2026-11-29T12:06:31.716Z ROOT C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-4a57857f

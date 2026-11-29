@@ -16,6 +16,7 @@
 - `crates/core`：ingest、分区归并、优先级仲裁、显示状态机、审批与本地 socket 服务。
 - `crates/bridge`：`island-bridge`，发一个事件并同步等一个决策信封。
 - `adapters/shared`：TS 侧协议客户端；`adapters/amp`、`adapters/pi` 为对应插件骨架。
+- `adapters/claude-code`：Claude Code hooks 桥；`adapters/browser`：只读的 MV3 扩展与 native messaging host。
 - `apps/desktop`：Tauri 2 外壳、托盘与 React 界面。
 - `scripts`：假 CLI 往返、延迟与基线量测脚本。
 - `spikes/window-layer`：已冻结的窗口层验证代码，不是产品入口；真实实现见 `apps/desktop/src-tauri/src/window_layer.rs`。
@@ -44,6 +45,11 @@ npm exec -- tauri dev
 ```
 
 `island-core --auto-approve-fake` 仅供假源往返测试使用，桌面外壳不会启用它。
+
+浏览器扩展注意：品牌版 Chrome 158 会忽略 `--load-extension`，所以不要以为“装上就能用”。
+日常使用请用 Chrome for Testing / Chromium 加 `--load-extension`，或在 `chrome://extensions`
+打开开发者模式后手动“加载已解压的扩展程序”；正式商店版本另说。安装 native host 与测试命令见
+[adapters/browser/README.md](adapters/browser/README.md)。
 
 ## 验证边界
 

@@ -1,0 +1,3 @@
+2026-11-29T12:04:43.836Z INSTALL SKIP backup: settings file absent path=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-64680f88\claude-config\settings.json
+2026-11-29T12:04:43.849Z INSTALL INSTALLED events=8 settings=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-64680f88\claude-config\settings.json sha256=0b89cc6b3a812fd6042ecc32856608334ef2e52ab41ed59672230447b190922a
+2026-11-29T12:04:43.851Z VITE_CMD npm.cmd run dev -w floating-desktop-ui -- --host 127.0.0.1 --port 1420

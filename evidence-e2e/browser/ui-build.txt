@@ -1,0 +1,14 @@
+
+> floating-desktop-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.30 kB
+dist/assets/index-Bee-O0Z5.css    4.68 kB │ gzip:  1.64 kB
+dist/assets/index-BQI-oIFX.js   229.44 kB │ gzip: 72.29 kB
+✓ built in 895ms
+EXIT=0

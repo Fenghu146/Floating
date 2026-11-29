@@ -1,0 +1,40 @@
+
+> @floating/adapter-claude-code@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ all eight Claude Code hooks translate into the unified event model (1.1631ms)
+✔ PermissionRequest is blocking and carries the raw command and a deadline (0.6462ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.2131ms)
+✔ allow once returns only behavior=allow (0.243ms)
+✔ allow for the session writes an in-memory permission rule (0.1172ms)
+✔ allow forever writes a persistent rule to localSettings (0.4833ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.2448ms)
+✔ updatedInput is merged into the original tool input (0.1353ms)
+✔ deny carries message and interrupt (0.1253ms)
+✔ no decision, fallback and unknown behavior produce no output (0.1908ms)
+✔ parse failure returns zero stdout bytes (146.2233ms)
+✔ Core absent returns zero stdout bytes (167.5622ms)
+✔ malformed decision envelope returns zero stdout bytes (205.4518ms)
+✔ non-decided envelope returns zero stdout bytes (308.8573ms)
+✔ decided envelope produces Claude Code hookSpecificOutput (298.6716ms)
+✔ install merges all eight events, keeps other hooks, and records a backup SHA (16.1474ms)
+✔ install is idempotent and does not overwrite the original SHA (12.3924ms)
+✔ uninstall restores the exact original bytes and SHA (16.7547ms)
+✔ uninstall after user edits removes only our entries (18.3227ms)
+✔ hook command carries the fingerprint and points at hook.mjs (0.2038ms)
+✔ permanent scope is an explicit action in the approval card (1.2654ms)
+✔ permanent allow ignores addDirectories suggestions and builds a Bash rule from tool_input (0.6116ms)
+✔ permanent rules keep arguments, pipes and && exact without wildcards (1.1134ms)
+✔ permanent rules also allow the exact output-redirect target (0.1192ms)
+✔ quoted shell operators stay inside one exact rule (0.0998ms)
+✔ a literal star never becomes a wildcard allow rule (0.1313ms)
+✔ once and session scope never persist a localSettings rule (0.1599ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1367.2653
+EXIT=0

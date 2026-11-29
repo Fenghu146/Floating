@@ -1,0 +1,31 @@
+2026-11-29T12:07:24.499Z INSTALL SKIP backup: settings file absent path=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137\claude-config\settings.json
+2026-11-29T12:07:24.512Z INSTALL INSTALLED events=8 settings=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137\claude-config\settings.json sha256=0b89cc6b3a812fd6042ecc32856608334ef2e52ab41ed59672230447b190922a
+2026-11-29T12:07:24.514Z VITE_CMD cmd.exe /d /s /c "npm run dev -w floating-desktop-ui -- --host 127.0.0.1 --port 1420"
+2026-11-29T12:07:24.562Z DESKTOP_CMD D:\Amp\targets\floating\release\floating-desktop.exe
+2026-11-29T12:07:24.635Z VITE pid=36636 ready
+2026-11-29T12:07:30.651Z DESKTOP pid=33680 exited=false
+2026-11-29T12:07:30.656Z CLAUDE_CMD C:\Users\35015\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe "-p" "--permission-mode" "default" "Use the Bash tool to run exactly: printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt. Then report the raw output."
+2026-11-29T12:07:38.325Z CARD PermissionRequest pending
+2026-11-29T12:07:39.780Z UIA_FOCUS focus requested hwnd=0x470EBA
+2026-11-29T12:07:41.646Z UIA_TREE bytes=2787 exit=0
+2026-11-29T12:07:41.650Z UIA_CMD powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" "D:\\Amp\\Floating-permanent-allow-and-browser\\scripts\\uia-click-permanent.ps1" "本机永远允许"
+2026-11-29T12:07:43.268Z UIA_EXIT 0 UIA_MATCHES name=本机永远允许 count=1
+UIA_FOUND name=本机永远允许 class=action secondary rect=1,579,571,246,67
+UIA_INVOKED name=本机永远允许
+2026-11-29T12:07:48.491Z SETTINGS path=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137\work\.claude\settings.local.json bytes=137 sha256=4645e8ee1c3d292cecca52e9be272cdc48449bbb32447ec4b5cba96f3c0edbf7
+2026-11-29T12:07:48.494Z SETTINGS allow=["Bash(printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt)","Edit(uia-always.txt)"]
+2026-11-29T12:07:48.497Z ARTIFACT bytes=20
+2026-11-29T12:07:48.499Z PASS UIA click used the same scope=always path and wrote the same exact rules
+2026-11-29T12:07:49.115Z VITE_STOP pid=36636 status=0 SUCCESS: The process with PID 38068 (child process of PID 34216) has been terminated.
+SUCCESS: The process with PID 34216 (child process of PID 8004) has been terminated.
+SUCCESS: The process with PID 8004 (child process of PID 2480) has been terminated.
+SUCCESS: The process with PID 2480 (child process of PID 36636) has been terminated.
+SUCCESS: The process with PID 36636 (child process of PID 31496) has been terminated.
+2026-11-29T12:07:49.653Z DESKTOP_STOP pid=33680 status=0 SUCCESS: The process with PID 6348 (child process of PID 23968) has been terminated.
+SUCCESS: The process with PID 28584 (child process of PID 23968) has been terminated.
+SUCCESS: The process with PID 21872 (child process of PID 23968) has been terminated.
+SUCCESS: The process with PID 10520 (child process of PID 23968) has been terminated.
+SUCCESS: The process with PID 12280 (child process of PID 23968) has been terminated.
+SUCCESS: The process with PID 23968 (child process of PID 33680) has been terminated.
+SUCCESS: The process with PID 33680 (child process of PID 31496) has been terminated.
+2026-11-29T12:07:49.657Z ROOT C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137

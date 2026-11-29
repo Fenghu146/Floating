@@ -1,0 +1,11 @@
+
+added 79 packages in 7s
+
+11 packages are looking for funding
+  run `npm fund` for details
+EXIT=0
+
+> @floating/protocol-client@0.1.0 build
+> tsc -p tsconfig.json
+
+BUILD_EXIT=0

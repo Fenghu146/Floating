@@ -30,15 +30,21 @@ node adapters/claude-code/src/install-hooks.mjs uninstall
 | `SessionStart` | `idle` / `none` |
 | `UserPromptSubmit` | `working` / `none`，默认不把 prompt 正文送过 socket |
 | `PreToolUse` | `working` / `none` |
-| `PermissionRequest` | `waiting` / `blocking`，90s deadline，3 个动作 |
+| `PermissionRequest` | `waiting` / `blocking`，90s deadline，4 个动作 |
 | `PostToolUse` | `completed` / `notify` |
 | `Notification` | `completed` / `notify` |
 | `Stop` | `completed` / `notify` |
 | `SubagentStop` | `completed` / `notify` |
 
-决策映射：`allow` → `behavior: "allow"`；`scope: session` → `updatedPermissions` 写
-`destination: "session"`，`scope: always` → `destination: "localSettings"`；`modify` →
-合并后的 `updatedInput` 对象；`deny` → `message` 与可选 `interrupt`。
+决策映射：`allow` → `behavior: "allow"`；`scope: session` → 回显建议并写 `destination: "session"`；
+`scope: always` → 从 `tool_input` 自己构造精确规则（不依赖 `permission_suggestions`），写
+`destination: "localSettings"`，即 `.claude/settings.local.json`；`modify` → 合并后的 `updatedInput`
+对象；`deny` → `message` 与可选 `interrupt`。
+
+永久规则按 shell 分隔符 `&&`、`||`、`|`、`|&`、`;` 拆成精确子命令，不生成通配符；带引号的
+`&&`/`|` 不拆。输出重定向与 `tee` 目标额外写 `Edit(<目标>)`，输入重定向写 `Read(<目标>)`；
+目标含 `*`、`~` 或命令含 `$()`/反引号/字面 `*` 时不写持久化规则（hook 日志打印 `SKIP`）。
+只有用户点“本机永远允许”（`scope: always`）才会落盘；`once`/`session` 不写 localSettings。
 所有失败路径（超时、Core 不在、解析失败、非 `decided` 信封、未知 behavior）一律输出 0 字节，
 让 Claude Code 自己弹提示或按自己的策略处理。
 
@@ -49,4 +55,4 @@ node adapters/claude-code/src/install-hooks.mjs uninstall
 - `FLOATING_CLAUDE_LOG`：适配器日志路径，默认 `~/.floating/claude-code-adapter.log`。
 - `FLOATING_SOCKET`：覆盖本地 socket；Windows 默认 `\\.\pipe\floating-<USERNAME>`。
 
-测试：`npm run test --workspace @floating/adapter-claude-code`（20 项，含 0 字节回退与安装器还原）。
+测试：`npm run test --workspace @floating/adapter-claude-code`（27 项，含永久规则构造、0 字节回退与安装器还原）。

@@ -2,7 +2,7 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { sendAndWait } from "@floating/protocol-client";
-import { decisionToHookOutput, translateHook } from "./events.mjs";
+import { decisionToHookOutput, permanentRules, translateHook } from "./events.mjs";
 
 const APPROVAL_WAIT_MS = 95_000;
 const OBSERVE_WAIT_MS = 1_500;
@@ -55,6 +55,14 @@ async function main() {
     `HOOK event=${event.id} hook=${input.hook_event_name} session=${event.source.sessionId} blocking=${blocking} elapsed_ms=${elapsedMs} outcome=${decision?.outcome ?? "no_decision"} behavior=${decision?.reply?.behavior ?? "none"}`,
   );
   if (!blocking) return;
+  if (decision?.reply?.scope === "always") {
+    const rules = permanentRules(input.tool_name, input.tool_input);
+    log(
+      rules.length > 0
+        ? `PERMANENT rules=${rules.length} destination=localSettings command=${rules.map((rule) => rule.ruleContent).join(" | ")}`
+        : "SKIP permanent rule: no safe specifier in tool_input",
+    );
+  }
   const output = decisionToHookOutput(decision, input);
   if (output) process.stdout.write(`${JSON.stringify(output)}\n`);
 }

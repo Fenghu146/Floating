@@ -1,0 +1,22 @@
+window name=Floating rect=1220,16,786,535
+ui type=ControlType.Pane name= id= rect=1,233,18,760,520
+ui type=ControlType.Pane name=127.0.0.1 id= rect=1,233,18,760,520
+ui type=ControlType.Pane name= id= rect=1,233,18,1,024,1,024
+ui type=ControlType.Pane name=127.0.0.1 - Web 内容 id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Document name=127.0.0.1 id=RootWebArea rect=1,234,18,760,520
+ui type=ControlType.Image name= id= rect=1,282,54,256,257
+ui type=ControlType.Text name=嗯… 无法访问此页面 id= rect=1,282,362,634,81
+ui type=ControlType.Text name=127.0.0.1 id= rect=1,282,473,139,44
+ui type=ControlType.Text name= 拒绝连接。 id= rect=1,420,473,170,44
+ui type=ControlType.Text name=请尝试： id= rect=1,282,539,114,39
+ui type=ControlType.List name= id= rect=1,302,606,614,105
+ui type=ControlType.ListItem name=•检查连接 id= rect=1,302,606,614,41
+ui type=ControlType.ListItem name=•检查代理和防火墙 id= rect=1,302,670,614,41
+ui type=ControlType.Hyperlink name=检查代理和防火墙 id= rect=1,341,671,225,40
+ui type=ControlType.Text name=ERR_CONNECTION_REFUSED id= rect=1,282,750,257,28
+ui type=ControlType.Button name=刷新 id=reload-button rect=1,282,850,174,81
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞

@@ -1,0 +1,83 @@
+✔ permanent scope is an explicit action in the approval card (4.1815ms)
+✔ permanent allow ignores addDirectories suggestions and builds a Bash rule from tool_input (2.6856ms)
+✖ permanent rules keep arguments, pipes and && exact without wildcards (2.523ms)
+✖ permanent rules also allow the exact output-redirect target (0.5642ms)
+✔ quoted shell operators stay inside one exact rule (0.2402ms)
+✔ a literal star never becomes a wildcard allow rule (0.2985ms)
+✔ once and session scope never persist a localSettings rule (0.3648ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 316.3308
+
+✖ failing tests:
+
+test at adapters\claude-code\test\permanent.test.mjs:62:1
+✖ permanent rules keep arguments, pipes and && exact without wildcards (2.523ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        ruleContent: 'npm run test:unit',
+        toolName: 'Bash'
+      },
+  ...
+      },
+  -   {
+  -     ruleContent: 'result.txt',
+  -     toolName: 'Edit'
+  -   }
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/permanent.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { toolName: 'Bash', ruleContent: 'npm run test:unit' }, { toolName: 'Bash', ruleContent: 'tee result.txt' } ],
+    expected: [ { toolName: 'Bash', ruleContent: 'npm run test:unit' }, { toolName: 'Bash', ruleContent: 'tee result.txt' }, { toolName: 'Edit', ruleContent: 'result.txt' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\permanent.test.mjs:77:1
+✖ permanent rules also allow the exact output-redirect target (0.5642ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        ruleContent: 'printf PERMANENT_OK > result.txt',
+        toolName: 'Bash'
+      },
+  -   {
+  -     ruleContent: 'result.txt',
+  -     toolName: 'Edit'
+  -   }
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/permanent.test.mjs:78:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { toolName: 'Bash', ruleContent: 'printf PERMANENT_OK > result.txt' } ],
+    expected: [ { toolName: 'Bash', ruleContent: 'printf PERMANENT_OK > result.txt' }, { toolName: 'Edit', ruleContent: 'result.txt' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+EXIT=1
