@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floating.local/schemas/event.schema.json",
+  "title": "IslandEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "id", "ts", "source", "phase", "attention", "title"],
+  "properties": {
+    "v": { "type": "integer", "description": "Protocol version; currently 1" },
+    "id": { "type": "string" },
+    "ts": { "type": "integer", "description": "Unix milliseconds" },
+    "source": { "$ref": "#/$defs/eventSource" },
+    "phase": { "$ref": "#/$defs/phase" },
+    "attention": { "$ref": "#/$defs/attention" },
+    "title": { "type": "string" },
+    "detail": { "type": "string" },
+    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "risk": { "$ref": "#/$defs/risk" },
+    "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } },
+    "deadline": { "type": "integer", "description": "Unix milliseconds; absence means no deadline" }
+  },
+  "$defs": {
+    "eventSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "sessionId", "zone"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/sourceKind" },
+        "sessionId": { "type": "string" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "label": { "type": "string" }
+      }
+    },
+    "sourceKind": {
+      "type": "string",
+      "enum": ["amp", "pi", "browser", "other"]
+    },
+    "zone": {
+      "type": "string",
+      "enum": ["browser", "amp", "pi", "other"]
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["idle", "working", "waiting", "completed", "error"]
+    },
+    "attention": {
+      "type": "string",
+      "enum": ["none", "notify", "blocking"]
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "v"],
+      "properties": {
+        "k": { "type": "string" },
+        "v": { "type": "string" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": { "$ref": "#/$defs/riskLevel" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["none", "low", "high"]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "style", "reply"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "style": { "$ref": "#/$defs/actionStyle" },
+        "reply": { "$ref": "#/$defs/reply" }
+      }
+    },
+    "actionStyle": {
+      "type": "string",
+      "enum": ["primary", "secondary", "danger"]
+    },
+    "reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["behavior"],
+      "properties": {
+        "behavior": { "$ref": "#/$defs/replyBehavior" },
+        "scope": { "$ref": "#/$defs/replyScope" },
+        "updatedInput": { "type": "string" },
+        "confirmHighRisk": { "type": "boolean" }
+      }
+    },
+    "replyBehavior": {
+      "type": "string",
+      "enum": ["allow", "deny", "modify", "none"]
+    },
+    "replyScope": {
+      "type": "string",
+      "enum": ["once", "session", "always"]
+    }
+  }
+}

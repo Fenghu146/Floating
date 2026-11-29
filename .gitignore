@@ -1,0 +1,8 @@
+target/
+node_modules/
+apps/desktop/dist/
+adapters/*/dist/
+apps/desktop/src-tauri/gen/
+.amp/
+*.log
+.DS_Store

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floating.local/schemas/snapshot.schema.json",
+  "title": "IslandSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "ts", "display", "detailLevel", "zones"],
+  "properties": {
+    "v": { "type": "integer" },
+    "ts": { "type": "integer" },
+    "display": { "$ref": "#/$defs/displayState" },
+    "detailLevel": { "$ref": "#/$defs/detailLevel" },
+    "zones": { "type": "array", "items": { "$ref": "#/$defs/zoneSnapshot" } },
+    "active": { "$ref": "#/$defs/cardSnapshot" },
+    "visibleZoneCount": { "type": "integer" },
+    "hiddenZoneCount": { "type": "integer" },
+    "suppressed": { "type": "boolean" }
+  },
+  "$defs": {
+    "displayState": {
+      "type": "string",
+      "enum": ["collapsed", "peek", "transient", "blocking", "list"]
+    },
+    "detailLevel": {
+      "type": "string",
+      "enum": ["l0", "l1", "l2", "l3"]
+    },
+    "zoneSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone", "status", "count", "lines", "hiddenCount"],
+      "properties": {
+        "zone": { "$ref": "event.schema.json#/$defs/zone" },
+        "status": { "$ref": "#/$defs/zoneStatus" },
+        "count": { "type": "integer" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/lineSnapshot" } },
+        "hiddenCount": { "type": "integer" }
+      }
+    },
+    "zoneStatus": {
+      "type": "string",
+      "enum": ["idle", "working", "waiting", "completed", "error"]
+    },
+    "lineSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sessionId", "label", "summary", "phase", "riskLevel", "ageMs"],
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "label": { "type": "string" },
+        "summary": { "type": "string" },
+        "phase": { "$ref": "event.schema.json#/$defs/phase" },
+        "riskLevel": { "$ref": "event.schema.json#/$defs/riskLevel" },
+        "ageMs": { "type": "integer" }
+      }
+    },
+    "cardSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "highRisk", "remainingMs"],
+      "properties": {
+        "event": { "$ref": "event.schema.json" },
+        "highRisk": { "type": "boolean" },
+        "remainingMs": { "type": "integer" }
+      }
+    }
+  }
+}

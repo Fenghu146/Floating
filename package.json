@@ -1,0 +1,14 @@
+{
+  "name": "floating-workspace",
+  "private": true,
+  "workspaces": [
+    "adapters/shared",
+    "adapters/amp",
+    "adapters/pi",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  }
+}

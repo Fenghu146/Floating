@@ -1,0 +1,17 @@
+[package]
+name = "floating-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+floating-core = { path = "../../../crates/core" }
+floating-protocol = { path = "../../../crates/protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
