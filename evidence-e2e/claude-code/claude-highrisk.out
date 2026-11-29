@@ -1,0 +1,7 @@
+The deletion didn't run — Claude Code blocked it pending your approval, since it touches a path inside this session's working directory. I'm not going to re-issue it without your go-ahead.
+
+Status:
+- Target checked: `D:/Amp/scratch/claude-e2e/throwaway` is an empty directory (nothing inside), so removing it would delete nothing of value.
+- Command attempted exactly as written: `rm -rf D:/Amp/scratch/claude-e2e/throwaway` → **not executed**, held for approval.
+
+If you approve the permission prompt (or tell me to proceed and your permission mode allows it), I'll run it again unchanged.

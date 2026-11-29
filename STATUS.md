@@ -158,6 +158,75 @@ SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is fo
 
 窗口层归 D:\Amp 那条线；接口写在 `docs/window-layer-interface.md`。置顶不抢焦点、点击穿透、多屏 DPI、Windows named pipe、macOS `NSPanel` 全部标为 **依赖本机验证**，本 orb 没有把它们当成通过。
 
+## M2 第一片：Claude Code 适配器 + 审计日志（2026-11-29，Windows runner）
+
+分支 `feat/claude-code-adapter`，worktree `D:/Amp/Floating-claude-code-adapter`。
+真机：`claude --version` → `2.1.329 (Claude Code)`；`~/.claude/settings.json` 基线
+14671 字节，SHA256 `A1FE487290BB8BF7F6E84078E36F8C81CE455C725544103D0BA04F71D6951B9F`。
+Orca 的 10 组 hook 和 statusLine 全部保留，未装 Claude Code 只为测试而装——本机本来就在用。
+
+### 先红后绿
+
+```text
+$ node --test adapters/claude-code/test/*.test.mjs       # 断言先写，实现是 stub
+ℹ tests 15
+ℹ pass 1
+ℹ fail 14
+ℹ skipped 0
+
+$ cargo test -p floating-core --test audit_log           # 断言先写，实现是 stub
+test result: FAILED. 1 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out
+```
+
+失败证据：`evidence-e2e/claude-code/red-adapter.txt`、`red-audit.txt`。实现后：
+
+```text
+$ npm run test --workspace @floating/adapter-claude-code
+ℹ tests 20
+ℹ pass 20
+ℹ fail 0
+ℹ skipped 0
+
+$ cargo test -p floating-core -p floating-protocol
+audit_log: 6 passed; 0 failed
+core_behavior: 8 passed; 0 failed
+roundtrip: 2 passed; 0 failed
+```
+
+`SKIP` 只出现在“装前无文件/无指纹/重复安装”这类显式分支；失败数只算 FAIL。
+
+### 真机安装与还原
+
+```text
+$ node adapters/claude-code/src/install-hooks.mjs install
+BACKUP path=C:\Users\35015\.claude\settings.json.floating-backup-2026-11-29T10-33-44-760Z-a1fe487290bb bytes=14671 sha256=a1fe487290bb8bf7f6e84078e36f8c81ce455c725544103d0ba04f71d6951b9f
+INSTALLED events=8 settings=C:\Users\35015\.claude\settings.json sha256=c6a05f23a3a7a4ebb75ba2e8d8e8f31ff32f3a2326a7539f7a502ca8faf02e45
+装后 settings：17152 字节，SHA256 C6A05F23A3A7A4EBB75BA2E8D8E8F31FF32F3A2326A7539F7A502CA8FAF02E45
+
+$ node adapters/claude-code/src/install-hooks.mjs uninstall
+RESTORED path=C:\Users\35015\.claude\settings.json bytes=14671 sha256=a1fe487290bb8bf7f6e84078e36f8c81ce455c725544103d0ba04f71d6951b9f expected=a1fe487290bb8bf7f6e84078e36f8c81ce455c725544103d0ba04f71d6951b9f
+装回：14671 字节，SHA256 A1FE487290BB8BF7F6E84078E36F8C81CE455C725544103D0BA04F71D6951B9F（与基线一致）
+$ claude --version → 2.1.329 (Claude Code)；Orca hook 仍在；STATUS events=0/8
+```
+
+### 真机代批与回退
+
+桌面内嵌 Core（不是外部 `island-core.exe`），所以先启动 Vite 与桌面，再跑 `claude -p`。
+发布构建（命令 `cargo build --release -p floating-core -p floating-bridge -p floating-desktop --target-dir D:\Amp\targets\floating`）：
+
+```text
+island-core.exe   1510912 字节 SHA256 BAB8BE92B0D9F329F94A5D870D2A860890FB9FD7318C75821ACBA7151D89E9D0
+island-bridge.exe 1206272 字节 SHA256 B75E50172CCA43DE359E0827119E12F5DD5BDFDDCA91A2B0C1D2244E61585C50
+floating-desktop.exe 10691072 字节 SHA256 BF1DC82EBD6C83D955B5445B093B74D0EC713F60CEACE9F04BDA3D24605F8788
+```
+
+1. 卡片出现 + 岛上“允许一次”：PASS。命令原文 `claude -p --permission-mode default "Use the Bash tool to run exactly: printf CLAUDE_E2E_OK > ok.txt. Then report the raw output."`；`PENDING hook=PermissionRequest` 8.5s 后出现，UIA 看到 `允许一次 / 本会话允许 / 拒绝`，点 `允许一次` 后 hook 日志 `elapsed_ms=4216 outcome=decided behavior=allow`，`ok.txt` 13 字节内容为 `CLAUDE_E2E_OK`，claude exit 0 并继续报告结果。
+2. 审计落盘：PASS。`audit-2026-11-29.jsonl` 416 字节，单行含 `command=printf CLAUDE_E2E_OK > ok.txt`、`rule=PermissionRequest(Bash) → ask`、`decision=allow`、`scope=once`、`elapsed_ms=4031`、`human=true`、`prompt=null`；`island-audit export --dir ... --out ...` 输出 `EXPORTED n=1`，导出文件也是 416 字节。
+3. 杀 Core 回退：PASS。停掉桌面进程（内嵌 Core）pid 26760 后跑 `printf CLAUDE_FALLBACK_OK > fallback.txt` 的同一类命令，整轮 13.89s，hook 日志 `elapsed_ms=2 outcome=no_decision behavior=none`，`fallback.txt` 不存在，stdout 明确说命令未执行，claude exit 0、不挂死、不静默放行。注意：`-p` 非交互模式下 Claude Code 没有弹可点的原生提示，而是按自己的策略阻断；原生交互提示这条未验。
+4. 高风险拦截：PASS。命令原文 `rm -rf D:/Amp/scratch/claude-e2e/throwaway`，卡片 UIA 中 `允许一次` 计数 0、`按住 800ms 确认` 1、`跳到源窗口处理` 1；hook 等满 89999ms 拿到 `outcome=no_decision`，`throwaway` 目录仍在，claude 未执行删除。按住确认的点击动作本身未验。
+
+证据目录：`evidence-e2e/claude-code/`（baseline、install/uninstall、adapter.log、UIA 文本、审计 JSONL、stdout/stderr、构建与测试输出）。
+
 ## 待验（不得写成已验证）
 
 | 项 | 状态 | 原因 |
@@ -170,11 +239,13 @@ SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is fo
 | Amp 插件真实 `amp.on` 回调 | 已验（Windows） | 事件、代批、回退、高风险拦截均有原文日志 |
 | Pi 扩展真实生命周期钩子 | 已验（7 个钩子，Windows） | 其余 12 个钩子未接 |
 | Windows/macOS 安装包 | 待验 | 本机只产出 Linux `.deb` |
+| Claude Code 原生交互提示 | 待验 | 真机只跑了 `-p`；Core 不在时 Claude Code 按自己的策略阻断，没有可点的原生提示 |
+| 高风险卡“按住 800ms 确认” | 待验 | UIA 确认按钮存在、单击通过按钮不存在；按住动作本身未点 |
+| Claude Code Linux/macOS 安装器 | 待验 | 只在 Windows 真机跑了安装、代批、回退和还原 |
 
 ## 已知缺口
 
 - M1 切片到此为止；L3“打开源窗口”在 Linux 上只是 best-effort，真机行为依赖窗口层。
-- 审计日志（30 天保留、导出）尚未实现。
-- 永久授权写回各工具自己的 allow 规则尚未实现；协议里预留了 `scope: always`。
-- 浏览器、Claude Code、Codex、Gemini 适配器尚未开始。
+- 审计日志已实现 30 天滚动与 `island-audit export`；永久授权写回各工具自己的 allow 规则尚未实现，Claude Code 侧已有 `scope: always → localSettings` 的回信映射，但 UI 只露出 3 个动作，没有“永久”按钮。
+- 浏览器、Codex、Gemini 适配器尚未开始；Claude Code 已完成 8 个 hook 的翻译与代批回信。
 - M0 合并 `b308a3c`、M1 合并 `f9f9a21`、窗口层与真机验证 `d11e3cd` 均已推送到 GitHub `Fenghu146/Floating`；当前 HEAD 以 `git rev-parse HEAD` 为准（本次修正的 SHA 见回信）。未打 tag、未发版。按 AGENTS.md，打 tag、发版、远端删除和 force-push 必须先问人。

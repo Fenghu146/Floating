@@ -1,0 +1,15 @@
+{
+  "name": "@floating/adapter-claude-code",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/hook.mjs",
+  "scripts": {
+    "install-hooks": "node src/install-hooks.mjs install",
+    "uninstall-hooks": "node src/install-hooks.mjs uninstall",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@floating/protocol-client": "*"
+  }
+}

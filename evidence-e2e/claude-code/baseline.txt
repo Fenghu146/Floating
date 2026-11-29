@@ -1,0 +1,10 @@
+BASELINE (recorded 2026-11-29, Windows runner)
+cmd: claude --version
+2.1.329 (Claude Code)
+cmd: Get-Item -LiteralPath $p | Select Length
+settings path=C:\Users\35015\.claude\settings.json bytes=14671
+cmd: (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash
+settings sha256=A1FE487290BB8BF7F6E84078E36F8C81CE455C725544103D0BA04F71D6951B9F
+cmd: Get-Content -Raw -LiteralPath $p | ConvertFrom-Json | Select -ExpandProperty hooks | Get-Member -MemberType NoteProperty | Select -ExpandProperty Name
+hook events: PermissionRequest,PostToolUse,PostToolUseFailure,PreToolUse,Stop,StopFailure,SubagentStart,SubagentStop,TeammateIdle,UserPromptSubmit
+Orca PermissionRequest command present: True

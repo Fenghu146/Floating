@@ -5,6 +5,7 @@
     "adapters/shared",
     "adapters/amp",
     "adapters/pi",
+    "adapters/claude-code",
     "apps/desktop"
   ],
   "scripts": {

@@ -1,0 +1,32 @@
+
+> @floating/adapter-claude-code@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ all eight Claude Code hooks translate into the unified event model (1.0627ms)
+✔ PermissionRequest is blocking and carries the raw command and a deadline (1.1584ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.2294ms)
+✔ allow once returns only behavior=allow (0.2452ms)
+✔ allow for the session writes an in-memory permission rule (0.119ms)
+✔ allow forever writes a persistent rule to localSettings (0.0893ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.123ms)
+✔ updatedInput is merged into the original tool input (0.1167ms)
+✔ deny carries message and interrupt (0.1907ms)
+✔ no decision, fallback and unknown behavior produce no output (0.2221ms)
+✔ parse failure returns zero stdout bytes (147.1782ms)
+✔ Core absent returns zero stdout bytes (182.7944ms)
+✔ malformed decision envelope returns zero stdout bytes (243.7404ms)
+✔ non-decided envelope returns zero stdout bytes (298.7499ms)
+✔ decided envelope produces Claude Code hookSpecificOutput (257.9121ms)
+✔ install merges all eight events, keeps other hooks, and records a backup SHA (16.1908ms)
+✔ install is idempotent and does not overwrite the original SHA (12.5828ms)
+✔ uninstall restores the exact original bytes and SHA (17.3651ms)
+✔ uninstall after user edits removes only our entries (16.9013ms)
+✔ hook command carries the fingerprint and points at hook.mjs (0.2327ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1326.7523

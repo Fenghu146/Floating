@@ -1,0 +1,117 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling serde_core v1.0.229
+   Compiling utf8parse v0.2.2
+   Compiling anstyle v1.0.14
+   Compiling once_cell_polyfill v1.70.2
+   Compiling zmij v1.0.23
+   Compiling colorchoice v1.0.5
+   Compiling serde v1.0.229
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling serde_json v1.0.154
+   Compiling clap_lex v1.1.2
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling windows-sys v0.61.2
+   Compiling anstyle-parse v1.0.0
+   Compiling bytes v1.12.2
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling anstyle-wincon v3.0.11
+   Compiling anstyle-query v1.1.5
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling anstream v1.0.0
+   Compiling syn v3.0.10
+   Compiling clap_builder v4.6.10
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling clap_derive v4.6.9
+   Compiling tokio v1.54.1
+   Compiling clap v4.6.10
+   Compiling floating-protocol v0.1.0 (D:\Amp\Floating-claude-code-adapter\crates\protocol)
+warning: unused import: `std::path::PathBuf`
+ --> crates\protocol\src\transport.rs:2:5
+  |
+2 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-protocol` (lib) generated 1 warning (run `cargo fix --lib -p floating-protocol` to apply 1 suggestion)
+   Compiling floating-core v0.1.0 (D:\Amp\Floating-claude-code-adapter\crates\core)
+warning: field `retention_days` is never read
+  --> crates\core\src\audit.rs:53:5
+   |
+51 | pub struct AuditLog {
+   |            -------- field in this struct
+52 |     dir: PathBuf,
+53 |     retention_days: u32,
+   |     ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.27s
+     Running tests\audit_log.rs (D:\cargo-target\debug\deps\audit_log-d98c12724b2dff95.exe)
+
+running 6 tests
+test prompt_is_recorded_only_with_explicit_opt_in ... FAILED
+test decision_record_captures_command_rule_elapsed_and_human ... FAILED
+test export_filters_by_time_range ... FAILED
+test daily_rotation_writes_one_jsonl_file_per_day ... FAILED
+test append_applies_retention_cleanup ... ok
+test small_retention_threshold_prunes_expired_files ... FAILED
+
+failures:
+
+---- prompt_is_recorded_only_with_explicit_opt_in stdout ----
+
+thread 'prompt_is_recorded_only_with_explicit_opt_in' (29104) panicked at crates\core\tests\audit_log.rs:196:5:
+assertion `left == right` failed
+  left: None
+ right: Some("SECRET_PROMPT")
+
+---- decision_record_captures_command_rule_elapsed_and_human stdout ----
+
+thread 'decision_record_captures_command_rule_elapsed_and_human' (32708) panicked at crates\core\tests\audit_log.rs:179:5:
+assertion `left == right` failed
+  left: 0
+ right: 1800000000000
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- export_filters_by_time_range stdout ----
+
+thread 'export_filters_by_time_range' (17864) panicked at crates\core\tests\audit_log.rs:171:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- daily_rotation_writes_one_jsonl_file_per_day stdout ----
+
+thread 'daily_rotation_writes_one_jsonl_file_per_day' (3868) panicked at crates\core\tests\audit_log.rs:123:5:
+assertion `left == right` failed
+  left: []
+ right: ["audit-stub.jsonl", "audit-stub.jsonl"]
+
+---- small_retention_threshold_prunes_expired_files stdout ----
+
+thread 'small_retention_threshold_prunes_expired_files' (4764) panicked at crates\core\tests\audit_log.rs:143:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+
+failures:
+    daily_rotation_writes_one_jsonl_file_per_day
+    decision_record_captures_command_rule_elapsed_and_human
+    export_filters_by_time_range
+    prompt_is_recorded_only_with_explicit_opt_in
+    small_retention_threshold_prunes_expired_files
+
+test result: FAILED. 1 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p floating-core --test audit_log`

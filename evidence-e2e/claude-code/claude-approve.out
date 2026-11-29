@@ -1,0 +1,7 @@
+The command produced no output.
+
+```
+(no output — exit code 0)
+```
+
+`ok.txt` was created in `D:\Amp\scratch\claude-e2e` containing `CLAUDE_E2E_OK` (no trailing newline, since `printf` was used without `\n`).
