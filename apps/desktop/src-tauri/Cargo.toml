@@ -23,3 +23,5 @@ windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Wind
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSResponder", "NSWindow", "NSView"] }
 objc2-foundation = { version = "0.3", features = ["NSGeometry", "objc2-core-foundation"] }
+core-graphics = { version = "0.25", features = ["catalina"] }
+core-foundation = "0.10"

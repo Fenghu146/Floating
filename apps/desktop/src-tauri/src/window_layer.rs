@@ -245,17 +245,22 @@ mod platform {
     /// NSWindow consumes a click even when `contentView.hitTest:` returns nil.
     /// Ignoring mouse events while the pointer is outside the pill is what
     /// actually lets the click reach the app behind the transparent padding.
-    pub fn sync_pointer_hit() {
+    /// Called from the HID event tap for mouse moves and clicks; no timer.
+    pub fn on_pointer_event(screen_x: f64, screen_y: f64) {
         let Some(panel) = panel_ptr() else { return };
         if *MANUAL_IGNORE.get_or_init(|| Mutex::new(false)).lock().unwrap() {
             return;
         }
         unsafe {
             let frame: NSRect = msg_send![panel, frame];
-            let mouse: NSPoint = msg_send![class!(NSEvent), mouseLocation];
-            // NSEvent.mouseLocation and NSWindow.frame share AppKit's
-            // bottom-left origin; no Y inversion here.
-            let local = NSPoint::new(mouse.x - frame.origin.x, mouse.y - frame.origin.y);
+            // CoreGraphics events use top-left screen coordinates; NSWindow
+            // frames use AppKit's bottom-left origin.
+            let screen_height = screen_metrics().ok().map(|(frame, _, _)| frame.size.height);
+            let Some(screen_height) = screen_height else { return };
+            let local = NSPoint::new(
+                screen_x - frame.origin.x,
+                screen_height - screen_y - frame.origin.y,
+            );
             let bounds = NSRect::new(NSPoint::new(0.0, 0.0), frame.size);
             let ignore = !inside_island(local, bounds);
             let last = LAST_AUTO_IGNORE.get_or_init(|| Mutex::new(None));
@@ -399,16 +404,38 @@ pub fn panel_is_visible() -> bool {
 }
 
 #[cfg(target_os = "macos")]
-pub fn start_pointer_watch(handle: tauri::AppHandle) {
-    tauri::async_runtime::spawn(async move {
-        loop {
-            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
-            if handle
-                .run_on_main_thread(|| platform::sync_pointer_hit())
-                .is_err()
-            {
-                break;
-            }
-        }
-    });
+pub fn start_pointer_tap() {
+    use core_foundation::runloop::{kCFRunLoopCommonModes, CFRunLoop};
+    use core_graphics::event::{
+        CallbackResult, CGEventTap, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement,
+        CGEventType,
+    };
+
+    // A HID-level, listen-only tap sees real and injected pointer events before
+    // AppKit dispatches them; nothing wakes while the pointer is still.
+    let tap = CGEventTap::new(
+        CGEventTapLocation::HID,
+        CGEventTapPlacement::HeadInsertEventTap,
+        CGEventTapOptions::ListenOnly,
+        vec![
+            CGEventType::MouseMoved,
+            CGEventType::LeftMouseDown,
+            CGEventType::LeftMouseUp,
+            CGEventType::RightMouseDown,
+            CGEventType::RightMouseUp,
+        ],
+        |_proxy, _kind, event| {
+            let point = event.location();
+            platform::on_pointer_event(point.x, point.y);
+            CallbackResult::Keep
+        },
+    )
+    .expect("CGEventTap for the island hit region");
+    let source = tap
+        .mach_port()
+        .create_runloop_source(0)
+        .expect("event tap runloop source");
+    CFRunLoop::get_current().add_source(&source, unsafe { kCFRunLoopCommonModes });
+    tap.enable();
+    std::mem::forget(tap);
 }

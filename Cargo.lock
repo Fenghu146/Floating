@@ -901,6 +901,8 @@ dependencies = [
 name = "floating-desktop"
 version = "0.1.0"
 dependencies = [
+ "core-foundation",
+ "core-graphics",
  "floating-core",
  "floating-protocol",
  "objc2",

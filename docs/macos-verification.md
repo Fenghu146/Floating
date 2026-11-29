@@ -178,11 +178,15 @@ blocking 态 380x260 pt；可见身体顶部内缩 16 pt，顶部两角半径 26
 `ignoreMouseEvents=true`；只有身体外才让位给下面的应用。
 `blocking` 只把窗口 520x112 放大到 760x520 physical pixels，不决定命中策略。
 
-实现两点：content view 的 `hitTest:` 在岛体外返回 `nil`；仅靠 `nil` 不够，
-`NSWindow` 仍会消费事件，因此另有一个 25 ms 的主线程轮询，用
-`NSEvent.mouseLocation` 判断指针是否在岛体内，并同步 panel 的
-`ignoresMouseEvents`。显式调用 `set_click_through(true)` 时轮询让位，
-整窗强制穿透；调用 `false` 后回到上面的默认身体命中策略。
+实现两点：content view 的 `hitTest:` 在岛体外返回 `nil`；**仅靠 `nil` 不够**，
+`NSWindow` 仍会消费事件，所以必须同步 panel 的 `ignoresMouseEvents`。
+早期是用 25 ms 主线程轮询判断指针位置，已删；现在是 listen-only 的 HID
+`CGEventTap`，只在 `MouseMoved` 和左右键 down/up 事件到达时按指针坐标切换，
+没有常驻定时器，空闲时不醒主线程。显式调用 `set_click_through(true)` 时事件监听
+不再自动改状态，整窗强制穿透；调用 `false` 后回到默认身体命中策略。
+
+没有采用“出矩形延迟 150–200 ms 再置回 `true`”的滞回：它和“移出岛体后立刻点
+下层不被挡”的竞态要求冲突。这里选择进出都立即切换，竞态结果见下。
 
 实测三组（先用 `CGWarpMouseCursorPosition` 把真实指针移到目标点，再用 AX hit
 看命中了谁）：
@@ -217,6 +221,51 @@ pid=56677                         # Chrome
 原始输出含圆角外第四点：
 [`evidence/macos/hit-region.txt`](evidence/macos/hit-region.txt)；
 展开态截图：[`evidence/macos/hit-region-blocking.png`](evidence/macos/hit-region-blocking.png)。
+
+#### 空闲 CPU：轮询 vs 事件驱动
+
+同一台机器，启动后预热 5 秒，指针移到屏幕别处 `(100,500)`，再空闲 10 秒：
+
+```text
+$ ps -o %cpu,rss -p <pid>
+$ top -l 12 -s 1 -pid <pid> -stats cpu,mem
+
+25 ms 轮询（改之前）: %CPU samples=0.0,1.3,1.5,1.5,1.4,1.4,1.4,1.4,1.4,1.4,1.5,1.4
+                       n=12 mean=1.30 median=1.40 min=0.00 max=1.50
+CGEventTap（改之后）: %CPU samples=0.0,0.7,0.8,0.9,0.9,0.8,1.0,0.9,0.9,0.8,0.9,0.9
+                       n=12 mean=0.79 median=0.90 min=0.00 max=1.00
+```
+
+中位数降低约 36%；剩余开销来自 WebView 与机器上其他进程，不再有 40 Hz 的
+主线程唤醒。原始输出与脚本：
+[`cpu-before.txt`](evidence/macos/cpu-before.txt)、
+[`cpu-after.txt`](evidence/macos/cpu-after.txt)、
+[`collect-cpu.sh`](evidence/macos/collect-cpu.sh)。
+
+#### 进出岛体的即时点击竞态
+
+用 `move.swift` 发出真实顺序的 `MouseMoved`，紧跟 `raceclick.swift` 的
+down/up（两者之间没有人为 sleep）：
+
+```text
+$ # A: 从 (580,45) 岛体外快速移入 (620,70)，立刻点“岛”按钮
+$ swift docs/evidence/macos/move.swift 580 45
+$ swift docs/evidence/macos/move.swift 620 70
+$ swift docs/evidence/macos/raceclick.swift 620 70
+RACE_CLICK 620.0,70.0
+# 随后 AX hit = AXButton title="收起列表"：第一下就生效，没有被吞
+
+$ # B: 从 (620,70) 岛体内快速移出到 (580,45) Chrome 地址栏，立刻点击
+$ swift docs/evidence/macos/move.swift 620 70
+$ swift docs/evidence/macos/move.swift 580 45
+$ swift docs/evidence/macos/raceclick.swift 580 45
+RACE_CLICK 580.0,45.0
+$ swift docs/evidence/macos/axhit.swift 580 45
+pid=56677                         # Google Chrome，下面应用收到
+# 岛按钮仍是“收起列表”，说明这次外部点击没改动岛状态
+```
+
+完整原文：[`evidence/macos/hit-region-races.txt`](evidence/macos/hit-region-races.txt)。
 
 **全窗强制穿透的命令仍只是接口，产品触发策略未定。**
 `invoke("set_click_through", { ignore: bool })` 没有任何 UI 调用方；

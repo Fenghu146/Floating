@@ -1,0 +1,39 @@
+PID=62193 CHROME_PID=56677
+
+$ swift .amp/in/windows_for_pid.swift <pid> | grep -v layer=0
+PID=62193 number=7030 name= layer=3 alpha=1.0 onscreen=true bounds=["Height": 56, "Width": 260, "Y": 38, "X": 574]
+PID=62193 number=7029 name=Floating layer=5 alpha=1.0 onscreen=false bounds=["Height": 57, "Width": 260, "Y": 398, "X": 574]
+
+# 竞态 A：从岛体外快速移入岛体，随后立刻点击“展开列表”按钮（无人工 sleep）
+$ swift .amp/in/move.swift 580 45
+MOVE 580.0,45.0
+$ swift .amp/in/move.swift 620 70
+MOVE 620.0,70.0
+$ swift .amp/in/raceclick.swift 620 70
+RACE_CLICK 620.0,70.0
+$ swift .amp/in/move.swift 620 70
+$ swift .amp/in/axhit.swift 620 70  # 首击应已生效，按钮变成“收起列表”
+AX hit status=-25208 point=(620.0,70.0)
+
+# 竞态 B：从岛体快速移出到 Chrome 地址栏，立刻点击（无人工 sleep）
+$ swift .amp/in/move.swift 620 70
+MOVE 620.0,70.0
+$ swift .amp/in/move.swift 580 45
+MOVE 580.0,45.0
+$ swift .amp/in/raceclick.swift 580 45
+RACE_CLICK 580.0,45.0
+$ swift .amp/in/axhit.swift 580 45  # 命中下层 Chrome
+AX hit status=0 point=(580.0,45.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677
+$ swift .amp/in/move.swift 620 70
+$ swift .amp/in/axhit.swift 620 70  # 岛状态未被这次外部点击改动
+AX hit status=0 point=(620.0,70.0)
+role=Optional(AXButton) title=Optional(收起列表) description=Optional(收起列表)
+pid=62193
+$ osascript -e front
+Google Chrome
+
+$ ps -o pid,comm -p <chrome-pid>
+  PID COMM
+56677 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome

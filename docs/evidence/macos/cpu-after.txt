@@ -1,0 +1,16 @@
+# after
+PID=61804
+
+$ ps -o %cpu,rss -p <pid>   # before 10s idle
+ %CPU    RSS
+  0.5 111472
+
+$ top -l 12 -s 1 -pid <pid> -stats cpu,mem   # 11 sampled %CPU values
+%CPU samples:
+0.0,0.7,0.8,0.9,0.9,0.8,1.0,0.9,0.9,0.8,0.9,0.9
+
+$ ps -o %cpu,rss -p <pid>   # after 10s idle
+ %CPU    RSS
+  0.4 111440
+
+# summary: n=12 mean=0.79 median=0.90 min=0.00 max=1.00 (HID event tap, 10s idle)

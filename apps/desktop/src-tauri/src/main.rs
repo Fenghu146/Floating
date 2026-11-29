@@ -116,7 +116,7 @@ fn main() {
             let island = app.get_webview_window("main").expect("main window");
             window_layer::apply_initial(&island).map_err(std::io::Error::other)?;
             #[cfg(target_os = "macos")]
-            window_layer::start_pointer_watch(app.handle().clone());
+            window_layer::start_pointer_tap();
 
             let app_handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
