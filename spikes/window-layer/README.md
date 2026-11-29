@@ -1,5 +1,8 @@
 # Windows window-layer spike (Tauri 2)
 
+**这是验证用代码，不是产品代码，验证过就冻结。** 不要从这里继续做产品功能；
+产品实现落在 `apps/desktop/`，本目录只保留当次真机验证的源码、脚本和证据。
+
 Minimal Tauri 2 app used to verify the M0 window requirements on Windows before
 building the real island shell. It is deliberately standalone: no React bundle,
 no protocol crate, one HTML file and one Rust file.
@@ -9,7 +12,7 @@ no protocol crate, one HTML file and one Rust file.
 ```powershell
 $env:CARGO_TARGET_DIR = 'D:\Amp\targets\floating'
 $env:PATH = 'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64;' + $env:PATH
-cargo build --release --manifest-path 'D:\Amp\Floating\spike-window\src-tauri\Cargo.toml'
+cargo build --release --manifest-path 'D:\Amp\Floating\spikes\window-layer\src-tauri\Cargo.toml'
 ```
 
 ## Test setup

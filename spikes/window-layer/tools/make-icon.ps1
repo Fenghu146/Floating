@@ -1,4 +1,4 @@
-$dir = 'D:\Amp\Floating\spike-window\src-tauri\icons'
+$dir = 'D:\Amp\Floating\spikes\window-layer\src-tauri\icons'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $out = Join-Path $dir 'icon.ico'
 $header = [byte[]](0,0,1,0,1,0)
