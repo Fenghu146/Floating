@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Floating browser E2E fixture</title></head>
+  <body>
+    <a id="download" href="/artifact.txt" download="browser-e2e.txt">download</a>
+    <script>
+      setTimeout(() => {
+        window.postMessage(
+          {
+            type: "floating:report",
+            version: 1,
+            title: "BROWSER_E2E_REPORT",
+            detail: "posted from a page",
+            phase: "working",
+            attention: "blocking",
+            fields: [{ k: "case", v: "browser-e2e" }],
+          },
+          "*",
+        );
+      }, 1500);
+      setTimeout(() => document.getElementById("download").click(), 2500);
+    </script>
+  </body>
+</html>

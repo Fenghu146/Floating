@@ -1,0 +1,6 @@
+
+DevTools listening on ws://127.0.0.1:59924/devtools/browser/de5393e3-0e58-4fbc-a016-996fcfbaeef6
+[14432:29652:1129/192512.398:ERROR:chrome\browser\extensions\api\messaging\native_message_process_host.cc:378] Error when writing to Native Messaging host: -101
+[14432:29652:1129/192513.444:ERROR:chrome\browser\extensions\api\messaging\native_message_process_host.cc:378] Error when writing to Native Messaging host: -101
+[14432:29652:1129/192513.576:ERROR:chrome\browser\extensions\api\messaging\native_message_process_host.cc:378] Error when writing to Native Messaging host: -101
+[14432:29652:1129/192513.775:ERROR:chrome\browser\extensions\api\messaging\native_message_process_host.cc:378] Error when writing to Native Messaging host: -101

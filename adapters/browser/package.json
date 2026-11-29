@@ -1,0 +1,15 @@
+{
+  "name": "@floating/adapter-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/native-host.mjs",
+  "scripts": {
+    "install-host": "node src/install-host.mjs install",
+    "uninstall-host": "node src/install-host.mjs uninstall",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@floating/protocol-client": "*"
+  }
+}

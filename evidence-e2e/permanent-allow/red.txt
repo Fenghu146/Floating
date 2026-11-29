@@ -1,0 +1,173 @@
+✔ all eight Claude Code hooks translate into the unified event model (1.9029ms)
+✖ PermissionRequest is blocking and carries the raw command and a deadline (1.3343ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.2004ms)
+✔ allow once returns only behavior=allow (0.3287ms)
+✔ allow for the session writes an in-memory permission rule (0.1085ms)
+✔ allow forever writes a persistent rule to localSettings (0.087ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.1258ms)
+✔ updatedInput is merged into the original tool input (0.1196ms)
+✔ deny carries message and interrupt (0.0987ms)
+✔ no decision, fallback and unknown behavior produce no output (0.2362ms)
+✖ parse failure returns zero stdout bytes (145.0759ms)
+✖ Core absent returns zero stdout bytes (143.1816ms)
+✖ malformed decision envelope returns zero stdout bytes (169.268ms)
+✖ non-decided envelope returns zero stdout bytes (201.7402ms)
+✖ decided envelope produces Claude Code hookSpecificOutput (253.8251ms)
+✔ install merges all eight events, keeps other hooks, and records a backup SHA (17.9982ms)
+✔ install is idempotent and does not overwrite the original SHA (10.7099ms)
+✔ uninstall restores the exact original bytes and SHA (17.9303ms)
+✔ uninstall after user edits removes only our entries (17.4537ms)
+✔ hook command carries the fingerprint and points at hook.mjs (0.2699ms)
+file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/permanent.test.mjs:3
+import { decisionToHookOutput, permanentRules, translateHook } from "../src/events.mjs";
+                               ^^^^^^^^^^^^^^
+SyntaxError: The requested module '../src/events.mjs' does not provide an export named 'permanentRules'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1
+✖ adapters\claude-code\test\permanent.test.mjs (130.1837ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 14
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1249.4468
+
+✖ failing tests:
+
+test at adapters\claude-code\test\events.test.mjs:48:1
+✖ PermissionRequest is blocking and carries the raw command and a deadline (1.3343ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'allow_once',
+      'allow_session',
+  -   'allow_always',
+      'deny'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/events.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'allow_once', 'allow_session', 'deny' ],
+    expected: [ 'allow_once', 'allow_session', 'allow_always', 'deny' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\hook.test.mjs:62:1
+✖ parse failure returns zero stdout bytes (145.0759ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:69:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\hook.test.mjs:73:1
+✖ Core absent returns zero stdout bytes (143.1816ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:80:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\hook.test.mjs:84:1
+✖ malformed decision envelope returns zero stdout bytes (169.268ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:87:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withFakeCore (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:56:12)
+      at async TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:85:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\hook.test.mjs:92:1
+✖ non-decided envelope returns zero stdout bytes (201.7402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:102:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withFakeCore (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:56:12)
+      at async TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:100:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\hook.test.mjs:107:1
+✖ decided envelope produces Claude Code hookSpecificOutput (253.8251ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:119:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withFakeCore (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:56:12)
+      at async TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/claude-code/test/hook.test.mjs:117:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\permanent.test.mjs:1:1
+✖ adapters\claude-code\test\permanent.test.mjs (130.1837ms)
+  'test failed'
+EXIT=1

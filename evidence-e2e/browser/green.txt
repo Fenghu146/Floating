@@ -1,0 +1,21 @@
+
+> @floating/adapter-browser@0.1.0 test
+> node --test test/*.test.mjs
+
+SKIP report attention: blocking coerced to notify
+✔ download progress, completion and failure become read-only unified events (5.2047ms)
+✔ download filename is a basename even when Chrome reports a full path (0.5171ms)
+✔ page report becomes a browser event and can never become an approval (1.6913ms)
+✔ invalid reports are skipped and oversized reports are capped (0.5369ms)
+✔ native messaging frames roundtrip JSON in both directions (1.0432ms)
+✔ a frame split across chunks is still read once (0.1548ms)
+✔ oversized frames print SKIP and do not become events (0.8494ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.4509
+EXIT=0

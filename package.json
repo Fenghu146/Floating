@@ -6,6 +6,7 @@
     "adapters/amp",
     "adapters/pi",
     "adapters/claude-code",
+    "adapters/browser",
     "apps/desktop"
   ],
   "scripts": {

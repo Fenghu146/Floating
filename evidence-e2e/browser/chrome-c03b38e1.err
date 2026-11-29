@@ -1,0 +1,3 @@
+
+DevTools listening on ws://127.0.0.1:53386/devtools/browser/e7f627e4-6e57-48a3-a97f-7100d638e838
+[30812:26608:1129/193044.495:ERROR:chrome\browser\extensions\api\messaging\native_message_process_host.cc:325] Native Messaging host tried sending a message that is 1346980691 bytes long.

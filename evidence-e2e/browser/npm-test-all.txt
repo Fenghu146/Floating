@@ -1,0 +1,83 @@
+
+> test
+> npm run test --workspaces --if-present
+
+
+> @floating/protocol-client@0.1.0 test
+> npm run build && node --test dist/test/*.test.js
+
+
+> @floating/protocol-client@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ returns a decided envelope (12.5952ms)
+✔ invalid envelope falls back to null (3.8321ms)
+✔ timeout returns null and sends no decision (91.9325ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.8375
+
+> @floating/adapter-claude-code@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ all eight Claude Code hooks translate into the unified event model (2.7254ms)
+✔ PermissionRequest is blocking and carries the raw command and a deadline (0.6511ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.2247ms)
+✔ allow once returns only behavior=allow (0.2386ms)
+✔ allow for the session writes an in-memory permission rule (0.1677ms)
+✔ allow forever writes a persistent rule to localSettings (0.614ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.1616ms)
+✔ updatedInput is merged into the original tool input (0.1643ms)
+✔ deny carries message and interrupt (0.1621ms)
+✔ no decision, fallback and unknown behavior produce no output (0.1874ms)
+✔ parse failure returns zero stdout bytes (154.2579ms)
+✔ Core absent returns zero stdout bytes (250.5605ms)
+✔ malformed decision envelope returns zero stdout bytes (268.9244ms)
+✔ non-decided envelope returns zero stdout bytes (272.5282ms)
+✔ decided envelope produces Claude Code hookSpecificOutput (242.5509ms)
+✔ install merges all eight events, keeps other hooks, and records a backup SHA (20.6341ms)
+✔ install is idempotent and does not overwrite the original SHA (12.6754ms)
+✔ uninstall restores the exact original bytes and SHA (15.7196ms)
+✔ uninstall after user edits removes only our entries (18.0655ms)
+✔ hook command carries the fingerprint and points at hook.mjs (0.1716ms)
+✔ permanent scope is an explicit action in the approval card (1.5642ms)
+✔ permanent allow ignores addDirectories suggestions and builds a Bash rule from tool_input (1.158ms)
+✔ permanent rules keep arguments, pipes and && exact without wildcards (0.2195ms)
+✔ permanent rules also allow the exact output-redirect target (0.0889ms)
+✔ quoted shell operators stay inside one exact rule (0.0918ms)
+✔ a literal star never becomes a wildcard allow rule (0.1111ms)
+✔ once and session scope never persist a localSettings rule (0.1529ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1538.6208
+
+> @floating/adapter-browser@0.1.0 test
+> node --test test/*.test.mjs
+
+SKIP report attention: blocking coerced to notify
+✔ download progress, completion and failure become read-only unified events (9.9151ms)
+✔ download filename is a basename even when Chrome reports a full path (0.4258ms)
+✔ page report becomes a browser event and can never become an approval (2.344ms)
+✔ invalid reports are skipped and oversized reports are capped (0.3204ms)
+✔ native messaging frames roundtrip JSON in both directions (1.2608ms)
+✔ a frame split across chunks is still read once (0.1657ms)
+✔ oversized frames print SKIP and do not become events (0.823ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.6644
+EXIT=0

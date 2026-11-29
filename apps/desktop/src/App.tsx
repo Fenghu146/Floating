@@ -156,7 +156,7 @@ function ApprovalCard({ card, onDecide, onOpen }: {
           </>
         ) : (
           <>
-            {(event.actions ?? []).slice(0, 3).map((action) => (
+            {(event.actions ?? []).map((action) => (
               <button
                 type="button"
                 key={action.id}

@@ -1,0 +1,8 @@
+Raw output from the command:
+
+```
+```
+
+(no stdout, no stderr — exit code 0)
+
+The `${...}` — rather, the message shown was just the harness note: `Shell cwd was reset to C:\Users\35015\AppData\Local\Temp\floating-permanent-f68db5fb\work`. Nothing was printed by `printf` itself since its output was redirected into `permanent.txt`.

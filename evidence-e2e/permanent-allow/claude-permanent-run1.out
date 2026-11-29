@@ -1,0 +1,3 @@
+Ran it. Raw output was empty — the command produced no stdout or stderr, and the shell reported success (the only line shown was the harness note that the cwd was reset to `C:\Users\35015\AppData\Local\Temp\floating-permanent-f68db5fb\work`).
+
+`permanent.txt` now contains `CLAUDE_PERMANENT_OK` (no trailing newline, since `printf` doesn't add one).

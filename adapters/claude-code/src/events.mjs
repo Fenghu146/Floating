@@ -41,6 +41,147 @@ const HIGH_RISK_PATTERNS = [
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const text = (value) => (typeof value === "string" && value.length > 0 ? value : null);
 
+function splitShellCommand(command) {
+  if (command.includes("$(") || command.includes("`") || /[|;&\n]\s*$/.test(command)) return [];
+  const parts = [];
+  let current = "";
+  let quote = null;
+  for (let index = 0; index < command.length; index += 1) {
+    const character = command[index];
+    if (quote) {
+      current += character;
+      if (character === "\\" && quote === '"' && index + 1 < command.length) current += command[++index];
+      else if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      current += character;
+      continue;
+    }
+    if (character === "\\" && index + 1 < command.length) {
+      current += character + command[++index];
+      continue;
+    }
+    let separator = null;
+    if (character === "&" && command[index + 1] === "&") separator = "&&";
+    else if (character === "|" && command[index + 1] === "|") separator = "||";
+    else if (character === "|" && command[index + 1] === "&") separator = "|&";
+    else if (character === "|" || character === ";" || character === "\n") separator = character;
+    else if (character === "&" && command[index + 1] !== ">") separator = "&";
+    if (separator) {
+      const part = current.trim();
+      if (part) parts.push(part);
+      current = "";
+      index += separator.length - 1;
+      continue;
+    }
+    current += character;
+  }
+  const last = current.trim();
+  if (last) parts.push(last);
+  return parts;
+}
+
+function shellWords(command) {
+  const words = [];
+  let current = "";
+  let quote = null;
+  let active = false;
+  for (const character of command) {
+    if (quote) {
+      if (character === quote) quote = null;
+      else current += character;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      active = true;
+      continue;
+    }
+    if (/\s/.test(character)) {
+      if (active) {
+        words.push(current);
+        current = "";
+        active = false;
+      }
+      continue;
+    }
+    current += character;
+    active = true;
+  }
+  if (active) words.push(current);
+  return words;
+}
+
+function exactFileRule(toolName, target) {
+  if (!target || target.includes("*") || target.startsWith("~") || target === "/dev/null") return null;
+  return { toolName, ruleContent: target };
+}
+
+function fileRules(parts) {
+  const rules = [];
+  for (const part of parts) {
+    const words = shellWords(part);
+    for (let index = 0; index < words.length; index += 1) {
+      const word = words[index];
+      let toolName = null;
+      let target = null;
+      if (/^\d*>>?$/.test(word)) {
+        toolName = "Edit";
+        target = words[index + 1];
+      } else if (/^\d*>>?.+/.test(word)) {
+        toolName = "Edit";
+        target = word.replace(/^\d*>>?/, "");
+      } else if (/^\d*<$/.test(word)) {
+        toolName = "Read";
+        target = words[index + 1];
+      } else if (/^\d*<.+/.test(word)) {
+        toolName = "Read";
+        target = word.replace(/^\d*</, "");
+      }
+      const rule = toolName ? exactFileRule(toolName, target) : null;
+      if (rule) rules.push(rule);
+    }
+    const tee = words.findIndex((word) => word === "tee" || word.endsWith("/tee"));
+    if (tee >= 0) {
+      for (const word of words.slice(tee + 1)) {
+        if (word.startsWith("-")) continue;
+        const rule = exactFileRule("Edit", word);
+        if (rule) rules.push(rule);
+      }
+    }
+  }
+  const seen = new Set();
+  return rules.filter((rule) => {
+    const key = `${rule.toolName}:${rule.ruleContent}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** Exact, non-wildcard rules derived from the tool input, never from permission_suggestions. */
+export function permanentRules(toolName, toolInput) {
+  const input = isObject(toolInput) ? toolInput : {};
+  const name = text(toolName);
+  if (!name) return [];
+  if (name === "Bash" || name === "PowerShell") {
+    const command = text(input.command);
+    if (!command) return [];
+    const parts = splitShellCommand(command);
+    if (parts.length === 0 || parts.some((part) => part.includes("*"))) return [];
+    return [
+      ...parts.map((ruleContent) => ({ toolName: name, ruleContent })),
+      ...fileRules(parts),
+    ];
+  }
+  const specifier =
+    text(input.file_path) ?? text(input.notebook_path) ?? text(input.path) ?? text(input.url);
+  if (!specifier || specifier.includes("*")) return [];
+  return [{ toolName: name, ruleContent: specifier }];
+}
+
 function toolFields(name, input) {
   const fields = [];
   const toolInput = isObject(input.tool_input) ? input.tool_input : {};
@@ -100,6 +241,7 @@ export function translateHook(input, now = Date.now()) {
     event.actions = [
       { id: "allow_once", label: "允许一次", style: "primary", reply: { behavior: "allow", scope: "once" } },
       { id: "allow_session", label: "本会话允许", style: "secondary", reply: { behavior: "allow", scope: "session" } },
+      { id: "allow_always", label: "本机永远允许", style: "secondary", reply: { behavior: "allow", scope: "always" } },
       { id: "deny", label: "拒绝", style: "danger", reply: { behavior: "deny" } },
     ];
     event.deadline = now + APPROVAL_TIMEOUT_MS;
@@ -125,7 +267,12 @@ function toolInputUpdate(reply, input) {
 function permissionUpdates(decision, input) {
   const scope = decision.reply.scope;
   if (scope !== "session" && scope !== "always") return undefined;
-  const destination = scope === "session" ? "session" : "localSettings";
+  if (scope === "always") {
+    const rules = permanentRules(input.tool_name, input.tool_input);
+    if (rules.length === 0) return undefined;
+    return [{ type: "addRules", rules, behavior: "allow", destination: "localSettings" }];
+  }
+  const destination = "session";
   const suggestions = Array.isArray(input.permission_suggestions) ? input.permission_suggestions : [];
   if (suggestions.some(isObject)) {
     return suggestions.filter(isObject).map((entry) => ({ ...entry, destination }));

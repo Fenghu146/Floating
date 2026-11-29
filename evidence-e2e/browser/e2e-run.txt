@@ -1,0 +1,31 @@
+2026-11-29T11:45:18.357Z CORE listening=\\.\pipe\floating-browser-01c556bf
+INSTALLED host=com.floating.island id=bgbgmlkdpmimmjnocbnhlkfcjkioilkd manifest=C:\Users\35015\AppData\Local\Floating\com.floating.island.json bytes=281 sha256=969eb0aeb74a05d9a2ef08e1b7242f1dcaae5b05d0f279ebb04435a271f95d3c previous=none
+2026-11-29T11:45:18.557Z EXTENSION_ID bgbgmlkdpmimmjnocbnhlkfcjkioilkd
+2026-11-29T11:45:18.561Z CHROME D:\Amp\scratch\browsers\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe "--user-data-dir=C:\\Users\\35015\\AppData\\Local\\Temp\\floating-browser-01c556bf" "--load-extension=D:\\Amp\\Floating-permanent-allow-and-browser\\adapters\\browser" "--disable-extensions-except=D:\\Amp\\Floating-permanent-allow-and-browser\\adapters\\browser" "--remote-debugging-port=58075" "--headless=new" "--disable-gpu" "--no-first-run" "--no-default-browser-check" "about:blank"
+2026-11-29T11:45:19.677Z SERVICE_WORKER chrome-extension://bgbgmlkdpmimmjnocbnhlkfcjkioilkd/service-worker.js
+2026-11-29T11:45:21.753Z CORE kind=browser id=browser-report-043ddf97-0196-4467-8db6-2e49f457e0cf phase=working attention=notify title=BROWSER_E2E_REPORT
+2026-11-29T11:45:22.588Z CORE kind=browser id=browser-download-1-in_progress-42eba9b2-3cf6-4918-bc79-cbb6e2097eda phase=working attention=none title=下载中：browser-e2e.txt
+2026-11-29T11:45:22.712Z CORE kind=browser id=browser-download-1-in_progress-86f59018-ef00-4aec-9cf0-6738abc503e5 phase=working attention=none title=下载中：download-1
+2026-11-29T11:45:22.741Z PAGE_STATE {"ready":"complete","injected":false,"href":"http://127.0.0.1:58076/fixture.html"}
+2026-11-29T11:45:22.830Z CORE kind=browser id=browser-download-1-complete-6f5c4e17-df0a-48dc-9a70-43c436cddfd2 phase=completed attention=notify title=下载完成：browser-e2e.txt
+2026-11-29T11:45:23.003Z DOWNLOAD path=C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf\downloads\browser-e2e.txt bytes=20
+2026-11-29T11:45:23.005Z EVENT report kind=browser zone=browser attention=notify actions=0
+2026-11-29T11:45:23.007Z EVENT download phase=working attention=none actions=0
+2026-11-29T11:45:23.008Z HOST_LOG bytes=1059 forwards=4
+2026-11-29T11:45:23.009Z PASS browser download and postMessage report reached the island as read-only events
+2026-11-29T11:45:23.419Z CHROME_STOP pid=30216 status=0 output=SUCCESS: The process with PID 13140 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 33640 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 13532 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 29528 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 37560 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 12820 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 9100 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 37852 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 38268 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 32708 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 2188 (child process of PID 30216) has been terminated.
+SUCCESS: The process with PID 30216 (child process of PID 12592) has been terminated.
+RESTORED host=com.floating.island previous=none removed=C:\Users\35015\AppData\Local\Floating\com.floating.island.json
+2026-11-29T11:45:23.500Z PROFILE C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf
+2026-11-29T11:45:23.501Z DELETE_PROFILE Remove-Item -LiteralPath 'C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf' -Recurse -Force
+EXIT=0

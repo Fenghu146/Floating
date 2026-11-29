@@ -1,0 +1,39 @@
+SKIP report attention: blocking coerced to notify
+✔ download progress, completion and failure become read-only unified events (10.7312ms)
+✖ download filename is a basename even when Chrome reports a full path (1.9932ms)
+✔ page report becomes a browser event and can never become an approval (2.0392ms)
+✔ invalid reports are skipped and oversized reports are capped (0.4351ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.6671
+
+✖ failing tests:
+
+test at adapters\browser\test\events.test.mjs:43:1
+✖ download filename is a basename even when Chrome reports a full path (1.9932ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\Temp\\browser-e2e.txt'
+  - 'browser-e2e.txt'
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-permanent-allow-and-browser/adapters/browser/test/events.test.mjs:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Temp\\browser-e2e.txt',
+    expected: 'browser-e2e.txt',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT=1
