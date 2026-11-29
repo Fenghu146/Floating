@@ -1,0 +1,3 @@
+floating-desktop: CGEventTap disabled (TapDisabledByTimeout); re-enabling
+FLOATING_TEST_TAP_RECOVERY disabled=true recovered=true count=1
+floating-desktop: CGEventTap disabled (TapDisabledByUserInput); re-enabling

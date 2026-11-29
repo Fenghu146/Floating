@@ -150,6 +150,21 @@ fn main() {
 
             let show = MenuItem::with_id(app, "show", "显示 / 隐藏", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
+            #[cfg(target_os = "macos")]
+            let permission = MenuItem::with_id(
+                app,
+                "permission",
+                if window_layer::tap_permission_ok() {
+                    "输入监视：已授权"
+                } else {
+                    "缺少输入监视权限：岛暂不可点击"
+                },
+                false,
+                None::<&str>,
+            )?;
+            #[cfg(target_os = "macos")]
+            let menu = Menu::with_items(app, &[&permission, &show, &quit])?;
+            #[cfg(not(target_os = "macos"))]
             let menu = Menu::with_items(app, &[&show, &quit])?;
             let icon = app.default_window_icon().cloned();
             let mut builder = TrayIconBuilder::new().menu(&menu).show_menu_on_left_click(false);

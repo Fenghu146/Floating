@@ -1,0 +1,2 @@
+floating-desktop: FLOATING_FORCE_TAP_DENIED=1 (test hook)
+floating-desktop: AXIsProcessTrusted=false（辅助功能/输入监视未授权）；tap 即使创建成功也收不到事件，岛进入全窗透传安全模式，需在 系统设置 > 隐私与安全性 授权后重启

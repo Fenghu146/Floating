@@ -25,3 +25,4 @@ objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSResponder", "
 objc2-foundation = { version = "0.3", features = ["NSGeometry", "objc2-core-foundation"] }
 core-graphics = { version = "0.25", features = ["catalina"] }
 core-foundation = "0.10"
+core-foundation-sys = "0.8"
