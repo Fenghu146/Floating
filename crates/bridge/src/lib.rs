@@ -25,6 +25,10 @@ pub fn now_millis() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as i64
 }
 
+pub fn now_us() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_micros() as i64
+}
+
 /// Sends one NDJSON event and waits for exactly one decision envelope.
 /// Any failure maps to `None`: the adapter must then return nothing so the
 /// source tool falls back to its own native prompt.

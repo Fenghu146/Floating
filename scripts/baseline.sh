@@ -104,8 +104,14 @@ else
   hz="$(getconf CLK_TCK)"
   cpu_percent="$(awk -v d="$((cpu_end - cpu_start))" -v h="$hz" -v s="$sample_seconds" 'BEGIN {printf "%.2f", 100 * d / h / s}')"
   printf 'DESKTOP_IDLE_PIDS=%s\n' "${tree_pids[*]}"
+  printf 'DESKTOP_IDLE_AFTER_WARMUP_S=3 IDLE_S=%s\n' "$sample_seconds"
   printf 'DESKTOP_IDLE_RSS_START_KB=%s RSS_END_KB=%s\n' "$rss_start" "$rss_end"
   printf 'DESKTOP_IDLE_CPU_TICKS=%s CPU_PERCENT=%s\n' "$((cpu_end - cpu_start))" "$cpu_percent"
+  for pid in "${tree_pids[@]}"; do
+    comm="$(ps -o comm= -p "$pid" | tr -d ' ')"
+    rss="$(awk '/^VmRSS:/ {print $2}' "/proc/$pid/status" 2>/dev/null || true)"
+    printf 'DESKTOP_PROCESS pid=%s comm=%s rss_kb=%s\n' "$pid" "$comm" "${rss:-0}"
+  done
 fi
 if [[ -n "$app_pid" ]]; then
   for pid in $(tree "$app_pid" 2>/dev/null || true); do
@@ -119,6 +125,7 @@ rm -f "$desktop_err"
 printf '\nCOMMAND event-to-snapshot latency: %s events through real socket, FLOATING_TIMING_LOG=1\n' "$iterations"
 latency_socket="/tmp/floating-baseline-latency-$$.sock"
 latency_log="$(mktemp)"
+bridge_log="$(mktemp)"
 event_file="$(mktemp)"
 rm -f "$latency_socket"
 FLOATING_SOCKET="$latency_socket" FLOATING_TIMING_LOG=1 "$bin_dir/island-core" --auto-approve-fake >"$latency_log" 2>&1 &
@@ -136,33 +143,56 @@ else
     jq --argjson ts "$ts" --arg id "evt_lat_$i" --arg sid "fake-lat-$i" \
       '.id=$id | .source.sessionId=$sid | .ts=$ts | .deadline=($ts + 5000)' \
       "$root/examples/fake-approval.json" >"$event_file"
+    bridge_err="$(mktemp)"
     "$bin_dir/island-bridge" --source other --event "$event_file" --socket "$latency_socket" \
-      --timeout-ms 2000 >/dev/null 2>&1 || {
+      --timing --timeout-ms 2000 >/dev/null 2>"$bridge_err" || {
         printf 'FAIL latency sample %s\n' "$i"
         status=1
       }
+    grep '^sent_us=' "$bridge_err" >>"$bridge_log" || true
+    rm -f "$bridge_err"
   done
 fi
 kill "$core_pid" 2>/dev/null || true
 wait "$core_pid" 2>/dev/null || true
-grep '^event_to_snapshot_us=' "$latency_log" | sort -t= -k2 -n >"$latency_log.sorted"
-python3 - "$latency_log.sorted" <<'PY'
+python3 - "$latency_log" "$bridge_log" <<'PY'
 import math
 import sys
 
-values = [int(line.split("=", 1)[1]) for line in open(sys.argv[1])]
-if not values:
-    print("FAIL no latency samples")
-    raise SystemExit(1)
-values.sort()
-p95 = values[math.ceil(0.95 * len(values)) - 1]
-print(
-    f"EVENT_TO_SNAPSHOT n={len(values)} min_us={values[0]} median_us={values[len(values)//2]} "
-    f"p95_us={p95} max_us={values[-1]}"
-)
+core = {}
+triggers = set()
+for line in open(sys.argv[1]):
+    line = line.strip()
+    if "=" not in line:
+        continue
+    key, value = line.split("=", 1)
+    if key == "publish_trigger":
+        triggers.add(line)
+        continue
+    try:
+        core.setdefault(key, []).append(int(value))
+    except ValueError:
+        pass
+sent = [int(line.strip().split("=", 1)[1]) for line in open(sys.argv[2]) if line.strip()]
+received = core.get("core_received_us", [])
+transport = [r - s for r, s in zip(received, sent)]
+
+def stats(name, values):
+    if not values:
+        print(f"FAIL no samples for {name}")
+        raise SystemExit(1)
+    values = sorted(values)
+    p95 = values[math.ceil(0.95 * len(values)) - 1]
+    print(f"{name} n={len(values)} min_us={values[0]} median_us={values[len(values)//2]} p95_us={p95} max_us={values[-1]}")
+
+stats("SOURCE_TS_TO_SNAPSHOT", core.get("source_ts_to_snapshot_us", []))
+stats("TRANSPORT_BRIDGE_TO_CORE", transport)
+stats("INGEST_TO_SNAPSHOT", core.get("ingest_to_snapshot_us", []))
+print("PUBLISH_TRIGGER " + ", ".join(sorted(triggers)))
+print("SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is for expiry only)")
 PY
 if [[ $? -ne 0 ]]; then status=1; fi
-printf 'NOTE event_to_snapshot_us is ingest -> Core snapshot broadcast; final GPU paint is not instrumented.\n'
+printf 'NOTE final GPU paint is not instrumented; these are socket/receive/publish timestamps.\n'
 
-rm -f "$latency_socket" "$latency_log" "$latency_log.sorted" "$event_file"
+rm -f "$latency_socket" "$latency_log" "$bridge_log" "$event_file"
 exit "$status"

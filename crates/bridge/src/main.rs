@@ -69,10 +69,12 @@ async fn main() -> ExitCode {
 
     let address = args.socket.unwrap_or_else(socket_address);
     let started = Instant::now();
+    let sent_us = floating_bridge::now_us();
     let result = send_and_wait(&address, event, args.timeout_ms).await;
     let elapsed_us = started.elapsed().as_micros();
     if args.timing {
         eprintln!("elapsed_us={elapsed_us}");
+        eprintln!("sent_us={sent_us}");
     }
     match result {
         Ok(Some(decision)) => {

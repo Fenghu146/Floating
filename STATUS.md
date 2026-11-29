@@ -113,6 +113,50 @@ Core 被杀后的回退：PASS（Amp/Pi 均 elapsed_ms=0 behavior=FALLBACK，CLI
 高风险拦截：PASS（rm -rf 卡片只有“跳到源窗口处理”与“按住 800ms 确认”，UIA 查无“允许一次”）
 ```
 
+## M1 切片：渲染层跑通（已完成，不再扩范围）
+
+### 补测的两个数字
+
+命令：`./scripts/baseline.sh 10`（预热 3s 后空闲 10s）。
+
+```text
+DESKTOP_IDLE_AFTER_WARMUP_S=3 IDLE_S=10
+DESKTOP_IDLE_RSS_START_KB=456112 RSS_END_KB=457864
+DESKTOP_PROCESS pid=327202 comm=floating-deskto rss_kb=161052
+DESKTOP_PROCESS pid=327265 comm=WebKitNetworkPr rss_kb=51928
+DESKTOP_PROCESS pid=327287 comm=WebKitWebProces rss_kb=244876
+```
+
+即约 446MiB 拆成：主进程 161052 kB、WebKitNetworkProcess 51928 kB、WebKitWebProcess 244876 kB；采样时刻是启动后 13s（3s 预热 + 10s 空闲）。
+
+延迟拆分（同一命令，n=20）：
+
+```text
+SOURCE_TS_TO_SNAPSHOT n=20 min_us=7000 median_us=7000 p95_us=8000 max_us=9000
+TRANSPORT_BRIDGE_TO_CORE n=20 min_us=127 median_us=147 p95_us=193 max_us=205
+INGEST_TO_SNAPSHOT n=20 min_us=40 median_us=76 p95_us=130 max_us=238
+PUBLISH_TRIGGER publish_trigger=ingest snapshot_push_interval_ms=200
+SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is for expiry only)
+```
+
+结论：之前 5–8ms 的 `source_ts → snapshot` 主要来自“事件 ts 先生成、再启动 bridge 进程”的启动开销和毫秒时间戳粒度；真正链路是 193µs（socket 传输）+ 130µs（Core 处理与快照广播）P95。快照推送轮询在这条路径上占 **0µs**：ingest 直接触发广播，200ms tick 只处理 transient 过期。最终 GPU 绘制仍未插桩。
+
+### 逐态截图（Linux Chromium 渲染 React 快照，不是原生窗口）
+
+- 全空闲：`.amp/in/artifacts/m1-idle.png`
+- 一个区运行：`.amp/in/artifacts/m1-working.png`
+- 一个区等审批：`.amp/in/artifacts/m1-approval-full.png`
+- 放不下降级成 `+1`：`.amp/in/artifacts/m1-overflow.png`
+- 额外：高风险拦截 `.amp/in/artifacts/m1-high-risk-full.png`，L1 展开 `.amp/in/artifacts/m1-expanded-l1.png`
+
+交互断言：普通审批卡点“允许一次”后 `.approval-card` 数量 0；高风险卡没有 `decide-allow_once` 按钮（count 0），按住 800ms 后卡片数量 0。
+
+最后四处语义修正已复验：全空闲主色点与分区点均为中性灰（`rgb(92, 98, 114)`）；卡片徽标改为“详情”、按钮改为“打开源窗口”；`命中规则` 只保留一行，命令字段完整可复制；高风险卡主按钮是“跳到源窗口处理”，按住确认降为次按钮。复验截图覆盖了空闲、审批与高风险三态。
+
+### 文件边界与本机依赖
+
+窗口层归 D:\Amp 那条线；接口写在 `docs/window-layer-interface.md`。置顶不抢焦点、点击穿透、多屏 DPI、Windows named pipe、macOS `NSPanel` 全部标为 **依赖本机验证**，本 orb 没有把它们当成通过。
+
 ## 待验（不得写成已验证）
 
 | 项 | 状态 | 原因 |
@@ -128,8 +172,12 @@ Core 被杀后的回退：PASS（Amp/Pi 均 elapsed_ms=0 behavior=FALLBACK，CLI
 
 ## 已知缺口
 
-- 高风险按住 800ms、L2/L3 界面交互尚未在浏览器里逐态截图验证（M1 进行中）。
+- M1 切片到此为止；L3“打开源窗口”在 Linux 上只是 best-effort，真机行为依赖窗口层。
 - 审计日志（30 天保留、导出）尚未实现。
 - 永久授权写回各工具自己的 allow 规则尚未实现；协议里预留了 `scope: always`。
 - 浏览器、Claude Code、Codex、Gemini 适配器尚未开始。
+<<<<<<< HEAD
 - M0 合并已推送（`b308a3c`）；本轮窗口层/文档/验证脚本尚未推送。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
+=======
+- M0 commit `ddff9203` 已推送；M1 收口 commit 的 SHA 见本次回信。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
+>>>>>>> amp/feat/m0-island

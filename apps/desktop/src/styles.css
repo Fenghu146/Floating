@@ -64,6 +64,10 @@ button {
   width: 9px;
   height: 9px;
   border-radius: 50%;
+  background: #5c6272;
+}
+
+.brand-dot.active {
   background: #50e6b2;
   box-shadow: 0 0 12px #50e6b2;
 }
@@ -90,6 +94,11 @@ button {
 .zone.compact {
   padding: 5px 7px;
   background: rgba(255, 255, 255, 0.045);
+}
+
+.zone.compact.idle-dot {
+  padding: 5px 4px;
+  background: transparent;
 }
 
 .zone-head {
@@ -304,6 +313,13 @@ button {
   color: #d8deec;
 }
 
+.card-fields dd.full-value {
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+}
+
 .matched-rule {
   margin: 4px 0 0;
   font-size: 10px;
@@ -351,7 +367,8 @@ button {
   font-weight: 700;
 }
 
-.action.danger {
+.action.danger,
+.action.hold {
   color: #ffb3b3;
   border-color: rgba(255, 107, 107, 0.45);
 }
