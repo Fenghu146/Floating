@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "evt_fake_approval",
+  "ts": 1763452800000,
+  "source": {
+    "kind": "other",
+    "sessionId": "fake-0001",
+    "zone": "other",
+    "label": "fake CLI"
+  },
+  "phase": "waiting",
+  "attention": "blocking",
+  "title": "Allow npm run test:unit?",
+  "detail": "~/work/floating",
+  "fields": [
+    { "k": "command", "v": "npm run test:unit" },
+    { "k": "rule", "v": "Bash(npm run *) -> ask" }
+  ],
+  "risk": { "level": "low", "reasons": [] },
+  "actions": [
+    {
+      "id": "allow_once",
+      "label": "允许一次",
+      "style": "primary",
+      "reply": { "behavior": "allow", "scope": "once" }
+    },
+    {
+      "id": "deny",
+      "label": "拒绝",
+      "style": "danger",
+      "reply": { "behavior": "deny" }
+    }
+  ],
+  "deadline": 4102444800000
+}

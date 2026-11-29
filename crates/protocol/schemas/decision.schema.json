@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floating.local/schemas/decision.schema.json",
+  "title": "DecisionEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "eventId", "sessionId", "outcome", "decidedAt"],
+  "properties": {
+    "v": { "type": "integer" },
+    "eventId": { "type": "string" },
+    "sessionId": { "type": "string" },
+    "outcome": { "$ref": "#/$defs/decisionOutcome" },
+    "actionId": { "type": "string" },
+    "reply": { "$ref": "event.schema.json#/$defs/reply" },
+    "confirmedHighRisk": { "type": "boolean" },
+    "decidedAt": { "type": "integer" },
+    "reason": { "type": "string" }
+  },
+  "$defs": {
+    "decisionOutcome": {
+      "type": "string",
+      "enum": ["decided", "no_decision", "timeout", "unavailable", "invalid"]
+    }
+  }
+}

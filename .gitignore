@@ -11,3 +11,12 @@ spikes/window-layer/evidence/02-dpi-aware.png
 spikes/window-layer/evidence/03-after-click.png
 spikes/window-layer/evidence/04-uia-click.png
 spikes/window-layer/evidence/05-after-move.png
+
+# M0 branch rules.
+apps/desktop/dist/
+adapters/*/dist/
+apps/desktop/src-tauri/gen/
+.amp/
+*.log
+!spikes/window-layer/evidence/*.log
+.DS_Store
