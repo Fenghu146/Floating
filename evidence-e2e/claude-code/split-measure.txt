@@ -1,0 +1,11 @@
+cmd: claude -p --permission-mode default "Use the Bash tool to run exactly: printf CLAUDE_SPLIT_OK > split.txt. Then report the raw output."
+PENDING event=cc-ed1e99b3-87b5-4996-911e-6b881f168590-PermissionRequest-1358863d-5eda-4c8c-935c-d52d3887fae6 at 2026-11-29T10:56:30.312Z
+click_before_utc=2026-11-29T10:56:32.1242625Z
+click_after_utc=2026-11-29T10:56:33.1530693Z
+audit decision ts=1795949793031 = 2026-11-29T10:56:33.031Z, elapsed_ms=2720
+HOOK received at 2026-11-29T10:56:33.137Z, elapsed_ms=2821 outcome=decided behavior=allow
+HUMAN_MS=1812
+OUR_CHAIN_TO_DECISION_MS=907 (upper bound: click event happens inside UIA Invoke, which returned 1029ms after click_before)
+DECISION_TO_HOOK_RECEIVED_MS=106
+TOTAL_HOOK_WALL_MS=2825 (log records 2821 at Date.now granularity)
+split.txt bytes=15 content=CLAUDE_SPLIT_OK

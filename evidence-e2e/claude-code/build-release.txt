@@ -1,0 +1,13 @@
+   Compiling floating-protocol v0.1.0 (D:\Amp\Floating-claude-code-adapter\crates\protocol)
+   Compiling floating-core v0.1.0 (D:\Amp\Floating-claude-code-adapter\crates\core)
+   Compiling floating-bridge v0.1.0 (D:\Amp\Floating-claude-code-adapter\crates\bridge)
+warning: unused import: `std::path::PathBuf`
+ --> crates\protocol\src\transport.rs:2:5
+  |
+2 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-protocol` (lib) generated 1 warning (run `cargo fix --lib -p floating-protocol` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 6.00s

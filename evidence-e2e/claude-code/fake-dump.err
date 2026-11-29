@@ -1,0 +1,8 @@
+FAKE_CORE listening=\\.\pipe\floating-dump-8d753205ce0c46b08b5e44cc2e10411b
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-SessionStart-eef73326-d4ed-4746-a3a3-a6f7f86ca052 attention=none
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-UserPromptSubmit-a71a7ca3-3b78-4426-b2e4-cad445e49ab7 attention=none
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-PreToolUse-call_00_ET_y3JCjzJLfKN2zxVizoxR8351 attention=none
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-PermissionRequest-52ba5da3-eefe-46cf-8691-36bbd0dcdc6c attention=blocking
+FAKE_CORE replied allow scope=always
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-PostToolUse-call_00_ET_y3JCjzJLfKN2zxVizoxR8351 attention=notify
+FAKE_CORE received id=cc-a648a281-80f0-47b0-b599-738c84ac2eb4-Stop-02230b8a-68d5-46e4-9111-4cf9f5a06a2f attention=notify

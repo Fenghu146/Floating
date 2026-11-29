@@ -1,0 +1,254 @@
+✖ all eight Claude Code hooks translate into the unified event model (2.0315ms)
+✖ PermissionRequest is blocking and carries the raw command and a deadline (0.1501ms)
+✖ prompt text is not put on the wire unless explicitly enabled (0.1284ms)
+✖ allow once returns only behavior=allow (0.8289ms)
+✖ allow for the session writes an in-memory permission rule (0.1115ms)
+✖ allow forever writes a persistent rule to localSettings (0.0763ms)
+✖ permission suggestions from Claude Code are echoed for a session allow (0.0896ms)
+✖ updatedInput is merged into the original tool input (0.0717ms)
+✖ deny carries message and interrupt (0.0803ms)
+✔ no decision, fallback and unknown behavior produce no output (0.2096ms)
+✖ install merges all eight events, keeps other hooks, and records a backup SHA (12.5843ms)
+✖ install is idempotent and does not overwrite the original SHA (7.2779ms)
+✖ uninstall restores the exact original bytes and SHA (6.1458ms)
+✖ uninstall after user edits removes only our entries (8.9408ms)
+✖ hook command carries the fingerprint and points at hook.mjs (6.7982ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 1
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.9651
+
+✖ failing tests:
+
+test at adapters\claude-code\test\events.test.mjs:31:1
+✖ all eight Claude Code hooks translate into the unified event model (2.0315ms)
+  AssertionError [ERR_ASSERTION]: SessionStart must translate
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:34:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\events.test.mjs:48:1
+✖ PermissionRequest is blocking and carries the raw command and a deadline (0.1501ms)
+  TypeError [Error]: Cannot read properties of null (reading 'phase')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:53:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at adapters\claude-code\test\events.test.mjs:63:1
+✖ prompt text is not put on the wire unless explicitly enabled (0.1284ms)
+  TypeError [Error]: Cannot read properties of null (reading 'fields')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:70:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\events.test.mjs:76:1
+✖ allow once returns only behavior=allow (0.8289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   hookSpecificOutput: {
+  -     decision: {
+  -       behavior: 'allow'
+  -     },
+  -     hookEventName: 'PermissionRequest'
+  -   }
+  - }
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:78:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: [Object] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\events.test.mjs:83:1
+✖ allow for the session writes an in-memory permission rule (0.1115ms)
+  TypeError [Error]: Cannot read properties of null (reading 'hookSpecificOutput')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:86:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\events.test.mjs:94:1
+✖ allow forever writes a persistent rule to localSettings (0.0763ms)
+  TypeError [Error]: Cannot read properties of null (reading 'hookSpecificOutput')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:97:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\events.test.mjs:100:1
+✖ permission suggestions from Claude Code are echoed for a session allow (0.0896ms)
+  TypeError [Error]: Cannot read properties of null (reading 'hookSpecificOutput')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:107:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\events.test.mjs:112:1
+✖ updatedInput is merged into the original tool input (0.0717ms)
+  TypeError [Error]: Cannot read properties of null (reading 'hookSpecificOutput')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:115:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\events.test.mjs:121:1
+✖ deny carries message and interrupt (0.0803ms)
+  TypeError [Error]: Cannot read properties of null (reading 'hookSpecificOutput')
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/events.test.mjs:126:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at adapters\claude-code\test\install.test.mjs:32:1
+✖ install merges all eight events, keeps other hooks, and records a backup SHA (12.5843ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SKIP'
+  - 'installed'
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/install.test.mjs:35:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SKIP',
+    expected: 'installed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\install.test.mjs:50:1
+✖ install is idempotent and does not overwrite the original SHA (7.2779ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SKIP'
+  - 'unchanged'
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/install.test.mjs:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SKIP',
+    expected: 'unchanged',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\install.test.mjs:60:1
+✖ uninstall restores the exact original bytes and SHA (6.1458ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'bfe1efaf07d643185a253687aaaf0f45efb7005d0a0fc4f185810e7c84ee80e3'
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/install.test.mjs:63:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'bfe1efaf07d643185a253687aaaf0f45efb7005d0a0fc4f185810e7c84ee80e3',
+    expected: 'bfe1efaf07d643185a253687aaaf0f45efb7005d0a0fc4f185810e7c84ee80e3',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\install.test.mjs:69:1
+✖ uninstall after user edits removes only our entries (8.9408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'SKIP' !== 'pruned'
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/install.test.mjs:76:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SKIP',
+    expected: 'pruned',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adapters\claude-code\test\install.test.mjs:84:1
+✖ hook command carries the fingerprint and points at hook.mjs (6.7982ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(command.includes(FINGERPRINT))
+  
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-claude-code-adapter/adapters/claude-code/test/install.test.mjs:86:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

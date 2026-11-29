@@ -1,0 +1,7 @@
+The command completed with **no output at all** — empty stdout and empty stderr:
+
+```
+(Bash completed with no output)
+```
+
+`printf` with `> dump.txt` redirects its output into the file, so nothing is printed to the terminal. `dump.txt` now exists in the shell's working directory (`D:\Amp\scratch\claude-e2e`) containing exactly `CLAUDE_DUMP_OK` with no trailing newline.

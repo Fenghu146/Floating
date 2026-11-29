@@ -1,0 +1,7 @@
+The command did not execute — the shell refused it pending your approval. Raw output:
+
+```
+Output redirection to 'D:\Amp\scratch\claude-e2e\fallback.txt' needs approval. The path is inside the working directories for this session ('D:\Amp\scratch\claude-e2e'), and Claude Code asks before a shell command creates, changes or removes files there.
+```
+
+So `fallback.txt` was not created. To proceed, you can approve the pending redirection (or re-run it with the write allowed). If you'd rather avoid the shell redirect, say so and I'll create the file with the same content (`CLAUDE_FALLBACK_OK`, no trailing newline) via a direct file write instead.

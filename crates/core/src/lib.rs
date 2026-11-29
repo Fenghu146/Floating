@@ -2,6 +2,7 @@
 
 pub mod approval;
 pub mod arbiter;
+pub mod audit;
 pub mod ingest;
 pub mod server;
 pub mod zones;
@@ -287,6 +288,10 @@ impl CoreState {
 
     pub fn now(&self) -> i64 {
         self.now
+    }
+
+    pub fn event_by_id(&self, event_id: &str) -> Option<IslandEvent> {
+        self.sessions.values().find(|s| s.event.id == event_id).map(|s| s.event.clone())
     }
 
     pub fn risk_level_of(&self, event_id: &str) -> Option<RiskLevel> {

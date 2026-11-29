@@ -1,0 +1,3 @@
+FAKE_CORE listening=\\.\pipe\floating-hook-always-d048b9aaf2474330b41554c79f1d25d7
+FAKE_CORE received id=cc-probe-PermissionRequest-915020c0-d457-4ca6-878b-8a1641116671 attention=blocking
+FAKE_CORE replied allow scope=always

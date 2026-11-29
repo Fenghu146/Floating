@@ -1,0 +1,7 @@
+The command did not run — the harness intercepted it for approval, and that approval message is the only raw output produced:
+
+```
+Output redirection to 'D:\Amp\scratch\claude-e2e\always.txt' needs approval. The path is inside the working directories for this session ('D:\Amp\scratch\claude-e2e'), and Claude Code asks before a shell command creates, changes or removes files there.
+```
+
+No file was created and `printf` produced no output of its own. If you approve the write, I can re-run it — or tell me if you'd like the string written some other way.
