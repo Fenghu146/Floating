@@ -107,6 +107,8 @@ fn activate(_name: &str) -> Result<(), String> {
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
             let server = CoreServer::new(now_millis());
             let handle = server.handle();
             app.manage(AppState { server: handle.clone() });
@@ -157,7 +159,15 @@ fn main() {
                     "quit" => app.exit(0),
                     "show" => {
                         if let Some(window) = app.get_webview_window("main") {
-                            let _ = if window.is_visible().unwrap_or(false) { window.hide() } else { window.show() };
+                            #[cfg(target_os = "macos")]
+                            {
+                                let _ = &window;
+                                let _ = window_layer::set_panel_visible(!window_layer::panel_is_visible());
+                            }
+                            #[cfg(not(target_os = "macos"))]
+                            {
+                                let _ = if window.is_visible().unwrap_or(false) { window.hide() } else { window.show() };
+                            }
                         }
                     }
                     _ => {}
@@ -171,7 +181,15 @@ fn main() {
                     {
                         let app = tray.app_handle();
                         if let Some(window) = app.get_webview_window("main") {
-                            let _ = if window.is_visible().unwrap_or(false) { window.hide() } else { window.show() };
+                            #[cfg(target_os = "macos")]
+                            {
+                                let _ = &window;
+                                let _ = window_layer::set_panel_visible(!window_layer::panel_is_visible());
+                            }
+                            #[cfg(not(target_os = "macos"))]
+                            {
+                                let _ = if window.is_visible().unwrap_or(false) { window.hide() } else { window.show() };
+                            }
                         }
                     }
                 })

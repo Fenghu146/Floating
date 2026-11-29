@@ -1,0 +1,50 @@
+$ pgrep -f floating-desktop  # before
+49250 /bin/bash -c cd /Users/fenghui/Amp/Floating && npm run dev --workspace floating-desktop-ui -- --host 127.0.0.1 --port 1420
+
+$ open -a "Google Chrome"
+$ lsappinfo front
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)"
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front) 
+
+# launch the freshly built (unsigned) app bundle
+$ open target/release/bundle/macos/Floating.app
+PID=54948
+
+$ lsappinfo front after launch
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)" after launch
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front) 
+
+$ swift .amp/in/windows_for_pid.swift <pid> | grep -v layer=0
+PID=54948 number=6956 name= layer=3 alpha=1.0 onscreen=true bounds=["Y": 38, "X": 574, "Width": 260, "Height": 56]
+PID=54948 number=6955 name=Floating layer=5 alpha=1.0 onscreen=false bounds=["Y": 397, "X": 574, "Width": 260, "Height": 57]
+
+$ swift .amp/in/probe.swift  (window order, front to back)
+SCREEN[0] name=Built-in Retina Display frame=0,0 1408x881 visible=0,62 1408x789 scale=2.0 safeAreaInsets.top=0.0 bottom=0.0 left=0.0 right=0.0 main=true
+WINDOW number=5743 owner=截屏 pid=38376 layer=24 name= alpha=1.0 onscreen=true bounds=["Height": 881, "Y": 0, "X": 0, "Width": 1408]
+WINDOW number=6956 owner=Floating pid=54948 layer=3 name= alpha=1.0 onscreen=true bounds=["Height": 56, "Y": 38, "X": 574, "Width": 260]
+WINDOW number=6713 owner=Google Chrome pid=44718 layer=0 name= alpha=1.0 onscreen=true bounds=["Height": 41, "Y": 0, "X": 0, "Width": 1408]
+WINDOW number=6712 owner=Google Chrome pid=44718 layer=0 name= alpha=1.0 onscreen=true bounds=["Height": 47, "Y": 41, "X": 0, "Width": 1408]
+WINDOW number=6877 owner=Google Chrome pid=44718 layer=0 name= alpha=1.0 onscreen=true bounds=["Height": 124, "Y": 0, "X": 0, "Width": 1408]
+WINDOW number=6709 owner=Google Chrome pid=44718 layer=0 name=新标签页 alpha=1.0 onscreen=true bounds=["Height": 793, "Y": 88, "X": 0, "Width": 1408]
+PANEL_WINDOW_ID=6956
+
+$ screencapture -x -l <panel-window-id> -t png docs/evidence/macos/panel-before-click.png
+
+$ swift .amp/in/click.swift 599 78  # brand button
+CLICK 599.0,78.0
+
+$ lsappinfo front after click
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)" after click
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front) 
+
+$ screencapture -x -l <panel-window-id> -t png docs/evidence/macos/panel-after-click.png
+
+$ shasum -a 256 panel-*.png
+8eb14e82d6d05807517961636eeb138e9e8eb857c3958770c8f9fa3a7c79ce4d  docs/evidence/macos/panel-after-click.png
+6ae1e0fe993c610406d502f3d158f7aa1c9481b1c0765af33eb34404741ebbe5  docs/evidence/macos/panel-before-click.png
+
+$ swift .amp/in/axhit.swift 700 60  # off by default: island intercepts
+AX hit status=-25208 point=(700.0,60.0)

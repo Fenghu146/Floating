@@ -1,0 +1,17 @@
+$ osascript -e 'tell application "Safari" to activate'
+$ swift .amp/in/keys.swift 3 control command
+KEY 3 flags=1310720
+
+$ swift .amp/in/probe.swift
+SCREEN[0] name=Built-in Retina Display frame=0,0 1408x881 visible=0,62 1408x789 scale=2.0 safeAreaInsets.top=0.0 bottom=0.0 left=0.0 right=0.0 main=true
+WINDOW number=5743 owner=截屏 pid=38376 layer=24 name= alpha=1.0 onscreen=true bounds=["Height": 881, "Width": 1408, "Y": 0, "X": 0]
+WINDOW number=6872 owner=floating-desktop pid=50420 layer=3 name= alpha=1.0 onscreen=true bounds=["Height": 56, "Width": 260, "Y": 38, "X": 574]
+WINDOW number=6894 owner=Safari浏览器 pid=50640 layer=0 name= alpha=1.0 onscreen=true bounds=["Height": 52, "Width": 1408, "Y": 0, "X": 0]
+WINDOW number=6886 owner=Safari浏览器 pid=50640 layer=0 name=起始页 alpha=1.0 onscreen=true bounds=["Height": 881, "Width": 1408, "Y": 0, "X": 0]
+
+要点：Safari 窗口占满 1408x881（menubar 窗口已从 CGWindowList 消失，说明处于全屏 Space）；岛窗口 layer=3、onscreen=true，且在前到后排序中先于 Safari。
+
+$ swift .amp/in/keys.swift 124 control   # 尝试切到下一个普通 Space
+KEY 124 flags=262144
+$ swift .amp/in/probe.swift | head -7
+（列表未变化：本机只有一个普通 Space，未能构造第二个普通 Space；跨普通 Space 不做“已验证”结论。）

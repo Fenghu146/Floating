@@ -1,0 +1,22 @@
+$ system_profiler SPHardwareDataType | head -16
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: MacBook Neo
+      Model Identifier: Mac17,5
+      Model Number: MHFA4CH/A
+      Chip: Apple A18 Pro
+      Total Number of Cores: 6 (2 Performance and 4 Efficiency)
+      Memory: 8 GB
+      System Firmware Version: 20457.41.3
+      OS Loader Version: 20457.41.3
+      Serial Number (system): KWCWY91YWM
+      Hardware UUID: BB9F6A5B-183B-5573-9CFA-6A14F9A93150
+      Provisioning UDID: 00008140-0002154101FA801C
+      Activation Lock Status: Enabled
+
+$ swift .amp/in/probe.swift | grep SCREEN[0]
+SCREEN[0] name=Built-in Retina Display frame=0,0 1408x881 visible=0,62 1408x789 scale=2.0 safeAreaInsets.top=0.0 bottom=0.0 left=0.0 right=0.0 main=true
+
+# safeAreaInsets.top = 0 on this display: no notch / hole-punch to avoid.
