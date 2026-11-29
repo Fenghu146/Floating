@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Floating",
+        "width": 260,
+        "height": 56,
+        "minWidth": 240,
+        "minHeight": 48,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "center": true,
+        "visible": false,
+        "focus": false,
+        "acceptFirstMouse": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# 点击穿透实测原文（临时插桩版，调用与最终版相同的 window_layer::set_click_through；插桩已删除）
+# 坐标 (700,60) 位于岛窗口内、Chrome 地址栏之上；AX hit 返回哪个 pid 能直接区分命中了谁。
+
+$ # 默认：ignore=false，岛窗口接收命中
+$ swift .amp/in/axhit.swift 700 60
+AX hit status=-25208 point=(700.0,60.0)
+
+$ FLOATING_TEST_PASSTHROUGH=on ./target/debug/floating-desktop
+FLOATING_DEBUG_PASSTHROUGH set=true actual=true
+$ swift .amp/in/axhit.swift 700 60
+AX hit status=0 point=(700.0,60.0)
+role=Optional(AXTextField) title=Optional(地址和搜索栏) description=Optional(地址和搜索栏)
+pid=44718
+$ swift .amp/in/axhit.swift 600 78
+AX hit status=0 point=(600.0,78.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=44718
+
+$ # 先开后关：确认开关可逆
+$ FLOATING_TEST_PASSTHROUGH=cycle ./target/debug/floating-desktop
+FLOATING_DEBUG_PASSTHROUGH set=true actual=true
+FLOATING_DEBUG_PASSTHROUGH set=false actual=false
+$ swift .amp/in/axhit.swift 700 60
+AX hit status=-25208 point=(700.0,60.0)

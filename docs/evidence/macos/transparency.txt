@@ -1,0 +1,14 @@
+$ screencapture -x -l 6956 -t png docs/evidence/macos/panel-before-click.png
+$ sips -g pixelWidth -g pixelHeight docs/evidence/macos/panel-before-click.png
+  pixelWidth: 520
+  pixelHeight: 112
+$ swift .amp/in/pixels.swift docs/evidence/macos/panel-before-click.png
+SIZE 520x112
+PIXEL 10,10 = NSCalibratedRGBColorSpace 0 0 0 0.0196078
+PIXEL 40,50 = NSCalibratedRGBColorSpace 0.141176 0.14902 0.176471 0.909804
+PIXEL 100,60 = NSCalibratedRGBColorSpace 0.141176 0.14902 0.176471 0.909804
+PIXEL 260,56 = NSCalibratedRGBColorSpace 0.0627451 0.0705882 0.101961 0.901961
+PIXEL 450,60 = NSCalibratedRGBColorSpace 0.0627451 0.0705882 0.101961 0.901961
+PIXEL 260,100 = NSCalibratedRGBColorSpace 0.0627451 0.0705882 0.101961 0.901961
+
+解释：2x 缩放下的 520x112 像素。窗口圆角外(10,10) alpha≈0.02，能看到身后内容；岛体内部 alpha≈0.9 且为深色 UI，说明透明窗口 + 不透明岛体渲染同时成立。

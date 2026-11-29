@@ -1,0 +1,44 @@
+$ npm exec -- tauri build --bundles app,dmg
+       Built application at: /Users/fenghui/Amp/Floating/target/release/floating-desktop
+    Bundling Floating.app (/Users/fenghui/Amp/Floating/target/release/bundle/macos/Floating.app)
+    Bundling Floating_0.1.0_aarch64.dmg (/Users/fenghui/Amp/Floating/target/release/bundle/dmg/Floating_0.1.0_aarch64.dmg)
+     Running bundle_dmg.sh
+    Finished 2 bundles at:
+        /Users/fenghui/Amp/Floating/target/release/bundle/macos/Floating.app (11.10 MiB)
+        /Users/fenghui/Amp/Floating/target/release/bundle/dmg/Floating_0.1.0_aarch64.dmg (3.07 MiB)
+
+
+$ codesign -dv --verbose=2 .amp/in/gatekeeper/Floating.app | head -12
+Executable=/Users/fenghui/Amp/Floating/.amp/in/gatekeeper/Floating.app/Contents/MacOS/floating-desktop
+Identifier=floating_desktop-f094e18a7bd29326
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=90248 flags=0x20002(adhoc,linker-signed) hashes=2816+0 location=embedded
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements=none
+
+$ spctl --status
+assessments enabled
+
+$ spctl --assess --type execute --verbose=4 .amp/in/gatekeeper/Floating.app
+.amp/in/gatekeeper/Floating.app: code has no resources but signature indicates they must be present
+
+$ xattr -w com.apple.quarantine "0083;6a000000;Google Chrome;" .amp/in/gatekeeper/Floating.app
+$ xattr -p com.apple.quarantine .amp/in/gatekeeper/Floating.app
+0083;6a000000;Google Chrome;
+
+$ open .amp/in/gatekeeper/Floating.app
+exit=0
+# gatekeeper did NOT block on this machine; process was App-Translocated and showed no window within 50s.
+
+$ xattr -dr com.apple.quarantine .amp/in/gatekeeper/Floating.app
+exit=0
+$ xattr -p com.apple.quarantine .amp/in/gatekeeper/Floating.app
+xattr: .amp/in/gatekeeper/Floating.app: No such xattr: com.apple.quarantine
+
+$ open .amp/in/gatekeeper/Floating.app
+exit=0
+$ swift .amp/in/probe.swift | grep owner=Floating
+WINDOW number=6948 owner=Floating pid=54834 layer=3 name= alpha=1.0 onscreen=true bounds=["Height": 56, "X": 574, "Y": 38, "Width": 260]
