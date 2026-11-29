@@ -30,11 +30,23 @@ converted points below the menu bar or `NSScreen.safeAreaInsets.top`, whichever
 is larger. The panel is created on macOS only; the Windows code path is
 unchanged.
 
+The content view now overrides `hitTest:` with a rounded island-body region:
+points inside the visible pill/card go to the webview (so hover can expand the
+island); transparent padding returns `nil`. Because `NSWindow` still consumes an
+event when `hitTest:` returns `nil`, a 25 ms main-thread poll of
+`NSEvent.mouseLocation` also sets `ignoresMouseEvents` while the pointer is
+outside the body. The region is derived from the current panel size, so it
+follows both the 260x56 pt collapsed frame and the 380x260 pt blocking frame.
+`set_click_through(true)` remains an explicit whole-window override with no UI
+caller yet.
+
 Measured results, commands and screenshots are in `docs/macos-verification.md`:
 transparency, always-on-top over fullscreen Safari, no focus steal on launch or
-button click, reversible click-through, and top-centre positioning. Notch
-avoidance is implemented but unverified on this display (`safeAreaInsets.top =
-0`); a second ordinary Space was unavailable.
+button click, the three body/padding hit-test groups, and top-centre positioning.
+The older `spikes/window-layer/` click-through numbers measured whole-window
+rectangles; only that conclusion needs restating under the new hit region.
+Notch avoidance is implemented but unverified on this display
+(`safeAreaInsets.top = 0`); a second ordinary Space was unavailable.
 
 ## Contract for the React workstream
 

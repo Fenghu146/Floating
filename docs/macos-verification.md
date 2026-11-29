@@ -88,7 +88,8 @@ $ open target/release/bundle/macos/Floating.app
 | 透明 + 无边框 | **PASS** | 2x 窗口截图 520x112；圆角外 alpha≈0.02，岛体内 alpha≈0.9 |
 | 始终置顶（含 Safari 全屏） | **PASS** | `CGWindowListCopyWindowInfo`：岛 layer=3、onscreen=true，排在 Chrome/Safari 窗口之前 |
 | 不抢焦点（启动 + 点按钮） | **PASS** | `lsappinfo front` 前后同一 ASN；`osascript` 前台始终 Google Chrome |
-| 点击穿透开关 | 原生开关 **PASS（插桩版验证，同一命令路径）**；产品触发策略 **未定** | ignore=true 命中 Chrome，ignore=false 命中岛，开→关可逆；当前无自动触发逻辑 |
+| 命中区域 / 透明 padding 点击 | **PASS** | 岛体内命中岛，窗口内岛体外命中 Chrome；收起态与 blocking 展开态都验了 |
+| 全窗强制穿透开关 | 原生命令 **PASS（插桩版验证，同一命令路径）**；产品触发策略 **未定** | ignore=true 命中 Chrome，ignore=false 命中岛，开→关可逆；当前 UI 无该开关 |
 | 跨 Space / 全屏 / 刘海避让 | 全屏 **PASS**；跨普通 Space **未验证**；刘海避让 **代码已做、本机无法实测** | Safari 全屏窗口列表；本机只有 1 个普通 Space 且 safeAreaInsets=0 |
 
 ### 3.1 透明无边框
@@ -168,42 +169,59 @@ $ lsappinfo info -only name "$(lsappinfo front)"
 同时把 app 的 activation policy 设为 `Accessory`；否则即使面板是 nonactivating，
 WKWebView 页面加载后 app 仍会成为前台（已实测两次差异）。
 
-### 3.4 点击穿透开关
+### 3.4 命中区域与点击穿透
 
-**触发策略：接口已具备、产品策略未定。** 本轮只实现并验证了原生命令
-`invoke("set_click_through", { ignore: bool })`；没有任何调用方：启动时默认
-`ignore=false`，收起态**不会**自动穿透，blocking 卡出现时也只有
-`apply_layout` 把窗口从 520x112 放大到 760x520 physical pixels，与穿透无关。
-当前 React UI 也没有开关按钮（UI 属另一条线，本轮未改 `apps/desktop/src/**`）。
-所以不能写成“点击穿透功能完整现货”：后续产品要明确是“收起态自动穿透 +
-命中卡片时恢复”还是用户手动开关，再接 UI 调用。
+**现在的默认命中策略：岛体范围内接收事件，岛体之外一律透传给下面的应用。**
+透明 padding 不再是一块隐形挡板。岛体定义跟随布局：收起态窗口 260x56 pt，
+blocking 态 380x260 pt；可见身体顶部内缩 16 pt，顶部两角半径 26 pt，
+其余边缘贴窗口。hover 需要岛体接收事件（进入后展开），所以**不是**整窗
+`ignoreMouseEvents=true`；只有身体外才让位给下面的应用。
+`blocking` 只把窗口 520x112 放大到 760x520 physical pixels，不决定命中策略。
 
-为了在真机验证原生开关，曾临时在 setup 里按环境变量调用同一个
-`window_layer::set_click_through`，验证后删除该插桩、重新构建。
+实现两点：content view 的 `hitTest:` 在岛体外返回 `nil`；仅靠 `nil` 不够，
+`NSWindow` 仍会消费事件，因此另有一个 25 ms 的主线程轮询，用
+`NSEvent.mouseLocation` 判断指针是否在岛体内，并同步 panel 的
+`ignoresMouseEvents`。显式调用 `set_click_through(true)` 时轮询让位，
+整窗强制穿透；调用 `false` 后回到上面的默认身体命中策略。
 
-坐标 (700,60) 同时落在岛窗口内和 Chrome 地址栏上。用 AX hit 区分谁拿到命中：
+实测三组（先用 `CGWarpMouseCursorPosition` 把真实指针移到目标点，再用 AX hit
+看命中了谁）：
 
 ```text
-$ # 默认 ignore=false
-$ swift docs/evidence/macos/axhit.swift 700 60
-AX hit status=-25208 point=(700.0,60.0)
-
-$ # 插桩版：FLOATING_TEST_PASSTHROUGH=on，内部先 set(true)
-FLOATING_DEBUG_PASSTHROUGH set=true actual=true
+# 收起态，窗口左上 (574,38)、260x56
+$ swift docs/evidence/macos/warp.swift 700 60
 $ swift docs/evidence/macos/axhit.swift 700 60
 AX hit status=0 point=(700.0,60.0)
-role=Optional(AXTextField) title=Optional(地址和搜索栏) description=Optional(地址和搜索栏)
-pid=44718
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=58308                         # 岛进程
 
-$ # 插桩版：先 set(true) 再 set(false)
-FLOATING_DEBUG_PASSTHROUGH set=true actual=true
-FLOATING_DEBUG_PASSTHROUGH set=false actual=false
-$ swift docs/evidence/macos/axhit.swift 700 60
-AX hit status=-25208 point=(700.0,60.0)
+$ swift docs/evidence/macos/warp.swift 580 45
+$ swift docs/evidence/macos/axhit.swift 580 45
+AX hit status=0 point=(580.0,45.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677                         # ps: /Applications/Google Chrome.app/.../Google Chrome
+
+# blocking 展开态，窗口左上 (514,38)、380x260
+$ ./target/debug/island-bridge --source other --event examples/fake-approval.json --socket /tmp/floating-fenghui.sock --timeout-ms 200
+$ swift docs/evidence/macos/warp.swift 850 80
+$ swift docs/evidence/macos/axhit.swift 850 80
+AX hit status=0 point=(850.0,80.0)
+role=Optional(AXWebArea) title=Optional() description=Optional(Floating 信息岛)
+pid=58308                         # 岛进程
+
+$ swift docs/evidence/macos/warp.swift 550 45
+$ swift docs/evidence/macos/axhit.swift 550 45
+pid=56677                         # Chrome
 ```
 
-`pid=44718` 是 Google Chrome；`actual=true/false` 直接读取面板的
-`ignoresMouseEvents`。原始输出：
+原始输出含圆角外第四点：
+[`evidence/macos/hit-region.txt`](evidence/macos/hit-region.txt)；
+展开态截图：[`evidence/macos/hit-region-blocking.png`](evidence/macos/hit-region-blocking.png)。
+
+**全窗强制穿透的命令仍只是接口，产品触发策略未定。**
+`invoke("set_click_through", { ignore: bool })` 没有任何 UI 调用方；
+它曾在临时插桩里验证过 `ignore=true` 命中 Chrome、`false` 回到岛、开→关可逆，
+插桩已删除并重建。不要把“身体外自动透传”和“整窗强制穿透开关”混为一谈：
 [`evidence/macos/click-through.txt`](evidence/macos/click-through.txt)。
 
 ### 3.5 跨 Space / 全屏 / 刘海避让
@@ -250,10 +268,15 @@ open /path/to/Floating.app
 | --- | --- | --- |
 | 不激活 | `WS_EX_NOACTIVATE \| WS_EX_TOOLWINDOW` | 真 `NSPanel` 子类：`nonactivatingPanel`、`canBecomeKey/canBecomeMain=false`；Tauri NSWindow 隐藏 |
 | 置顶 | `set_always_on_top(true)` | `NSFloatingWindowLevel`，all-Spaces + fullscreen auxiliary |
-| 点击穿透 | Tauri `set_ignore_cursor_events`，依赖 `WS_EX_TRANSPARENT + WS_EX_LAYERED` | 面板 `ignoresMouseEvents`；原生命令同一名称 |
+| 点击穿透 | Tauri `set_ignore_cursor_events`，依赖 `WS_EX_TRANSPARENT + WS_EX_LAYERED` | 岛体外自动透传（`hitTest:` + 指针轮询）；全窗强制穿透仍是同一原生命令，但 UI 未接 |
 | 定位 | 物理像素 + `monitor.work_area()` + `TOP_MARGIN=16` | 逻辑点 = 物理常量 / `backingScaleFactor`，顶部取菜单栏与 `safeAreaInsets.top` 的较大值 |
 | 多屏/DPI | 单屏同 DPI 已验；切缩放、真双屏未验 | 本机单屏 @2x；多显示器未验 |
 | 刘海 | 不适用 | 代码已做 safe area，本机无刘海无法实测 |
+
+`spikes/window-layer/` 里 Windows 的数字是拿**整个窗口矩形**测出来的。
+命中区域改成“岛体内/岛体外”之后，“透明、置顶、不抢焦点”的结论不受影响；
+但那里关于点击穿透的适用范围必须按新命中区域重述：它验证的是整窗开关，
+不是 macOS 现在的身体命中策略，两份文档不能互相当成同一条结论。
 
 `window_layer.rs` 是两条线共用文件；本轮 macOS 侧编译、构建与实测不能替代
 Windows 对 `#[cfg(windows)]` 分支的验证。本机只装了 Command Line Tools，

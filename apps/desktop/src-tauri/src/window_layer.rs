@@ -45,10 +45,15 @@ mod platform {
 mod platform {
     use objc2::runtime::{AnyObject, Bool};
     use objc2::{class, define_class, msg_send};
-    use objc2_app_kit::NSPanel;
-    use objc2_foundation::{NSEdgeInsets, NSRect};
+    use objc2_app_kit::{NSPanel, NSView};
+    use objc2_foundation::{NSEdgeInsets, NSPoint, NSRect};
     use std::sync::{Mutex, OnceLock};
     use tauri::WebviewWindow;
+
+    // The webview is 260x56 pt in the collapsed state and 380x260 pt when a
+    // blocking card arrives; the visible pill starts 16 pt below the top edge.
+    const BODY_TOP_INSET: f64 = 16.0;
+    const BODY_CORNER_RADIUS: f64 = 26.0;
 
     define_class!(
         #[unsafe(super(NSPanel))]
@@ -68,11 +73,72 @@ mod platform {
         }
     );
 
+    fn inside_island(point: NSPoint, bounds: NSRect) -> bool {
+        let top = bounds.size.height - BODY_TOP_INSET;
+        if point.x < bounds.origin.x
+            || point.x > bounds.origin.x + bounds.size.width
+            || point.y < bounds.origin.y
+            || point.y > top
+        {
+            return false;
+        }
+        let local_x = point.x - bounds.origin.x;
+        let radius = BODY_CORNER_RADIUS.min(bounds.size.width / 2.0).min(top);
+        let center_y = top - radius;
+        let corner = if local_x < radius {
+            Some((radius, center_y))
+        } else if local_x > bounds.size.width - radius {
+            Some((bounds.size.width - radius, center_y))
+        } else {
+            None
+        };
+        match corner {
+            Some((cx, cy)) => {
+                let dx = local_x - cx;
+                let dy = point.y - bounds.origin.y - cy;
+                dx * dx + dy * dy <= radius * radius
+            }
+            None => true,
+        }
+    }
+
+    define_class!(
+        #[unsafe(super(NSView))]
+        #[thread_kind = objc2::MainThreadOnly]
+        #[name = "FloatingHitTestView"]
+        pub struct FloatingHitTestView;
+
+        impl FloatingHitTestView {
+            #[unsafe(method(hitTest:))]
+            fn hit_test(&self, point: NSPoint) -> *mut AnyObject {
+                let bounds: NSRect = self.bounds();
+                if !inside_island(point, bounds) {
+                    return std::ptr::null_mut();
+                }
+                unsafe {
+                    let subviews: *mut AnyObject = msg_send![self, subviews];
+                    let count: usize = msg_send![subviews, count];
+                    if count == 0 {
+                        return std::ptr::null_mut();
+                    }
+                    let child: *mut AnyObject = msg_send![subviews, objectAtIndex: 0usize];
+                    msg_send![child, hitTest: point]
+                }
+            }
+        }
+    );
+
+    unsafe impl objc2::runtime::NSObjectProtocol for FloatingHitTestView {}
+
     // Tauri/tao owns an NSWindow. Even with canBecomeKeyWindow disabled, macOS
     // activates the app when that window is clicked. The island therefore lives
     // in a real NSPanel: Tauri's webview content view is moved onto the panel,
     // and the original window stays hidden.
     static PANEL: OnceLock<Mutex<usize>> = OnceLock::new();
+    // `true` means the React shell explicitly asked for whole-window pass-through;
+    // the pointer watcher must not override that with the island-body rule.
+    static MANUAL_IGNORE: OnceLock<Mutex<bool>> = OnceLock::new();
+    static LAST_AUTO_IGNORE: OnceLock<Mutex<Option<bool>>> = OnceLock::new();
 
     fn panel_ptr() -> Option<*mut AnyObject> {
         let value = *PANEL.get_or_init(|| Mutex::new(0)).lock().ok()?;
@@ -135,8 +201,18 @@ mod platform {
             // NSFloatingWindowLevel: above normal app windows, including fullscreen.
             let _: () = msg_send![panel, setLevel: 3i64];
 
+            let hit_class = <FloatingHitTestView as objc2::ClassType>::class();
+            let hit_view: *mut AnyObject = msg_send![hit_class, alloc];
+            let hit_view: *mut AnyObject = msg_send![hit_view, initWithFrame: rect];
+            let _: () = msg_send![hit_view, retain];
+            // Top and bottom gaps in the wrapper would draw the same wrong hit
+            // rectangle again; keep it filling the panel in both layout sizes.
+            const SIZEABLE: usize = (1 << 1) | (1 << 4);
+            let _: () = msg_send![hit_view, setAutoresizingMask: SIZEABLE];
+
             let _: () = msg_send![content, removeFromSuperview];
-            let _: () = msg_send![panel, setContentView: content];
+            let _: () = msg_send![hit_view, addSubview: content];
+            let _: () = msg_send![panel, setContentView: hit_view];
             let none: *mut AnyObject = std::ptr::null_mut();
             let _: () = msg_send![ns_window, orderOut: none];
             let _: () = msg_send![panel, orderFrontRegardless];
@@ -166,8 +242,35 @@ mod platform {
         Ok(())
     }
 
+    /// NSWindow consumes a click even when `contentView.hitTest:` returns nil.
+    /// Ignoring mouse events while the pointer is outside the pill is what
+    /// actually lets the click reach the app behind the transparent padding.
+    pub fn sync_pointer_hit() {
+        let Some(panel) = panel_ptr() else { return };
+        if *MANUAL_IGNORE.get_or_init(|| Mutex::new(false)).lock().unwrap() {
+            return;
+        }
+        unsafe {
+            let frame: NSRect = msg_send![panel, frame];
+            let mouse: NSPoint = msg_send![class!(NSEvent), mouseLocation];
+            // NSEvent.mouseLocation and NSWindow.frame share AppKit's
+            // bottom-left origin; no Y inversion here.
+            let local = NSPoint::new(mouse.x - frame.origin.x, mouse.y - frame.origin.y);
+            let bounds = NSRect::new(NSPoint::new(0.0, 0.0), frame.size);
+            let ignore = !inside_island(local, bounds);
+            let last = LAST_AUTO_IGNORE.get_or_init(|| Mutex::new(None));
+            if *last.lock().unwrap() == Some(ignore) {
+                return;
+            }
+            *last.lock().unwrap() = Some(ignore);
+            let _: () = msg_send![panel, setIgnoresMouseEvents: if ignore { Bool::YES } else { Bool::NO }];
+        }
+    }
+
     pub fn set_click_through(ignore: bool) -> Result<(), String> {
         let panel = panel_ptr().ok_or("NSPanel not created")?;
+        *MANUAL_IGNORE.get_or_init(|| Mutex::new(false)).lock().unwrap() = ignore;
+        *LAST_AUTO_IGNORE.get_or_init(|| Mutex::new(None)).lock().unwrap() = None;
         unsafe {
             let _: () = msg_send![panel, setIgnoresMouseEvents: if ignore { Bool::YES } else { Bool::NO }];
         }
@@ -293,4 +396,19 @@ pub fn set_panel_visible(visible: bool) -> Result<(), String> {
 #[cfg(target_os = "macos")]
 pub fn panel_is_visible() -> bool {
     platform::is_visible()
+}
+
+#[cfg(target_os = "macos")]
+pub fn start_pointer_watch(handle: tauri::AppHandle) {
+    tauri::async_runtime::spawn(async move {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+            if handle
+                .run_on_main_thread(|| platform::sync_pointer_hit())
+                .is_err()
+            {
+                break;
+            }
+        }
+    });
 }
