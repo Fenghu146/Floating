@@ -1,0 +1,9 @@
+$exe = 'D:\Amp\targets\floating\release\floating-spike.exe'
+$item = Get-Item -LiteralPath $exe
+$hash = Get-FileHash -LiteralPath $exe -Algorithm SHA256
+Write-Output "exe=$exe"
+Write-Output "bytes=$($item.Length)"
+Write-Output "sha256=$($hash.Hash)"
+$drive = Get-PSDrive -Name D
+Write-Output "D_free_bytes=$($drive.Free)"
+Write-Output "D_free_GiB=$([Math]::Round($drive.Free / 1GB, 2))"
