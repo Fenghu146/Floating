@@ -9,6 +9,7 @@ use floating_protocol::{
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::sync::{broadcast, mpsc, oneshot, Mutex};
 
+use crate::audit::{self, AuditLog, AuditRecord};
 use crate::{CoreState, DecisionRequest, UiCommand};
 
 pub fn now_millis() -> i64 {
@@ -33,6 +34,8 @@ struct Context {
     last_snapshot: Arc<Mutex<String>>,
     last_tick_us: Arc<Mutex<i64>>,
     auto_approve_fake: bool,
+    audit: Arc<Mutex<AuditLog>>,
+    capture_prompt: bool,
 }
 
 #[derive(Clone)]
@@ -74,6 +77,8 @@ impl CoreServer {
                 last_snapshot: Arc::new(Mutex::new(String::new())),
                 last_tick_us: Arc::new(Mutex::new(now_us())),
                 auto_approve_fake: false,
+                audit: Arc::new(Mutex::new(AuditLog::from_env())),
+                capture_prompt: audit::capture_prompt_from_env(),
             },
             commands,
             command_rx: Some(command_rx),
@@ -83,6 +88,11 @@ impl CoreServer {
     /// Test-only helper for the fake CLI. Never enabled by the desktop shell.
     pub fn auto_approve_fake(mut self, enabled: bool) -> Self {
         self.context.auto_approve_fake = enabled;
+        self
+    }
+
+    pub fn audit_log(mut self, log: AuditLog) -> Self {
+        self.context.audit = Arc::new(Mutex::new(log));
         self
     }
 
@@ -170,13 +180,26 @@ async fn command_loop(context: Context, mut rx: mpsc::Receiver<ServerCommand>) {
                 publish_if_changed(&context, false).await;
             }
             ServerCommand::Decide(request) => {
-                let decision = context
-                    .state
-                    .lock()
-                    .await
-                    .decide(&request.event_id, &request.action_id, request.confirmed_high_risk);
+                let (decision, event) = {
+                    let mut state = context.state.lock().await;
+                    let event = state.event_by_id(&request.event_id);
+                    let decision = state.decide(&request.event_id, &request.action_id, request.confirmed_high_risk);
+                    (decision, event)
+                };
                 match decision {
                     Ok(decision) => {
+                        if let Some(event) = event {
+                            let record = AuditRecord::from_decision(
+                                &event,
+                                &decision,
+                                !context.auto_approve_fake,
+                                context.capture_prompt,
+                            );
+                            let audit = context.audit.lock().await;
+                            if let Err(error) = audit.append(&record) {
+                                eprintln!("island-core: audit append failed: {error}");
+                            }
+                        }
                         let event_id = decision.event_id.clone();
                         if let Some(sender) = context.pending.lock().await.remove(&event_id) {
                             let _ = sender.send(decision);
