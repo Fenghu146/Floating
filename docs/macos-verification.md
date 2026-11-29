@@ -88,7 +88,7 @@ $ open target/release/bundle/macos/Floating.app
 | 透明 + 无边框 | **PASS** | 2x 窗口截图 520x112；圆角外 alpha≈0.02，岛体内 alpha≈0.9 |
 | 始终置顶（含 Safari 全屏） | **PASS** | `CGWindowListCopyWindowInfo`：岛 layer=3、onscreen=true，排在 Chrome/Safari 窗口之前 |
 | 不抢焦点（启动 + 点按钮） | **PASS** | `lsappinfo front` 前后同一 ASN；`osascript` 前台始终 Google Chrome |
-| 点击穿透开关 | **PASS（插桩版验证，同一命令路径）** | ignore=true 命中 Chrome，ignore=false 命中岛，开→关可逆；见说明 |
+| 点击穿透开关 | 原生开关 **PASS（插桩版验证，同一命令路径）**；产品触发策略 **未定** | ignore=true 命中 Chrome，ignore=false 命中岛，开→关可逆；当前无自动触发逻辑 |
 | 跨 Space / 全屏 / 刘海避让 | 全屏 **PASS**；跨普通 Space **未验证**；刘海避让 **代码已做、本机无法实测** | Safari 全屏窗口列表；本机只有 1 个普通 Space 且 safeAreaInsets=0 |
 
 ### 3.1 透明无边框
@@ -170,9 +170,15 @@ WKWebView 页面加载后 app 仍会成为前台（已实测两次差异）。
 
 ### 3.4 点击穿透开关
 
-React 侧契约仍是 `invoke("set_click_through", { ignore: bool })`，当前 React UI
-没有开关按钮（UI 属另一条线，本轮未改 `apps/desktop/src/**`）。为了在真机验证
-原生开关，曾临时在 setup 里按环境变量调用同一个
+**触发策略：接口已具备、产品策略未定。** 本轮只实现并验证了原生命令
+`invoke("set_click_through", { ignore: bool })`；没有任何调用方：启动时默认
+`ignore=false`，收起态**不会**自动穿透，blocking 卡出现时也只有
+`apply_layout` 把窗口从 520x112 放大到 760x520 physical pixels，与穿透无关。
+当前 React UI 也没有开关按钮（UI 属另一条线，本轮未改 `apps/desktop/src/**`）。
+所以不能写成“点击穿透功能完整现货”：后续产品要明确是“收起态自动穿透 +
+命中卡片时恢复”还是用户手动开关，再接 UI 调用。
+
+为了在真机验证原生开关，曾临时在 setup 里按环境变量调用同一个
 `window_layer::set_click_through`，验证后删除该插桩、重新构建。
 
 坐标 (700,60) 同时落在岛窗口内和 Chrome 地址栏上。用 AX hit 区分谁拿到命中：
@@ -205,8 +211,13 @@ AX hit status=-25208 point=(700.0,60.0)
 - 全屏 Safari：**PASS**，见 3.2。
 - 两个普通 Space 之间切换：**未验证/做不到**。本机当前只有一个普通 Space；
   `Ctrl+Right`（`swift docs/evidence/macos/keys.swift 124 control`）前后
-  `CGWindowListCopyWindowInfo` 列表未变化，无法构造第二个普通 Space 来取前后证据。
-  只宣称“全屏 Space 中可见”，不宣称“所有普通 Space 已实测”。
+  `CGWindowListCopyWindowInfo` 的窗口号、窗口集合和 `onscreen` 状态完全相同
+  （只列出了同一个 Space 的 Chrome/岛窗口），说明切换没有生成另一个 Space，
+  因此拿不到“切换前/后分别在两个普通 Space 看到岛”的对照证据。
+  这里只能验 Safari 全屏 Space；后续补测需要一台至少有两个普通 Space 的 Mac，
+  在 Space A 和 Space B 分别采样 `CGWindowListCopyWindowInfo` 并截图，
+  再检验遍历 Space 时岛仍为 `layer=3`、`onscreen=true`。
+  不宣称“所有普通 Space 已实测”。
 - 刘海/挖孔避让：**代码已实现，本机无法实测**。`apply_layout` 取
   `max(NSScreen.safeAreaInsets.top, 菜单栏高度)`；本机 `safeAreaInsets.top = 0`、
   无刘海/挖孔，因此没有可避让的区域。需要有刘海的 Mac 真机把岛放在刘海下方截图确认。
@@ -243,5 +254,10 @@ open /path/to/Floating.app
 | 定位 | 物理像素 + `monitor.work_area()` + `TOP_MARGIN=16` | 逻辑点 = 物理常量 / `backingScaleFactor`，顶部取菜单栏与 `safeAreaInsets.top` 的较大值 |
 | 多屏/DPI | 单屏同 DPI 已验；切缩放、真双屏未验 | 本机单屏 @2x；多显示器未验 |
 | 刘海 | 不适用 | 代码已做 safe area，本机无刘海无法实测 |
+
+`window_layer.rs` 是两条线共用文件；本轮 macOS 侧编译、构建与实测不能替代
+Windows 对 `#[cfg(windows)]` 分支的验证。本机只装了 Command Line Tools，
+无法在这里检查 MSVC 目标；Windows 机器须另行 `cargo check -p floating-desktop`
+才算 Windows 分支通过，本轮没有尝试交叉编译。
 
 不改 `crates/core`、`adapters/**`、`STATUS.md`；Windows 分支代码保持原样。
