@@ -7,9 +7,11 @@
   "scripts": {
     "install-hooks": "node src/install-hooks.mjs install",
     "uninstall-hooks": "node src/install-hooks.mjs uninstall",
-    "test": "node --test test/*.test.mjs"
+    "test": "node ../../scripts/run-node-tests.mjs test"
   },
   "dependencies": {
     "@floating/protocol-client": "*"
   }
 }
+
+

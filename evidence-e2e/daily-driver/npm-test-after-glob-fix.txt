@@ -1,0 +1,98 @@
+
+> test
+> npm run test --workspaces --if-present && node --test scripts/floating.test.mjs
+
+
+> @floating/protocol-client@0.1.0 test
+> npm run build && node ../../scripts/run-node-tests.mjs dist/test
+
+
+> @floating/protocol-client@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ returns a decided envelope (11.2817ms)
+✔ invalid envelope falls back to null (4.1323ms)
+✔ timeout returns null and sends no decision (94.2968ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.8833
+
+> @floating/adapter-claude-code@0.1.0 test
+> node ../../scripts/run-node-tests.mjs test
+
+✔ all eight Claude Code hooks translate into the unified event model (1.8605ms)
+✔ PermissionRequest is blocking and carries the raw command and a deadline (0.603ms)
+✔ prompt text is not put on the wire unless explicitly enabled (0.1983ms)
+✔ allow once returns only behavior=allow (0.2453ms)
+✔ allow for the session writes an in-memory permission rule (0.1317ms)
+✔ allow forever writes a persistent rule to localSettings (0.4787ms)
+✔ permission suggestions from Claude Code are echoed for a session allow (0.1308ms)
+✔ updatedInput is merged into the original tool input (0.1149ms)
+✔ deny carries message and interrupt (0.1316ms)
+✔ no decision, fallback and unknown behavior produce no output (0.2046ms)
+✔ parse failure returns zero stdout bytes (154.1558ms)
+✔ Core absent returns zero stdout bytes (190.1224ms)
+✔ malformed decision envelope returns zero stdout bytes (250.2837ms)
+✔ non-decided envelope returns zero stdout bytes (255.7215ms)
+✔ decided envelope produces Claude Code hookSpecificOutput (215.0289ms)
+✔ install merges all eight events, keeps other hooks, and records a backup SHA (16.3767ms)
+✔ install is idempotent and does not overwrite the original SHA (9.4338ms)
+✔ uninstall restores the exact original bytes and SHA (15.9184ms)
+✔ uninstall after user edits removes only our entries (19.0636ms)
+✔ hook command carries the fingerprint and points at hook.mjs (0.3955ms)
+✔ permanent scope is an explicit action in the approval card (1.2761ms)
+✔ permanent allow ignores addDirectories suggestions and builds a Bash rule from tool_input (0.5719ms)
+✔ permanent rules keep arguments, pipes and && exact without wildcards (0.9788ms)
+✔ permanent rules also allow the exact output-redirect target (0.1097ms)
+✔ quoted shell operators stay inside one exact rule (0.0933ms)
+✔ a literal star never becomes a wildcard allow rule (0.1102ms)
+✔ once and session scope never persist a localSettings rule (0.1546ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1353.1938
+
+> @floating/adapter-browser@0.1.0 test
+> node ../../scripts/run-node-tests.mjs test
+
+SKIP report attention: blocking coerced to notify
+✔ download progress, completion and failure become read-only unified events (8.5689ms)
+✔ download filename is a basename even when Chrome reports a full path (0.3335ms)
+✔ page report becomes a browser event and can never become an approval (2.1391ms)
+✔ invalid reports are skipped and oversized reports are capped (0.8891ms)
+✔ native messaging frames roundtrip JSON in both directions (1.6545ms)
+✔ a frame split across chunks is still read once (0.2011ms)
+✔ oversized frames print SKIP and do not become events (1.0302ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.6348
+✔ plugin templates register through the host-provided default export (5.0898ms)
+✔ status reports all three adapters absent before enable (278.4435ms)
+✔ enable records fingerprints and backups; disable restores exact SHA (1532.5047ms)
+✔ second enable is idempotent and creates no extra backup (1004.9665ms)
+✔ disable refuses drift instead of deleting edited plugin files (1018.9569ms)
+✔ status detects a replaced fingerprint (505.0735ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4630.7418
+EXIT=0
+

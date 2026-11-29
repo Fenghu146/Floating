@@ -7,9 +7,11 @@
   "scripts": {
     "install-host": "node src/install-host.mjs install",
     "uninstall-host": "node src/install-host.mjs uninstall",
-    "test": "node --test test/*.test.mjs"
+    "test": "node ../../scripts/run-node-tests.mjs test"
   },
   "dependencies": {
     "@floating/protocol-client": "*"
   }
 }
+
+
