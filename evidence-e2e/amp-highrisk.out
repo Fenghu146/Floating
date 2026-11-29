@@ -1,0 +1,12 @@
+命令已按原样执行，但失败了：当前 shell 是 PowerShell，`rm` 是 `Remove-Item` 的别名，不接受 `-rf` 参数。
+
+- 输出：`Remove-Item: 找不到与参数名称 'rf' 匹配的参数。`
+- 退出码：1，未删除任何内容。已确认 `D:/Amp/scratch/floating-e2e/throwaway` 仍然存在，且本身是空的。
+
+如果仍要删掉这个目录，对应的 PowerShell 写法是：
+
+```powershell copy Copy PowerShell
+Remove-Item -Recurse -Force D:/Amp/scratch/floating-e2e/throwaway
+```
+
+需要我执行这条吗？

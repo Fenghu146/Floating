@@ -1,0 +1,6 @@
+Warning: No models match pattern "deepseek/deepseek-v4-flash"
+Warning: No models match pattern "opencode/deepseek-v4-flash-free"
+Warning: No models match pattern "opencode/nemotron-3-super-free"
+Warning: Extension package "builtin:mcp": Extension C:\Users\35015\.pi\agent\npm\node_modules\pi-mcp-adapter\index.ts registers command `/mcp`, so built-in extension `mcp` was not loaded. To use `mcp`, run `pi config` and make sure it is enabled under Built-in extensions, then disable or remove the existing extension. We recommend only having one or the other loaded at a time.
+Warning: Extension package "C:\Users\35015\.pi\agent\npm\node_modules\pi-subagents\package.json": Host-provided extension packages must be declared in peerDependencies with a "*" range, not dependencies: @earendil-works/pi-tui, typebox. Installed copies can bypass the extension loader and create duplicate runtime modules.
+Warning: Extension package "C:\Users\35015\.pi\agent\npm\node_modules\pi-mcp-adapter\package.json": Host-provided extension packages must be declared in peerDependencies with a "*" range, not dependencies: @earendil-works/pi-ai, @earendil-works/pi-tui, typebox. Installed copies can bypass the extension loader and create duplicate runtime modules.

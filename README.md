@@ -18,6 +18,7 @@
 - `adapters/shared`：TS 侧协议客户端；`adapters/amp`、`adapters/pi` 为对应插件骨架。
 - `apps/desktop`：Tauri 2 外壳、托盘与 React 界面。
 - `scripts`：假 CLI 往返、延迟与基线量测脚本。
+- `spikes/window-layer`：已冻结的窗口层验证代码，不是产品入口；真实实现见 `apps/desktop/src-tauri/src/window_layer.rs`。
 
 ## 开发
 

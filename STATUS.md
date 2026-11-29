@@ -89,17 +89,41 @@ NOTE event_to_snapshot_us is ingest -> Core snapshot broadcast; final GPU paint 
 
 桌面空闲内存约 446 MiB（app + 两个 WebKit 子进程），高于方案里的 <120MB 目标；这是 Linux WebKit 的实测值，不代表 Windows/macOS 的 WRY 表现。事件到显示只量到 Core 快照广播，最终 GPU 绘制未插桩。
 
+## Windows 真机补验（2026-11-29，Fenghu146/Floating main）
+
+窗口层 spike 先在新目录 `spikes/window-layer/` 验证，随后把同一套原生逻辑落到
+`apps/desktop/src-tauri/src/window_layer.rs`。
+
+```text
+透明 + 置顶：PASS（evidence/06-transparent-topmost-crop.png，WS_EX_TOPMOST=true）
+不抢焦点：PASS（点击前后前台均为 chrome hwnd=0x60AAE pid=29764；岛按钮 click 事件落盘）
+点击穿透：PASS（Tauri set_ignore_cursor_events 后浏览器标题 BG_CLICK_0 -> BG_CLICK_1；单加 WS_EX_TRANSPARENT 无效）
+单屏定位：PASS（requested (900,400) -> physical rect 900,400 744x192；scale_factor=2，无拉伸）
+单屏切换缩放：未验证（GetDpiForMonitor 保持 192 DPI；注册表 LogPixels 改动未生效且已还原）
+真双屏不同缩放：未验证（本机只有 \\.\DISPLAY1，3200x2000 @192 DPI）
+Windows 命名管道 P95：508us，n=50，min=186us，median=299us，max=2356us；orb 假源 P95=535us
+```
+
+真实适配器（临时装在个人配置目录，验证后由 `scripts/uninstall-adapters.ps1` 移除）：
+
+```text
+Amp 事件到达 + 点“允许一次”后继续：PASS（stdout 含 AMP_E2E_OK；approval behavior=allow）
+Pi 事件到达 + 点“允许一次”后继续：PASS（stdout 含 PI_E2E_OK；approval elapsed_ms=767）
+Core 被杀后的回退：PASS（Amp/Pi 均 elapsed_ms=0 behavior=FALLBACK，CLI 自行继续，无挂死/崩溃）
+高风险拦截：PASS（rm -rf 卡片只有“跳到源窗口处理”与“按住 800ms 确认”，UIA 查无“允许一次”）
+```
+
 ## 待验（不得写成已验证）
 
 | 项 | 状态 | 原因 |
 | --- | --- | --- |
-| 透明置顶窗不抢焦点 | 待验 | 需要 Windows/macOS 真实桌面 |
-| 点击穿透 | 待验 | 需要 Windows/macOS 真实桌面 |
-| 多屏 DPI 切换 | 待验 | 需要多显示器环境 |
-| Windows 命名管道往返 | 待验 | 本 orb 只有 Unix socket；代码有 cfg(windows) 分支但未在 Windows 编译 |
-| macOS `NSPanel` / 刘海避让 | 待验 | 尚未实现平台专用窗口层 |
-| Amp 插件真实 `amp.on` 回调 | 待验 | 本 orb 没有 Amp 运行时；只做了 TS 编译与协议客户端测试 |
-| Pi 扩展真实生命周期钩子 | 待验 | 本 orb 没有 Pi 运行时；只接入了方案列出的 7 个钩子，不是全部 19 个 |
+| 透明置顶窗不抢焦点 | Windows 已验 / macOS 待验 | 见上方 Windows 补验；macOS 需要真机 |
+| 点击穿透 | Windows 已验 / macOS 待验 | 见上方 Windows 补验；macOS 需要真机 |
+| 多屏 DPI 切换 | 待验 | 单屏切换缩放未生效；真双屏不存在 |
+| Windows 命名管道往返 | 已验 | 本机 n=50 P95=508us；真实 Amp/Pi 事件也走同一管道 |
+| macOS `NSPanel` / 刘海避让 | 待验 | 仅做了 NSWindow 非 key / 全 Space 尽力实现，未验 |
+| Amp 插件真实 `amp.on` 回调 | 已验（Windows） | 事件、代批、回退、高风险拦截均有原文日志 |
+| Pi 扩展真实生命周期钩子 | 已验（7 个钩子，Windows） | 其余 12 个钩子未接 |
 | Windows/macOS 安装包 | 待验 | 本机只产出 Linux `.deb` |
 
 ## 已知缺口
@@ -108,4 +132,4 @@ NOTE event_to_snapshot_us is ingest -> Core snapshot broadcast; final GPU paint 
 - 审计日志（30 天保留、导出）尚未实现。
 - 永久授权写回各工具自己的 allow 规则尚未实现；协议里预留了 `scope: always`。
 - 浏览器、Claude Code、Codex、Gemini 适配器尚未开始。
-- 未推送、未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
+- M0 合并已推送（`b308a3c`）；本轮窗口层/文档/验证脚本尚未推送。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。

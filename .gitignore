@@ -1,6 +1,6 @@
 # Build output is kept in D:\Amp\targets\floating, outside this checkout.
 /target/
-/node_modules/
+node_modules/
 spikes/window-layer/src-tauri/target/
 spikes/window-layer/src-tauri/gen/
 
@@ -11,6 +11,8 @@ spikes/window-layer/evidence/02-dpi-aware.png
 spikes/window-layer/evidence/03-after-click.png
 spikes/window-layer/evidence/04-uia-click.png
 spikes/window-layer/evidence/05-after-move.png
+evidence-e2e/highrisk-full.png
+evidence-e2e/pi-state.png
 
 # M0 branch rules.
 apps/desktop/dist/

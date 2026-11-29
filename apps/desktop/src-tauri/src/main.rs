@@ -5,6 +5,8 @@ use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{Emitter, Manager, State};
 
+mod window_layer;
+
 struct AppState {
     server: ServerHandle,
 }
@@ -109,6 +111,9 @@ fn main() {
             let handle = server.handle();
             app.manage(AppState { server: handle.clone() });
 
+            let island = app.get_webview_window("main").expect("main window");
+            window_layer::apply_initial(&island).map_err(std::io::Error::other)?;
+
             let app_handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
                 if let Err(error) = server.run().await {
@@ -121,6 +126,21 @@ fn main() {
             tauri::async_runtime::spawn(async move {
                 while let Ok(snapshot) = snapshots.recv().await {
                     let _ = app_handle.emit("snapshot", snapshot);
+                }
+            });
+
+            let mut layout_snapshots = handle.subscribe();
+            let layout_window = island.clone();
+            tauri::async_runtime::spawn(async move {
+                let mut last_blocking = false;
+                while let Ok(snapshot) = layout_snapshots.recv().await {
+                    let blocking = snapshot.active.is_some();
+                    if blocking != last_blocking {
+                        if let Err(error) = window_layer::apply_layout(&layout_window, blocking) {
+                            eprintln!("floating-desktop: layout update failed: {error}");
+                        }
+                        last_blocking = blocking;
+                    }
                 }
             });
 
@@ -166,7 +186,8 @@ fn main() {
             expand,
             collapse,
             suppress,
-            open_source
+            open_source,
+            window_layer::set_click_through
         ])
         .run(tauri::generate_context!())
         .expect("error while running Floating");
