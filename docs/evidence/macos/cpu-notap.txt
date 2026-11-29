@@ -1,0 +1,16 @@
+# notap
+PID=65939
+
+$ ps -o %cpu,rss -p <pid>   # before 10s idle
+ %CPU    RSS
+  0.2 108144
+
+$ top -l 12 -s 1 -pid <pid> -stats cpu,mem   # 11 sampled %CPU values
+%CPU samples:
+0.0,0.6,0.7,0.6,0.7,0.6,0.6,0.6,0.7,0.7,0.6,0.7
+
+$ ps -o %cpu,rss -p <pid>   # after 10s idle
+ %CPU    RSS
+  0.3 108176
+
+# summary: n=12 mean=0.59 median=0.60 min=0.00 max=0.70 (no tap safe mode, 10s idle)

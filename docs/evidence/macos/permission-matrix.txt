@@ -1,0 +1,60 @@
+# macOS 输入监视/辅助功能权限矩阵（2026-11-29，本机）
+
+## A. 已授权：app 正常运行
+
+$ open -a "Google Chrome"
+$ ./target/debug/floating-desktop
+FLOATING_TAP_CREATE trusted=true
+FLOATING_TAP_CREATE tap=nonnull
+FLOATING_TAP_READY
+
+## B. 未授权：独立 app bundle（新 bundle id，从未授权；与撤销后重启等价）
+
+$ swiftc -o TapProbe tapprobe.swift
+$ open TapProbe.app
+$ cat probe.log
+PROBE_START trusted=false
+BEFORE_CREATE
+AFTER_CREATE tapnil=false
+WAIT_NO_MOUSE_5S
+WAIT_DONE trusted=false
+POST_MOUSE_MOVED
+AFTER_EVENT trusted=false
+
+要点：
+- `AXIsProcessTrusted()` = false；
+- `CGEvent.tapCreate(..., .listenOnly, ...)` 仍然返回非 NULL（tapnil=false）；
+- 5 秒静止期间没有弹授权窗，post 一个 mouseMoved 后也没有 EVENT 回调、仍无弹窗；
+- 所以"tap 创建成功"不能当授权证据：拿不到权限时事件静默丢失。
+- `tccutil reset Accessibility local.floating.tapprobe` 与
+  `tccutil reset ListenEvent local.floating.tapprobe` 都返回
+  `No such bundle identifier ... OSStatus error -10814`（该 bundle 从无授权记录），
+  状态与用户撤销后重启一致；本次没有用 System Settings UI 手动点撤销。
+
+## C. 应用侧降级路径（同一 set_panel 状态，用测试 hook 强制未授权）
+
+$ FLOATING_FORCE_TAP_DENIED=1 ./target/debug/floating-desktop
+floating-desktop: FLOATING_FORCE_TAP_DENIED=1 (test hook)
+floating-desktop: AXIsProcessTrusted=false（辅助功能/输入监视未授权）；tap 即使创建成功也收不到事件，岛进入全窗透传安全模式，需在 系统设置 > 隐私与安全性 授权后重启
+
+$ # 岛体内 (700,75) 的 AX hit：全窗透传后落到 Chrome，岛不再是隐形挡板
+$ swift .amp/in/move.swift 700 75
+$ swift .amp/in/axhit.swift 700 75
+AX hit status=0 point=(700.0,75.0)
+role=Optional(AXToolbar) title=Optional() description=Optional()
+pid=56677
+
+$ ps -o pid,comm -p 56677
+  PID COMM
+56677 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+菜单里同时有不可点的提示项："缺少输入监视权限：岛暂不可点击"（未截图：Tray 菜单需手动打开）。
+
+## D. 剩余 CPU 拆分（只能粗分，不能精确归因）
+
+$ bash .amp/in/collect-cpu.sh notap     # FLOATING_FORCE_TAP_DENIED=1，无 tap
+notap: n=12 mean=0.59 median=0.60 min=0.00 max=0.70
+
+对照 cpu-after.txt（tap 正常）median=0.90 / mean=0.79；两次运行噪声较大，
+差值约 0.2–0.3 个百分点可粗算 tap+状态维护的上界。剩余 CPU 主要是 WebKit/WebView
+与机器上其他进程，无法在这台机器上进一步精确拆出 WebView 与 tap 各占多少。

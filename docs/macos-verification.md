@@ -267,6 +267,28 @@ pid=56677                         # Google Chrome，下面应用收到
 
 完整原文：[`evidence/macos/hit-region-races.txt`](evidence/macos/hit-region-races.txt)。
 
+#### tap 权限与静默禁用
+
+未授权时 `AXIsProcessTrusted()=false`，但 `CGEventTapCreate` 仍可能返回非 NULL，
+事件静默丢失且不弹窗（独立 probe bundle 实测）。应用在启动时检查信任状态；
+未授权/tap 创建失败都进入安全模式：全窗透传 + Tray 菜单提示
+“缺少输入监视权限：岛暂不可点击”，授权后需重启。强制未授权后，岛内
+`(700,75)` 的 AX hit 落到 Chrome（pid 56677），不再是隐形挡板。
+原始日志：[`evidence/macos/permission-matrix.txt`](evidence/macos/permission-matrix.txt)、
+[`evidence/macos/permission-denied-forced.txt`](evidence/macos/permission-denied-forced.txt)。
+本次未用 System Settings UI 手动撤销已授权应用，用未授权 bundle + `tccutil reset`
+得到等价状态，如实记录。
+
+tap 的 out-of-band `TapDisabledByTimeout` / `TapDisabledByUserInput` 在回调里
+`CGEventTapEnable(port,true)` 自恢复。用 `CGEventTapEnable(port,false)` 造禁用后
+经同一回调恢复：`disabled=true recovered=true count=1`；随后系统真的送来一次
+`TapDisabledByUserInput` 也自动恢复。原文：
+[`evidence/macos/tap-recovery.txt`](evidence/macos/tap-recovery.txt)。
+
+CPU 粗拆：tap 正常 median=0.90、无 tap 安全模式 median=0.60，差值约 0.3pp
+只是上界估计；两次独立运行噪声较大，无法把 WebView 与 tap 精确拆开。
+原文：[`evidence/macos/cpu-notap.txt`](evidence/macos/cpu-notap.txt)。
+
 **全窗强制穿透的命令仍只是接口，产品触发策略未定。**
 `invoke("set_click_through", { ignore: bool })` 没有任何 UI 调用方；
 它曾在临时插桩里验证过 `ignore=true` 命中 Chrome、`false` 回到岛、开→关可逆，

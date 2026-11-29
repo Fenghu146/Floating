@@ -1,0 +1,23 @@
+# CGEventTap 静默禁用恢复（2026-11-29）
+
+$ FLOATING_TEST_TAP_RECOVERY=1 ./target/debug/floating-desktop
+floating-desktop: CGEventTap disabled (TapDisabledByTimeout); re-enabling
+FLOATING_TEST_TAP_RECOVERY disabled=true recovered=true count=1
+floating-desktop: CGEventTap disabled (TapDisabledByUserInput); re-enabling
+
+说明：测试 hook 用 `CGEventTapEnable(port, 0)` 真正禁用 tap，经与 out-of-band
+事件同一个 `on_tap_disabled` 回调恢复，再读 `CGEventTapIsEnabled` 得到
+disabled=true / recovered=true / count=1。随后系统自己送来一次真实的
+TapDisabledByUserInput，回调同样自动 re-enable（最后一行）。
+
+恢复后仍有命中逻辑：
+
+$ swift .amp/in/move.swift 580 45     # 岛体外
+$ swift .amp/in/axhit.swift 580 45
+AX hit status=0 point=(580.0,45.0)
+role=Optional(AXGroup) title=Optional() description=Optional()
+pid=56677                           # Google Chrome
+
+$ swift .amp/in/move.swift 700 75     # 岛体内
+$ swift .amp/in/axhit.swift 700 75
+AX hit status=-25208 point=(700.0,75.0)   # 岛窗口接管，未透传给下层

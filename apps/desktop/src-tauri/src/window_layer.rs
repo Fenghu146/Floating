@@ -43,6 +43,7 @@ mod platform {
 
 #[cfg(target_os = "macos")]
 mod platform {
+    use core_foundation_sys::mach_port::CFMachPortRef;
     use objc2::runtime::{AnyObject, Bool};
     use objc2::{class, define_class, msg_send};
     use objc2_app_kit::{NSPanel, NSView};
@@ -139,6 +140,19 @@ mod platform {
     // the pointer watcher must not override that with the island-body rule.
     static MANUAL_IGNORE: OnceLock<Mutex<bool>> = OnceLock::new();
     static LAST_AUTO_IGNORE: OnceLock<Mutex<Option<bool>>> = OnceLock::new();
+    static TAP_PORT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    static TAP_PERMISSION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+    static TAP_RECOVERIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+    extern "C" {
+        fn CGEventTapEnable(tap: CFMachPortRef, enable: u8);
+        fn CGEventTapIsEnabled(tap: CFMachPortRef) -> u8;
+        fn AXIsProcessTrusted() -> bool;
+    }
+
+    pub fn process_trusted() -> bool {
+        unsafe { AXIsProcessTrusted() }
+    }
 
     fn panel_ptr() -> Option<*mut AnyObject> {
         let value = *PANEL.get_or_init(|| Mutex::new(0)).lock().ok()?;
@@ -270,6 +284,76 @@ mod platform {
             *last.lock().unwrap() = Some(ignore);
             let _: () = msg_send![panel, setIgnoresMouseEvents: if ignore { Bool::YES } else { Bool::NO }];
         }
+    }
+
+    /// Out-of-band tap events are delivered even when the tap mask only has
+    /// mouse events. Re-enable here; otherwise the island silently starts
+    /// eating clicks after a long session.
+    pub fn on_tap_disabled(reason: core_graphics::event::CGEventType) {
+        eprintln!("floating-desktop: CGEventTap disabled ({reason:?}); re-enabling");
+        recover_tap();
+    }
+
+    pub fn install_tap_port(port: usize) {
+        TAP_PORT.store(port, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    pub fn mark_permission_granted() {
+        TAP_PERMISSION.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    fn recover_tap() {
+        let port = TAP_PORT.load(std::sync::atomic::Ordering::Relaxed);
+        if port == 0 {
+            return;
+        }
+        unsafe { CGEventTapEnable(port as CFMachPortRef, 1) };
+        TAP_RECOVERIES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// Test hook: actually disable the tap via CoreGraphics, then run the same
+    /// recovery path used by the out-of-band callback.
+    pub fn self_test_tap_recovery() {
+        let port = TAP_PORT.load(std::sync::atomic::Ordering::Relaxed);
+        if port == 0 {
+            return;
+        }
+        let port = port as CFMachPortRef;
+        unsafe { CGEventTapEnable(port, 0) };
+        let disabled = unsafe { CGEventTapIsEnabled(port) } == 0;
+        // Go through the same handler the out-of-band timeout/user-input events call.
+        on_tap_disabled(core_graphics::event::CGEventType::TapDisabledByTimeout);
+        let recovered = unsafe { CGEventTapIsEnabled(port) } != 0;
+        eprintln!(
+            "FLOATING_TEST_TAP_RECOVERY disabled={disabled} recovered={recovered} count={}",
+            tap_recoveries()
+        );
+    }
+
+    pub fn tap_recoveries() -> usize {
+        TAP_RECOVERIES.load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    /// No HID tap means we cannot know the pointer without a timer. Rather than
+    /// leave a silent transparent click-eater, pass all clicks through and say
+    /// so in the menu. Restoring permission requires an app restart.
+    pub fn enter_no_permission_safe_mode() {
+        TAP_PERMISSION.store(false, std::sync::atomic::Ordering::Relaxed);
+        eprintln!(
+            "floating-desktop: AXIsProcessTrusted=false（辅助功能/输入监视未授权）；\
+             tap 即使创建成功也收不到事件，岛进入全窗透传安全模式，\
+             需在 系统设置 > 隐私与安全性 授权后重启"
+        );
+        if let Some(panel) = panel_ptr() {
+            unsafe {
+                let _: () = msg_send![panel, setIgnoresMouseEvents: Bool::YES];
+            }
+        }
+        *MANUAL_IGNORE.get_or_init(|| Mutex::new(false)).lock().unwrap() = true;
+    }
+
+    pub fn tap_permission_ok() -> bool {
+        TAP_PERMISSION.load(std::sync::atomic::Ordering::Relaxed)
     }
 
     pub fn set_click_through(ignore: bool) -> Result<(), String> {
@@ -405,11 +489,21 @@ pub fn panel_is_visible() -> bool {
 
 #[cfg(target_os = "macos")]
 pub fn start_pointer_tap() {
+    use core_foundation::base::TCFType;
     use core_foundation::runloop::{kCFRunLoopCommonModes, CFRunLoop};
     use core_graphics::event::{
         CallbackResult, CGEventTap, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement,
         CGEventType,
     };
+
+    if std::env::var_os("FLOATING_FORCE_TAP_DENIED").is_some() {
+        eprintln!("floating-desktop: FLOATING_FORCE_TAP_DENIED=1 (test hook)");
+        platform::enter_no_permission_safe_mode();
+        return;
+    }
+
+    let trusted = platform::process_trusted();
+    eprintln!("FLOATING_TAP_CREATE trusted={trusted}");
 
     // A HID-level, listen-only tap sees real and injected pointer events before
     // AppKit dispatches them; nothing wakes while the pointer is still.
@@ -424,18 +518,50 @@ pub fn start_pointer_tap() {
             CGEventType::RightMouseDown,
             CGEventType::RightMouseUp,
         ],
-        |_proxy, _kind, event| {
-            let point = event.location();
-            platform::on_pointer_event(point.x, point.y);
+        |_proxy, kind, event| {
+            match kind {
+                CGEventType::TapDisabledByTimeout | CGEventType::TapDisabledByUserInput => {
+                    platform::on_tap_disabled(kind);
+                }
+                _ => {
+                    let point = event.location();
+                    platform::on_pointer_event(point.x, point.y);
+                }
+            }
             CallbackResult::Keep
         },
-    )
-    .expect("CGEventTap for the island hit region");
+    );
+
+    let Ok(tap) = tap else {
+        eprintln!("FLOATING_TAP_CREATE tap=null");
+        platform::enter_no_permission_safe_mode();
+        return;
+    };
+    eprintln!("FLOATING_TAP_CREATE tap=nonnull");
+    if !trusted {
+        eprintln!("FLOATING_TAP_DROPPED tap=nonnull but untrusted");
+        drop(tap);
+        platform::enter_no_permission_safe_mode();
+        return;
+    }
     let source = tap
         .mach_port()
         .create_runloop_source(0)
         .expect("event tap runloop source");
     CFRunLoop::get_current().add_source(&source, unsafe { kCFRunLoopCommonModes });
     tap.enable();
+    platform::install_tap_port(tap.mach_port().as_concrete_TypeRef() as usize);
     std::mem::forget(tap);
+    platform::mark_permission_granted();
+    eprintln!("FLOATING_TAP_READY");
+
+    if std::env::var_os("FLOATING_TEST_TAP_RECOVERY").is_some() {
+        platform::self_test_tap_recovery();
+    }
 }
+
+#[cfg(target_os = "macos")]
+pub fn tap_permission_ok() -> bool {
+    platform::tap_permission_ok()
+}
+

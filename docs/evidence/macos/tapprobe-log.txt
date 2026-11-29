@@ -1,0 +1,7 @@
+PROBE_START trusted=false
+BEFORE_CREATE
+AFTER_CREATE tapnil=false
+WAIT_NO_MOUSE_5S
+WAIT_DONE trusted=false
+POST_MOUSE_MOVED
+AFTER_EVENT trusted=false

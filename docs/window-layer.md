@@ -44,6 +44,26 @@ island); transparent padding returns `nil`. **仅靠 `hitTest:` 不够**——ma
 命中区域从当前 panel 尺寸推导，自动跟随 260x56 pt 收起态和 380x260 pt blocking 态。
 `set_click_through(true)` 仍是全窗强制穿透开关，产品 UI 尚未接。
 
+### HID tap 的权限矩阵与降级路径（实测）
+
+`CGEventTapCreate` 在权限未授予时**不一定返回 NULL**：本机独立 bundle 的
+`AXIsProcessTrusted()=false`，tap 仍返回非 NULL，但 5 秒不动鼠标没有授权弹窗，
+post 一个 mouseMoved 后也没有事件回调。所以不能拿“tap 非 NULL”当授权成功。
+启动时先读 `AXIsProcessTrusted()`：非授权或 tap 创建失败都进入**安全模式**——
+`ignoresMouseEvents=true`（全窗透传，岛按钮暂不可用），Tray 菜单放一条不可点的
+“缺少输入监视权限：岛暂不可点击”，不留下"透明挡板默默吃点击"。授权后需重启应用。
+没有选择“只在窗口附近轮询”的降级：无 tap 时没有零成本的全局位置来源。
+未授权/撤销后重启的完整矩阵见 `docs/evidence/macos/permission-matrix.txt`。
+
+### tap 被系统静默禁用
+
+`kCGEventTapDisabledByTimeout` 和 `kCGEventTapDisabledByUserInput` 是 out-of-band
+事件，即使 mask 只有鼠标事件也会进回调。回调对这两类调用 `CGEventTapEnable(port,
+true)` 再启用；实测用 `CGEventTapEnable(port,false)` 造禁用后经同一回调恢复，
+`CGEventTapIsEnabled` 从 false 变 true，随后系统自己送来一次
+`TapDisabledByUserInput` 也被自动恢复。没有这层处理，长时间使用后岛会悄悄开始吃点击。
+证据：`docs/evidence/macos/tap-recovery.txt`。
+
 Measured results, commands and screenshots are in `docs/macos-verification.md`:
 transparency, always-on-top over fullscreen Safari, no focus steal on launch or
 button click, the three body/padding hit-test groups, and top-centre positioning.
