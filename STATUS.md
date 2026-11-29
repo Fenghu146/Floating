@@ -127,6 +127,8 @@ SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is fo
 
 交互断言：普通审批卡点“允许一次”后 `.approval-card` 数量 0；高风险卡没有 `decide-allow_once` 按钮（count 0），按住 800ms 后卡片数量 0。
 
+最后四处语义修正已复验：全空闲主色点与分区点均为中性灰（`rgb(92, 98, 114)`）；卡片徽标改为“详情”、按钮改为“打开源窗口”；`命中规则` 只保留一行，命令字段完整可复制；高风险卡主按钮是“跳到源窗口处理”，按住确认降为次按钮。复验截图覆盖了空闲、审批与高风险三态。
+
 ### 文件边界与本机依赖
 
 窗口层归 D:\Amp 那条线；接口写在 `docs/window-layer-interface.md`。置顶不抢焦点、点击穿透、多屏 DPI、Windows named pipe、macOS `NSPanel` 全部标为 **依赖本机验证**，本 orb 没有把它们当成通过。

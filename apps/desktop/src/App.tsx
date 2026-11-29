@@ -73,7 +73,7 @@ function HoldButton({ onConfirm }: { onConfirm: () => void }) {
   return (
     <button
       type="button"
-      className="action danger hold"
+      className="action hold"
       onPointerDown={start}
       onPointerUp={stop}
       onPointerLeave={stop}
@@ -118,8 +118,9 @@ function ApprovalCard({ card, onDecide, onOpen }: {
   onOpen: (source: string) => void;
 }) {
   const event: IslandEvent = card.event;
-  const fields = (event.fields ?? []).slice(0, 6);
-  const rule = fields.find((field) => field.k === "rule" || field.k === "命中规则");
+  const allFields = event.fields ?? [];
+  const rule = allFields.find((field) => field.k === "rule" || field.k === "命中规则");
+  const fields = allFields.filter((field) => field.k !== "rule" && field.k !== "命中规则").slice(0, 6);
   return (
     <section
       className={`approval-card ${card.highRisk ? "high-risk" : ""}`}
@@ -127,7 +128,7 @@ function ApprovalCard({ card, onDecide, onOpen }: {
     >
       <header className="card-header">
         <span className="card-source">{ZONE_LABEL[event.source.zone]} · {event.source.label ?? event.source.sessionId}</span>
-        <span className="card-detail-level">{card.highRisk ? "高风险" : "L2"}</span>
+        <span className="card-detail-level">{card.highRisk ? "高风险" : "详情"}</span>
       </header>
       <h2>{event.title}</h2>
       {event.detail && <p className="card-detail">{event.detail}</p>}
@@ -135,7 +136,9 @@ function ApprovalCard({ card, onDecide, onOpen }: {
         {fields.map((field, index) => (
           <div key={`${field.k}-${index}`}>
             <dt>{field.k}</dt>
-            <dd title={field.v}>{field.v}</dd>
+            <dd className={field.k === "command" || field.k === "命令" ? "full-value" : undefined} title={field.v}>
+              {field.v}
+            </dd>
           </div>
         ))}
       </dl>
@@ -146,27 +149,29 @@ function ApprovalCard({ card, onDecide, onOpen }: {
       <footer className="card-actions">
         {card.highRisk ? (
           <>
-            <button type="button" className="action" onClick={() => onOpen(event.source.kind)} data-testid="open-source">
+            <button type="button" className="action primary" onClick={() => onOpen(event.source.kind)} data-testid="open-source">
               跳到源窗口处理
             </button>
             <HoldButton onConfirm={() => onDecide(event.id, "allow_once", true)} />
           </>
         ) : (
-          (event.actions ?? []).slice(0, 3).map((action) => (
-            <button
-              type="button"
-              key={action.id}
-              className={`action ${action.style}`}
-              onClick={() => onDecide(event.id, action.id)}
-              data-testid={`decide-${action.id}`}
-            >
-              {action.label}
+          <>
+            {(event.actions ?? []).slice(0, 3).map((action) => (
+              <button
+                type="button"
+                key={action.id}
+                className={`action ${action.style}`}
+                onClick={() => onDecide(event.id, action.id)}
+                data-testid={`decide-${action.id}`}
+              >
+                {action.label}
+              </button>
+            ))}
+            <button type="button" className="action link" onClick={() => onOpen(event.source.kind)}>
+              打开源窗口
             </button>
-          ))
+          </>
         )}
-        <button type="button" className="action link" onClick={() => onOpen(event.source.kind)}>
-          L3 打开
-        </button>
       </footer>
     </section>
   );
@@ -224,6 +229,7 @@ export default function App() {
   const expanded = snapshot.display === "list";
   const visibleZones = snapshot.zones.slice(0, snapshot.visibleZoneCount ?? 3);
   const hidden = snapshot.hiddenZoneCount ?? 0;
+  const hasActivity = snapshot.zones.some((zone) => zone.count > 0 || zone.status !== "idle");
   const showCard = Boolean(snapshot.active) && !snapshot.suppressed && snapshot.display !== "list";
 
   return (
@@ -236,7 +242,7 @@ export default function App() {
           aria-label={expanded ? "收起列表" : "展开列表"}
           data-testid="toggle-list"
         >
-          <span className="brand-dot" />
+          <span className={`brand-dot ${hasActivity ? "active" : ""}`} />
           <span className="brand-name">岛</span>
         </button>
         <div className="zones">
