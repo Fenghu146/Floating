@@ -1,0 +1,11 @@
+SKIP backup adapter=amp: target absent, disable will restore absence target=C:\Users\35015\.config\amp\plugins\floating-island.ts
+INSTALLED adapter=amp target=C:\Users\35015\.config\amp\plugins\floating-island.ts sha256=c122eb96cefcddecd9372a18afeba02244c4b23f97a74373ec3caa2ec00f537c
+MANIFEST adapter=amp path=C:\Users\35015\.floating\adapters\amp.json sha256=f1a82c3b36123dceebd4275bb48faab58fe2e3dab2d1363d3ad744271afa3705
+SKIP backup adapter=pi: target absent, disable will restore absence target=C:\Users\35015\.pi\agent\extensions\floating-island.ts
+INSTALLED adapter=pi target=C:\Users\35015\.pi\agent\extensions\floating-island.ts sha256=c2cd115d081885369877c37abef3989659ae2d6a42a34f02034fb72c9ef25941
+MANIFEST adapter=pi path=C:\Users\35015\.floating\adapters\pi.json sha256=8c0639f61fe8b863dea440fb79d34b6091a7dc622ee3adfd5ea6fd3bf0f3f291
+BACKUP path=C:\Users\35015\.claude\settings.json.floating-backup-2026-11-29T12-44-32-800Z-a1fe487290bb bytes=14671 sha256=a1fe487290bb8bf7f6e84078e36f8c81ce455c725544103d0ba04f71d6951b9f
+INSTALLED events=8 settings=C:\Users\35015\.claude\settings.json sha256=4b6884d7920c578498d4ea86dbfa400f6fb8866ec9a70fc6e4b491f9670fed29
+MANIFEST adapter=claude-code path=C:\Users\35015\.floating\adapters\claude-code.json sha256=17207dcae18463987803e102a6333b96bdd614c508b5190ab2d93e230ec7a319
+EXIT=0
+

@@ -1,0 +1,300 @@
+COUNT=38035
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[空闲自动暂停 / 唤醒] type=ControlType.DataItem class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=
+ITEM name=[/snapshot（空闲 30 分钟自动暂停、有命令就自动唤醒）；入口 = SSH + 网页桌面 + 公开端口变 HTTPS；密钥 = 机器里只有占位符，出站代理注入真 key；再加一个 CLI/API 给 agent 自己调。机器本身是 Firecracker microVM（Debian 13，4vCPU/8GiB）。] type=ControlType.Text class=
+ITEM name=[InstaBox 免费档就是 1 台 4C8G、30 分钟空闲自动暂停、5 个快照，手机上 ] type=ControlType.Text class=
+ITEM name=[ root + chroot，systemd 单元托管 sshd / runner / 可选 llama-server；开机自启、崩溃自愈、日志落盘；然后] type=ControlType.Text class=
+ITEM name=[暂停/恢复] type=ControlType.Text class=
+ITEM name=[单文件 + 子命令（preflight / proot / kvm / avf / report），幂等、可中断重跑；前置条件不满足就 SKIP 并说明原因，不是报错退出——手机环境差异太大，硬失败没意义。] type=ControlType.ListItem class=

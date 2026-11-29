@@ -1,0 +1,3 @@
+ENABLED value=Floating command="D:\Amp\targets\floating-daily\release\floating-desktop.exe"
+VERIFY value=Floating match=true
+

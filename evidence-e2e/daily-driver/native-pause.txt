@@ -1,0 +1,11 @@
+HWND=2559974 HMENU=265734
+ITEM 显示 / 隐藏 id=1000
+ITEM 暂停提醒 id=4294967295
+ITEM 暂停提醒/暂停 5 分钟 id=1001
+ITEM 暂停提醒/暂停 15 分钟 id=1002
+ITEM 暂停提醒/暂停 30 分钟 id=1003
+ITEM 暂停提醒/暂停 60 分钟 id=1004
+ITEM 恢复提醒 id=1005
+ITEM 开机自启 id=1006
+ITEM 退出 id=1007
+INVOKED id=1001 item=暂停 5 分钟

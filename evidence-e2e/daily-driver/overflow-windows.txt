@@ -1,0 +1,16 @@
+WIN name=[系统托盘溢出窗口。] class=TopLevelWindowForOverflowXamlIsland rect=2305,1516,468,388
+WIN name=[] class=Shell_TrayWnd rect=0,1904,3200,96
+WIN name=[元宝] class=Tauri Window rect=3000,1622,200,200
+WIN name=[Floating] class=Tauri Window rect=1340,16,546,127
+WIN name=[NVIDIA GeForce Overlay DT] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+WIN name=[D:\Amp\targets\floating-daily\release\floating-desktop.exe] class=CASCADIA_HOSTING_WINDOW_CLASS rect=428,441,2372,1236
+WIN name=[Pi-go - Amp] class=AmpWindow rect=-13,-13,3226,1930
+WIN name=[] class=Tao Thread Event Target rect=0,0,26,26
+WIN name=[com.tencent.yuanbao-siw] class=com.tencent.yuanbao-sic rect=0,0,16,16
+WIN name=[] class=Tao Thread Event Target rect=0,0,26,26
+WIN name=[] class=ATL:0069D5F8 rect=-1000,-1000,328,124
+WIN name=[Cua.AgentCursorOverlay.default] class=Cua.AgentCursorOverlay rect=0,0,3200,2000
+WIN name=[NVIDIA GeForce Overlay] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+WIN name=[C:\Windows\system32\cmd.exe ] class=CASCADIA_HOSTING_WINDOW_CLASS rect=∞,∞,-∞,-∞
+WIN name=[已就绪] class=Chrome_WidgetWin_1 rect=∞,∞,-∞,-∞
+WIN name=[Program Manager] class=Progman rect=0,0,3200,2000

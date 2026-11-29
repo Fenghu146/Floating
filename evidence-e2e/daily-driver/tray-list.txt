@@ -1,0 +1,36 @@
+name=小组件 3°C 局部多云 class=ToggleButton type=ControlType.Button rect=12,1,904,304,96
+name=开始 class=ToggleButton type=ControlType.Button rect=622,1,904,90,96
+name=搜索 class=ToggleButton type=ControlType.Button rect=716,1,920,440,64
+name=任务视图 class=ToggleButton type=ControlType.Button rect=1,160,1,904,88,96
+name=Tabbit Browser 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,248,1,904,88,96
+name=WuIDE 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,336,1,904,88,96
+name=Amp - 1 个运行窗口 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,424,1,904,88,96
+name=Cindy 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,512,1,904,88,96
+name=Obsidian 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,600,1,904,88,96
+name=Warp 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,688,1,904,88,96
+name=ima 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,776,1,904,88,96
+name=WorkBuddy 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,864,1,904,88,96
+name=Weixin 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=1,952,1,904,88,96
+name=元宝 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=2,040,1,904,88,96
+name=文件资源管理器 已固定 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=2,128,1,904,88,96
+name=猫猫云 - 1 个运行窗口 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=2,216,1,904,88,96
+name=终端 - 2 个运行窗口 class=Taskbar.TaskListButtonAutomationPeer type=ControlType.Button rect=2,304,1,904,88,96
+name=显示隐藏的图标 class=SystemTray.NormalButton type=ControlType.Button rect=2,507,1,904,64,96
+name= class=SystemTray.NormalButton type=ControlType.Button rect=2,571,1,904,64,96
+name=任务栏输入指示 中/英文 class=SystemTray.NormalButton type=ControlType.Button rect=2,635,1,904,64,96
+name=任务栏输入指示 简体中文(中国大陆)
+搜狗拼音输入法
+
+若要切换输入法，请按 Windows 键 + 空格键。 class=SystemTray.NormalButton type=ControlType.Button rect=2,699,1,904,88,96
+name=网络 JLU.WIFI
+Internet 访问
+
+MAOMAOYUN
+已连接 class=SystemTray.AccentButton type=ControlType.Button rect=2,795,1,904,48,96
+name=音量 扬声器 (Realtek(R) Audio): 16% class=SystemTray.OmniButtonCenter type=ControlType.Button rect=2,851,1,904,48,96
+name=电源 电池状态: 80% 剩余
+全智能充电
+节能模式开启 class=SystemTray.AccentButton type=ControlType.Button rect=2,907,1,904,108,96
+name=时钟 20:50
+‎2026/‎11/‎29 class=SystemTray.OmniButton type=ControlType.Button rect=3,031,1,904,137,96
+name=显示桌面 class=SystemTray.ShowDesktopButton type=ControlType.Button rect=3,176,1,904,24,96

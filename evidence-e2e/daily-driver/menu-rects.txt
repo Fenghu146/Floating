@@ -1,0 +1,5 @@
+ITEM 显示 / 隐藏 ok=True rect=2382,1367,2659,1411
+ITEM 暂停提醒 ok=True rect=2382,1411,2659,1455
+ITEM 恢复提醒 ok=True rect=2382,1455,2659,1499
+ITEM 开机自启 ok=True rect=2382,1499,2659,1543
+ITEM 退出 ok=True rect=2382,1543,2659,1587

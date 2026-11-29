@@ -1,0 +1,6 @@
+ADAPTER amp target=C:\Users\35015\.config\amp\plugins\floating-island.ts installed=true fingerprint=OK sha_match=true bytes=5409 sha256=c122eb96cefcddecd9372a18afeba02244c4b23f97a74373ec3caa2ec00f537c backup=none original_sha=ABSENT
+ADAPTER pi target=C:\Users\35015\.pi\agent\extensions\floating-island.ts installed=true fingerprint=OK sha_match=true bytes=4711 sha256=c2cd115d081885369877c37abef3989659ae2d6a42a34f02034fb72c9ef25941 backup=none original_sha=ABSENT
+ADAPTER claude-code target=C:\Users\35015\.claude\settings.json installed=true fingerprint=OK sha_match=true bytes=17096 sha256=4b6884d7920c578498d4ea86dbfa400f6fb8866ec9a70fc6e4b491f9670fed29 backup=C:\Users\35015\.claude\settings.json.floating-backup-2026-11-29T12-44-32-800Z-a1fe487290bb original_sha=a1fe487290bb8bf7f6e84078e36f8c81ce455c725544103d0ba04f71d6951b9f
+SUMMARY installed=3/3 fingerprint_ok=3/3 sha_ok=3/3 backup_present=1/3
+EXIT=0
+

@@ -1,0 +1,44 @@
+COUNT=35
+EL name=[] class=Windows.UI.Input.InputSite.WindowClass auto= rect=2305,1516,234,194
+EL name=[Floating 信息岛] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2339,1550,80,80
+EL name=[] class=Image auto= rect=2363,1574,32,32
+EL name=[微软电脑管家] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2419,1550,80,80
+EL name=[] class=Image auto= rect=2443,1574,32,32
+EL name=[Amp Amp: 3 unread] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2499,1550,80,80
+EL name=[] class=Image auto= rect=2523,1574,32,32
+EL name=[] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2579,1550,80,80
+EL name=[] class=Image auto= rect=2603,1574,32,32
+EL name=[搜狗输入法] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2659,1550,80,80
+EL name=[] class=Image auto= rect=2683,1574,32,32
+EL name=[已为您拦截1次弹窗] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2339,1630,80,80
+EL name=[] class=Image auto= rect=2363,1654,32,32
+EL name=[联想电脑管家] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2419,1630,80,80
+EL name=[] class=Image auto= rect=2443,1654,32,32
+EL name=[ 元宝] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2499,1630,80,80
+EL name=[] class=Image auto= rect=2523,1654,32,32
+EL name=[ magpie 近 7 天
+1.31 亿 token（输入 609.8 万 · 输出 97.8 万 · 缓存 1.24 亿）
+≈$1.93+
+1057 个请求，其中 166 个没有已知价格] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2579,1630,80,80
+EL name=[] class=Image auto= rect=2603,1654,32,32
+EL name=[ 打开/关闭 Tabbit 快捷框] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2659,1630,80,80
+EL name=[] class=Image auto= rect=2683,1654,32,32
+EL name=[联想应用商店] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2339,1710,80,80
+EL name=[] class=Image auto= rect=2363,1734,32,32
+EL name=[火绒安全软件
+版本号：6.0.13.3
+病毒库：2026-11-27 18:28] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2419,1710,80,80
+EL name=[] class=Image auto= rect=2443,1734,32,32
+EL name=[ 微信] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2499,1710,80,80
+EL name=[] class=Image auto= rect=2523,1734,32,32
+EL name=[ QuickLook v4.5.0] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2579,1710,80,80
+EL name=[] class=Image auto= rect=2603,1734,32,32
+EL name=[Ditto] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2659,1710,80,80
+EL name=[] class=Image auto= rect=2683,1734,32,32
+EL name=[Snipaste 2.11.3 免费版 (微软商店版)
+截屏快捷键: F1
+贴图快捷键: F3
+贴图: 0 [Default]] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2339,1790,80,80
+EL name=[] class=Image auto= rect=2363,1814,32,32
+EL name=[Windows 安全中心 - 不需要执行操作。] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2419,1790,80,80
+EL name=[] class=Image auto= rect=2443,1814,32,32

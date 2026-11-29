@@ -1,0 +1,2 @@
+WIN name=[] class=#32768 rect=2379,1364,283,226
+DONE

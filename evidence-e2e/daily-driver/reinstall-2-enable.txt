@@ -1,0 +1,8 @@
+SKIP backup adapter=amp: target absent, disable will restore absence target=C:\Users\35015\.config\amp\plugins\floating-island.ts
+INSTALLED adapter=amp target=C:\Users\35015\.config\amp\plugins\floating-island.ts sha256=50c47ebe4ede8c8a5946c4c025c579e7259698e28e01355b69eea6e885dd3a3a
+MANIFEST adapter=amp path=C:\Users\35015\.floating\adapters\amp.json sha256=997273c7f440573eda2dc809d6ac0e65bad019a8eb9ed192806c7bba94c00877
+SKIP backup adapter=pi: target absent, disable will restore absence target=C:\Users\35015\.pi\agent\extensions\floating-island.ts
+INSTALLED adapter=pi target=C:\Users\35015\.pi\agent\extensions\floating-island.ts sha256=aba6e63ff32e1aa11dd7c4a65faed2f2cb1cdcb85c9752931672ce13235d604e
+MANIFEST adapter=pi path=C:\Users\35015\.floating\adapters\pi.json sha256=3babc9ac6240b94fbcad18c4072432a92755689c1e5aeff91a866078abd80127
+EXIT=0
+

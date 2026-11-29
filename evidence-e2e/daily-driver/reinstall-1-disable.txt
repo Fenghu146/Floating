@@ -1,0 +1,8 @@
+RESTORED adapter=amp target=C:\Users\35015\.config\amp\plugins\floating-island.ts sha256=ABSENT expected=ABSENT
+VERIFY adapter=amp before_sha=c122eb96cefcddecd9372a18afeba02244c4b23f97a74373ec3caa2ec00f537c after_sha=ABSENT match=true
+MANIFEST_REMOVED adapter=amp path=C:\Users\35015\.floating\adapters\amp.json
+RESTORED adapter=pi target=C:\Users\35015\.pi\agent\extensions\floating-island.ts sha256=ABSENT expected=ABSENT
+VERIFY adapter=pi before_sha=c2cd115d081885369877c37abef3989659ae2d6a42a34f02034fb72c9ef25941 after_sha=ABSENT match=true
+MANIFEST_REMOVED adapter=pi path=C:\Users\35015\.floating\adapters\pi.json
+EXIT=0
+

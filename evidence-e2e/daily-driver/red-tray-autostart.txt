@@ -1,0 +1,134 @@
+   Compiling floating-protocol v0.1.0 (D:\Amp\Floating-daily-driver\crates\protocol)
+   Compiling floating-desktop v0.1.0 (D:\Amp\Floating-daily-driver\apps\desktop\src-tauri)
+   Compiling floating-core v0.1.0 (D:\Amp\Floating-daily-driver\crates\core)
+warning: unused import: `std::path::PathBuf`
+ --> crates\protocol\src\transport.rs:2:5
+  |
+2 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-protocol` (lib) generated 1 warning (run `cargo fix --lib -p floating-protocol` to apply 1 suggestion)
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:43:64
+   |
+43 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Idle);
+   |                                                                ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:49:64
+   |
+49 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Unread);
+   |                                                                ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:55:64
+   |
+55 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Approval);
+   |                                                                ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:61:61
+   |
+61 |         assert_eq!(super::tray_state(&unread, true), super::TrayState::PausedUnread);
+   |                                                             ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:63:63
+   |
+63 |         assert_eq!(super::tray_state(&approval, true), super::TrayState::PausedApproval);
+   |                                                               ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0433]: cannot find `TrayState` in `super`
+  --> apps\desktop\src-tauri\src\tray.rs:69:64
+   |
+69 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Unread);
+   |                                                                ^^^^^^^^^ could not find `TrayState` in `super`
+
+error[E0425]: cannot find function `command_line_for` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:10:20
+   |
+10 |             super::command_line_for(Path::new(r"C:\Program Files\Floating\floating-desktop.exe")),
+   |                    ^^^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `command_line_for` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:17:27
+   |
+17 |         let ours = super::command_line_for(Path::new(r"C:\Apps\Floating.exe"));
+   |                           ^^^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `is_our_command` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:18:24
+   |
+18 |         assert!(super::is_our_command(r#""C:\Apps\Floating.exe""#, &ours));
+   |                        ^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `is_our_command` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:19:25
+   |
+19 |         assert!(!super::is_our_command(r"C:\Apps\Floating.exe --other", &ours));
+   |                         ^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `is_our_command` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:20:25
+   |
+20 |         assert!(!super::is_our_command(r#""C:\Other\App.exe""#, &ours));
+   |                         ^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `launch_agent_plist` in module `super`
+  --> apps\desktop\src-tauri\src\autostart.rs:25:28
+   |
+25 |         let plist = super::launch_agent_plist(Path::new(r"/Applications/A & B/Floating.app/Contents/MacOS/Floating"));
+   |                            ^^^^^^^^^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:43:27
+   |
+43 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Idle);
+   |                           ^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:49:27
+   |
+49 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Unread);
+   |                           ^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:55:27
+   |
+55 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Approval);
+   |                           ^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:61:27
+   |
+61 |         assert_eq!(super::tray_state(&unread, true), super::TrayState::PausedUnread);
+   |                           ^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:63:27
+   |
+63 |         assert_eq!(super::tray_state(&approval, true), super::TrayState::PausedApproval);
+   |                           ^^^^^^^^^^ not found in `super`
+
+error[E0425]: cannot find function `tray_state` in module `super`
+  --> apps\desktop\src-tauri\src\tray.rs:69:27
+   |
+69 |         assert_eq!(super::tray_state(&snapshot, false), super::TrayState::Unread);
+   |                           ^^^^^^^^^^ not found in `super`
+
+warning: unused import: `Manager`
+ --> apps\desktop\src-tauri\src\window_layer.rs:3:13
+  |
+3 | use tauri::{Manager, WebviewWindow};
+  |             ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+warning: `floating-desktop` (bin "floating-desktop" test) generated 1 warning
+error: could not compile `floating-desktop` (bin "floating-desktop" test) due to 18 previous errors; 1 warning emitted
+EXIT=101
+

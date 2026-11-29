@@ -1,0 +1,16 @@
+window name=Floating rect=1340,16,546,127
+ui type=ControlType.Pane name= id= rect=1,353,18,520,112
+ui type=ControlType.Pane name=Floating 信息岛 id= rect=1,353,18,520,112
+ui type=ControlType.Pane name= id= rect=1,353,18,520,112
+ui type=ControlType.Pane name=Floating 信息岛 - Web 内容 id= rect=1,354,18,520,112
+ui type=ControlType.Pane name= id= rect=1,354,18,520,112
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞
+ui type=ControlType.Pane name= id= rect=1,354,18,520,112
+ui type=ControlType.Pane name= id= rect=1,354,18,520,112
+ui type=ControlType.Document name=Floating 信息岛 id=RootWebArea rect=1,354,18,520,112
+ui type=ControlType.Group name= id=root rect=1,354,50,520,104
+ui type=ControlType.Group name= id= rect=1,354,50,520,104
+ui type=ControlType.Button name=展开列表 id= rect=1,368,64,100,76
+ui type=ControlType.Group name= id= rect=1,483,85,31,34
+ui type=ControlType.Text name=免打扰 id= rect=1,787,89,65,26
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞

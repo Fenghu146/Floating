@@ -1,0 +1,216 @@
+warning: unused import: `std::path::PathBuf`
+ --> crates\protocol\src\transport.rs:2:5
+  |
+2 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-protocol` (lib) generated 1 warning (run `cargo fix --lib -p floating-protocol` to apply 1 suggestion)
+   Compiling floating-desktop v0.1.0 (D:\Amp\Floating-daily-driver\apps\desktop\src-tauri)
+warning: unused import: `Manager`
+ --> apps\desktop\src-tauri\src\window_layer.rs:3:13
+  |
+3 | use tauri::{Manager, WebviewWindow};
+  |             ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `RUN_VALUE` is never used
+  --> apps\desktop\src-tauri\src\autostart.rs:12:11
+   |
+12 | pub const RUN_VALUE: &str = "Floating";
+   |           ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `Action` is never constructed
+  --> apps\desktop\src-tauri\src\autostart.rs:16:12
+   |
+16 | pub struct Action {
+   |            ^^^^^^
+
+warning: struct `Status` is never constructed
+  --> apps\desktop\src-tauri\src\autostart.rs:22:12
+   |
+22 | pub struct Status {
+   |            ^^^^^^
+
+warning: method `lines` is never used
+  --> apps\desktop\src-tauri\src\autostart.rs:30:12
+   |
+29 | impl Status {
+   | ----------- method in this implementation
+30 |     pub fn lines(&self) -> Vec<String> {
+   |            ^^^^^
+
+warning: function `status` is never used
+  --> apps\desktop\src-tauri\src\autostart.rs:92:8
+   |
+92 | pub fn status(exe: &Path) -> Result<Status, String> {
+   |        ^^^^^^
+
+warning: function `enable` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:125:8
+    |
+125 | pub fn enable(exe: &Path) -> Result<Action, String> {
+    |        ^^^^^^
+
+warning: function `disable` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:137:8
+    |
+137 | pub fn disable() -> Result<Action, String> {
+    |        ^^^^^^^
+
+warning: function `uninstall` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:147:8
+    |
+147 | pub fn uninstall() -> Result<Action, String> {
+    |        ^^^^^^^^^
+
+warning: function `enable_windows` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:259:4
+    |
+259 | fn enable_windows(exe: &Path) -> Result<Action, String> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `disable_windows` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:287:4
+    |
+287 | fn disable_windows() -> Result<Action, String> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: constant `SUBKEY` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:167:11
+    |
+167 |     const SUBKEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+    |           ^^^^^^
+
+warning: function `wide` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:169:8
+    |
+169 |     fn wide(value: &str) -> Vec<u16> {
+    |        ^^^^
+
+warning: function `open` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:173:8
+    |
+173 |     fn open(sam: u32) -> Result<HKEY, String> {
+    |        ^^^^
+
+warning: function `read_run_value` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:182:19
+    |
+182 |     pub(super) fn read_run_value() -> Result<Option<String>, String> {
+    |                   ^^^^^^^^^^^^^^
+
+warning: function `write_run_value` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:223:19
+    |
+223 |     pub(super) fn write_run_value(value: &str) -> Result<(), String> {
+    |                   ^^^^^^^^^^^^^^^
+
+warning: function `delete_run_value` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:244:19
+    |
+244 |     pub(super) fn delete_run_value() -> Result<bool, String> {
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: constant `ID_SHOW` is never used
+ --> apps\desktop\src-tauri\src\tray.rs:6:11
+  |
+6 | pub const ID_SHOW: &str = "show";
+  |           ^^^^^^^
+
+warning: constant `ID_RESUME` is never used
+ --> apps\desktop\src-tauri\src\tray.rs:7:11
+  |
+7 | pub const ID_RESUME: &str = "resume";
+  |           ^^^^^^^^^
+
+warning: constant `ID_AUTOSTART` is never used
+ --> apps\desktop\src-tauri\src\tray.rs:8:11
+  |
+8 | pub const ID_AUTOSTART: &str = "autostart";
+  |           ^^^^^^^^^^^^
+
+warning: constant `ID_QUIT` is never used
+ --> apps\desktop\src-tauri\src\tray.rs:9:11
+  |
+9 | pub const ID_QUIT: &str = "quit";
+  |           ^^^^^^^
+
+warning: constant `LABEL_SHOW` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:11:11
+   |
+11 | pub const LABEL_SHOW: &str = "显示 / 隐藏";
+   |           ^^^^^^^^^^
+
+warning: constant `LABEL_PAUSE` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:12:11
+   |
+12 | pub const LABEL_PAUSE: &str = "暂停提醒";
+   |           ^^^^^^^^^^^
+
+warning: constant `LABEL_RESUME` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:13:11
+   |
+13 | pub const LABEL_RESUME: &str = "恢复提醒";
+   |           ^^^^^^^^^^^^
+
+warning: constant `LABEL_AUTOSTART` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:14:11
+   |
+14 | pub const LABEL_AUTOSTART: &str = "开机自启";
+   |           ^^^^^^^^^^^^^^^
+
+warning: constant `LABEL_QUIT` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:15:11
+   |
+15 | pub const LABEL_QUIT: &str = "退出";
+   |           ^^^^^^^^^^
+
+warning: methods `bytes`, `icon`, and `label` are never used
+  --> apps\desktop\src-tauri\src\tray.rs:28:12
+   |
+27 | impl TrayState {
+   | -------------- methods in this implementation
+28 |     pub fn bytes(self) -> &'static [u8] {
+   |            ^^^^^
+...
+39 |     pub fn icon(self) -> tauri::image::Image<'static> {
+   |            ^^^^
+...
+43 |     pub fn label(self) -> &'static str {
+   |            ^^^^^
+
+warning: function `pause_id` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:76:8
+   |
+76 | pub fn pause_id(minutes: u32) -> String {
+   |        ^^^^^^^^
+
+warning: function `pause_label` is never used
+  --> apps\desktop\src-tauri\src\tray.rs:80:8
+   |
+80 | pub fn pause_label(minutes: u32) -> String {
+   |        ^^^^^^^^^^^
+
+warning: `floating-desktop` (bin "floating-desktop" test) generated 29 warnings (run `cargo fix --bin "floating-desktop" -p floating-desktop --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.47s
+     Running unittests src\main.rs (D:\cargo-target\debug\deps\floating_desktop-2adb7dc8c49219d3.exe)
+
+running 8 tests
+test autostart::tests::command_line_quotes_paths_with_spaces ... ok
+test autostart::tests::foreign_run_value_is_not_ours ... ok
+test autostart::tests::launch_agent_plist_escapes_xml_and_uses_program_arguments ... ok
+test tray::tests::idle_snapshot_uses_idle_icon ... ok
+test tray::tests::blocking_approval_wins_over_unread ... ok
+test tray::tests::non_blocking_card_does_not_claim_approval ... ok
+test tray::tests::paused_keeps_the_underlying_state ... ok
+test tray::tests::unread_completion_uses_unread_icon ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+

@@ -1,0 +1,2 @@
+ICON name=Floating 信息岛 rect=2339,1550,80,80 click=2379,1590
+MENU_ITEMS=0

@@ -1,0 +1,5 @@
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+    Floating    REG_SZ    "D:\Amp\targets\floating-daily\release\floating-desktop.exe"
+
+

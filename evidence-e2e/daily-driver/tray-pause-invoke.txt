@@ -1,0 +1,2 @@
+TRAY_ICON name=Floating 信息岛 click=2379,1590
+MENU_WINDOW_MISSING

@@ -2,7 +2,7 @@
 
 自用桌面信息岛：把浏览器、Amp、Pi 与其他 AI 工具的进度和审批收进屏幕顶部一条常驻小岛。技术栈为 Tauri 2 + React + Rust，许可为 Apache-2.0。
 
-架构与验收边界见 [docs/design.md](docs/design.md)；窗口层接口与跨线分工见 [docs/window-layer-interface.md](docs/window-layer-interface.md)；当前实测数字、待验项与已知缺口见 [STATUS.md](STATUS.md)。
+架构与验收边界见 [docs/design.md](docs/design.md)；窗口层接口与跨线分工见 [docs/window-layer-interface.md](docs/window-layer-interface.md)；托盘、自启和适配器开关的日常用法见 [docs/daily-driver.md](docs/daily-driver.md)；当前实测数字、待验项与已知缺口见 [STATUS.md](STATUS.md)。
 
 ## 三条约束
 
@@ -50,6 +50,18 @@ npm exec -- tauri dev
 日常使用请用 Chrome for Testing / Chromium 加 `--load-extension`，或在 `chrome://extensions`
 打开开发者模式后手动“加载已解压的扩展程序”；正式商店版本另说。安装 native host 与测试命令见
 [adapters/browser/README.md](adapters/browser/README.md)。
+
+## 日常使用
+
+托盘提供显示/隐藏、暂停提醒（5/15/30/60 分钟）、开机自启开关和退出；图标区分空闲、有未读、等审批及对应的暂停态。适配器不再手工装卸：
+
+```bash
+node scripts/floating.mjs adapters enable amp pi claude-code
+node scripts/floating.mjs adapters status amp pi claude-code
+node scripts/floating.mjs adapters disable amp pi claude-code
+```
+
+改动用户配置前会备份并记录 SHA256，状态命令能看到装了什么、指纹对不对、备份在哪；检测到用户改动会拒绝还原而不是覆盖。Windows 自启用 HKCU Run 项，macOS 用 LaunchAgent，细节与卸载步骤见 [docs/daily-driver.md](docs/daily-driver.md)。
 
 ## 验证边界
 

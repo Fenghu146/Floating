@@ -1,0 +1,8 @@
+MENU_ITEM_COUNT=7
+MENU chars=
+MENU chars=
+MENU chars=
+MENU chars=
+MENU chars=
+MENU chars=
+MENU chars=

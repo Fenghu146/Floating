@@ -1,0 +1,32 @@
+BEFORE name=[] class=Shell_TrayWnd rect=0,1904,3200,96
+BEFORE name=[元宝] class=Tauri Window rect=3000,1622,200,200
+BEFORE name=[Floating] class=Tauri Window rect=1340,16,546,127
+BEFORE name=[NVIDIA GeForce Overlay DT] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+BEFORE name=[D:\Amp\targets\floating-daily\release\floating-desktop.exe] class=CASCADIA_HOSTING_WINDOW_CLASS rect=428,441,2372,1236
+BEFORE name=[Pi-go - Amp] class=AmpWindow rect=-13,-13,3226,1930
+BEFORE name=[] class=Tao Thread Event Target rect=0,0,26,26
+BEFORE name=[com.tencent.yuanbao-siw] class=com.tencent.yuanbao-sic rect=0,0,16,16
+BEFORE name=[] class=Tao Thread Event Target rect=0,0,26,26
+BEFORE name=[] class=ATL:0069D5F8 rect=-1000,-1000,328,124
+BEFORE name=[Cua.AgentCursorOverlay.default] class=Cua.AgentCursorOverlay rect=0,0,3200,2000
+BEFORE name=[NVIDIA GeForce Overlay] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+BEFORE name=[C:\Windows\system32\cmd.exe ] class=CASCADIA_HOSTING_WINDOW_CLASS rect=∞,∞,-∞,-∞
+BEFORE name=[已就绪] class=Chrome_WidgetWin_1 rect=∞,∞,-∞,-∞
+BEFORE name=[Program Manager] class=Progman rect=0,0,3200,2000
+--- RIGHT CLICK BLANK TRAY ---
+AFTER name=[qing] class=KPersonalTrayMenu rect=2001,871,600,1072
+AFTER name=[] class=Shell_TrayWnd rect=0,1904,3200,96
+AFTER name=[元宝] class=Tauri Window rect=3000,1622,200,200
+AFTER name=[Floating] class=Tauri Window rect=1340,16,546,127
+AFTER name=[NVIDIA GeForce Overlay DT] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+AFTER name=[D:\Amp\targets\floating-daily\release\floating-desktop.exe] class=CASCADIA_HOSTING_WINDOW_CLASS rect=428,441,2372,1236
+AFTER name=[Pi-go - Amp] class=AmpWindow rect=-13,-13,3226,1930
+AFTER name=[] class=Tao Thread Event Target rect=0,0,26,26
+AFTER name=[com.tencent.yuanbao-siw] class=com.tencent.yuanbao-sic rect=0,0,16,16
+AFTER name=[] class=Tao Thread Event Target rect=0,0,26,26
+AFTER name=[] class=ATL:0069D5F8 rect=-1000,-1000,328,124
+AFTER name=[Cua.AgentCursorOverlay.default] class=Cua.AgentCursorOverlay rect=0,0,3200,2000
+AFTER name=[NVIDIA GeForce Overlay] class=CEF-OSC-WIDGET rect=0,0,3199,2000
+AFTER name=[C:\Windows\system32\cmd.exe ] class=CASCADIA_HOSTING_WINDOW_CLASS rect=∞,∞,-∞,-∞
+AFTER name=[已就绪] class=Chrome_WidgetWin_1 rect=∞,∞,-∞,-∞
+AFTER name=[Program Manager] class=Progman rect=0,0,3200,2000

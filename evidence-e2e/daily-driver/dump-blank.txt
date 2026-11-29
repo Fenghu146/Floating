@@ -1,0 +1,18 @@
+name=[] help=[] item=[] value=[] autoId=[NotifyItemIcon] className=SystemTray.NormalButton
+PROP AutomationElementIdentifiers.LocalizedControlTypeProperty=按钮
+PROP AutomationElementIdentifiers.IsRequiredForFormProperty=False
+PROP AutomationElementIdentifiers.AutomationIdProperty=NotifyItemIcon
+PROP AutomationElementIdentifiers.IsOffscreenProperty=False
+PROP AutomationElementIdentifiers.ControlTypeProperty=System.Windows.Automation.ControlType
+PROP AutomationElementIdentifiers.RuntimeIdProperty=System.Int32[]
+PROP AutomationElementIdentifiers.IsEnabledProperty=True
+PROP AutomationElementIdentifiers.FrameworkIdProperty=XAML
+PROP AutomationElementIdentifiers.IsKeyboardFocusableProperty=True
+PROP AutomationElementIdentifiers.IsPasswordProperty=False
+PROP AutomationElementIdentifiers.BoundingRectangleProperty=2571,1904,64,96
+PROP AutomationElementIdentifiers.IsControlElementProperty=True
+PROP AutomationElementIdentifiers.ClassNameProperty=SystemTray.NormalButton
+PROP AutomationElementIdentifiers.IsContentElementProperty=True
+PROP AutomationElementIdentifiers.HasKeyboardFocusProperty=False
+PROP AutomationElementIdentifiers.ProcessIdProperty=15396
+PROP AutomationElementIdentifiers.OrientationProperty=None

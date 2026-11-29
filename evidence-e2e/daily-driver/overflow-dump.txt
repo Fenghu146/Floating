@@ -1,0 +1,54 @@
+EL name=[] class=Windows.UI.Input.InputSite.WindowClass auto= rect=0,1904,1600,48
+EL name=[] class=Taskbar.TaskbarFrameAutomationPeer auto=TaskbarFrame rect=0,1904,3200,96
+EL name=[小组件 3°C 局部多云] class=ToggleButton auto=WidgetsButton rect=12,1904,304,96
+EL name=[3°C 局部多云] class=NamedContainerAutomationPeer auto= rect=32,1912,272,80
+EL name=[] class=Image auto=BadgeAnchorLargeTicker rect=38,1926,48,48
+EL name=[3°C] class=TextBlock auto= rect=102,1918,36,32
+EL name=[局部多云] class=TextBlock auto= rect=102,1950,96,32
+EL name=[3°C 局部多云] class=NamedContainerAutomationPeer auto= rect=32,1912,272,80
+EL name=[] class=Image auto=BadgeAnchorLargeTicker rect=38,1926,48,48
+EL name=[3°C] class=TextBlock auto= rect=102,1918,36,32
+EL name=[局部多云] class=TextBlock auto= rect=102,1950,96,32
+EL name=[开始] class=ToggleButton auto=StartButton rect=622,1904,90,96
+EL name=[搜索] class=ToggleButton auto=SearchButton rect=716,1920,440,64
+EL name=[搜索] class=TextBlock auto=SearchBoxTextBlock rect=790,1932,56,38
+EL name=[任务视图] class=ToggleButton auto=TaskViewButton rect=1160,1904,88,96
+EL name=[Tabbit Browser 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: TabbitBrowser.V2EV6BZPZ4RMDDRYUDYGCSDEVM rect=1248,1904,88,96
+EL name=[WuIDE 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: Farshed.Wu rect=1336,1904,88,96
+EL name=[Amp - 1 个运行窗口 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: com.ampcode.amp.windows_esf86pvatrydm!Amp rect=1424,1904,88,96
+EL name=[3] class=TextBlock auto=BadgeText rect=1472,1922,32,16
+EL name=[Cindy 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: com.xd.cindycn rect=1512,1904,88,96
+EL name=[Obsidian 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: md.obsidian rect=1600,1904,88,96
+EL name=[Warp 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: dev.warp.Warp rect=1688,1904,88,96
+EL name=[ima 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: ima.copilot.V2EV6BZPZ4RMDDRYUDYGCSDEVM rect=1776,1904,88,96
+EL name=[WorkBuddy 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: WorkBuddy.WorkBuddy rect=1864,1904,88,96
+EL name=[Weixin 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: D:\电脑管家迁移文件\weixin\Weixin.exe rect=1952,1904,88,96
+EL name=[元宝 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: D:\Yuanbao\yuanbao.exe rect=2040,1904,88,96
+EL name=[文件资源管理器 已固定] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: Microsoft.Windows.Explorer rect=2128,1904,88,96
+EL name=[猫猫云 - 1 个运行窗口] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: electron.app.猫猫云 rect=2216,1904,88,96
+EL name=[终端 - 2 个运行窗口] class=Taskbar.TaskListButtonAutomationPeer auto=Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App rect=2304,1904,88,96
+EL name=[显示隐藏的图标] class=SystemTray.NormalButton auto=SystemTrayIcon rect=2507,1904,64,96
+EL name=[] class=SystemTray.NormalButton auto=NotifyItemIcon rect=2571,1904,64,96
+EL name=[] class=Image auto= rect=2587,1936,32,32
+EL name=[任务栏输入指示 中/英文] class=SystemTray.NormalButton auto=SystemTrayIcon rect=2635,1904,64,96
+EL name=[] class=Image auto= rect=2651,1936,32,32
+EL name=[任务栏输入指示 简体中文(中国大陆)
+搜狗拼音输入法
+
+若要切换输入法，请按 Windows 键 + 空格键。] class=SystemTray.NormalButton auto=SystemTrayIcon rect=2699,1904,88,96
+EL name=[] class=Image auto= rect=2727,1936,32,32
+EL name=[网络 JLU.WIFI
+Internet 访问
+
+MAOMAOYUN
+已连接] class=SystemTray.AccentButton auto=SystemTrayIcon rect=2795,1904,48,96
+EL name=[音量 扬声器 (Realtek(R) Audio): 16%] class=SystemTray.OmniButtonCenter auto=SystemTrayIcon rect=2851,1904,48,96
+EL name=[电源 电池状态: 80% 剩余
+全智能充电
+节能模式开启] class=SystemTray.AccentButton auto=SystemTrayIcon rect=2907,1904,108,96
+EL name=[时钟 20:57
+‎2026/‎11/‎29] class=SystemTray.OmniButton auto=SystemTrayIcon rect=3031,1904,137,96
+EL name=[显示桌面] class=SystemTray.ShowDesktopButton auto=SystemTrayIcon rect=3176,1904,24,96
+EL name=[] class=TrayNotifyWnd auto= rect=2508,1904,692,96
+EL name=[] class=ReBarWindow32 auto=40965 rect=622,1904,1418,96
+EL name=[运行中的应用程序] class=MSTaskSwWClass auto= rect=622,1904,1418,96

@@ -1,0 +1,34 @@
+✖ plugin templates register through the host-provided default export (2.931ms)
+✔ status reports all three adapters absent before enable (313.2373ms)
+✔ enable records fingerprints and backups; disable restores exact SHA (1626.1736ms)
+✔ second enable is idempotent and creates no extra backup (1165.5432ms)
+✔ disable refuses drift instead of deleting edited plugin files (946.5944ms)
+✔ status detects a replaced fingerprint (498.707ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4846.469
+
+✖ failing tests:
+
+test at scripts\floating.test.mjs:53:1
+✖ plugin templates register through the host-provided default export (2.931ms)
+  AssertionError [ERR_ASSERTION]: amp must export a registration function
+      at TestContext.<anonymous> (file:///D:/Amp/Floating-daily-driver/scripts/floating.test.mjs:56:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "// floating-adapter-v2-amp fingerprint={{FINGERPRINT}}\n// Self-contained Amp plugin installed by `node scripts/floating.mjs adapters enable amp`.\n// Every failure returns no decision, so Amp must use its own native prompt.\nimport net from 'node:net'\nimport { appendFileSync } from 'node:fs'\nimport { tmpdir } from 'node:os'\nimport path from 'node:path'\n\nconst FINGERPRINT = '{{FINGERPRINT}}'\nconst LOG = path.join(tmpdir(), 'floating-amp-adapter.log')\nconst PIPE = `\\\\\\\\.\\\\pipe\\\\floating-${process.env.USERNAME ?? 'unknown'}`\nconst record = (value: unknown): Record<string, unknown> =>\n  value && typeof value === 'object' ? (value as Record<string, unknown>) : {}\n\nfunction log(line: string): void {\n  try { appendFileSync(LOG, `${new Date().toISOString()} ${line}\\n`) } catch { /* logging must not affect fallback */ }\n}\n\ntype Decision = { outcome?: string; reply?: { behavior?: string; scope?: string } }\ntype Event = Record<string, unknown>\n\nfunction sendAndWait(event: Event, timeoutMs = 90000): Promise<Decision | null> {\n  const deadline = typeof event.deadline === 'number' ? event.deadline - Date.now() : timeoutMs\n  const wait = Math.max(0, Math.min(timeoutMs, deadline))\n  if (wait === 0) return Promise.resolve(null)\n  return new Promise((resolve) => {\n    const socket = net.createConnection(PIPE)\n    let settled = false\n    let buffer = ''\n    const finish = (decision: Decision | null) => {\n      if (settled) return\n      settled = true\n      clearTimeout(timer)\n      socket.destroy()\n      resolve(decision)\n    }\n    const timer = setTimeout(() => { log('SKIP decision timeout; native prompt'); finish(null) }, wait)\n    socket.setEncoding('utf8')\n    socket.on('connect', () => socket.write(`${JSON.stringify(event)}\\n`))\n    socket.on('data', (chunk: string) => {\n      buffer += chunk\n      const index = buffer.indexOf('\\n')\n      if (index < 0) return\n      try {\n        const decision = JSON.parse(buffer.slice(0, index)) as Decision\n        finish(decision.outcome === 'decided' && decision.reply ? decision : null)\n      } catch {\n        log('SKIP invalid decision envelope; native prompt')\n        finish(null)\n      }\n    })\n    socket.on('error', (error) => { log(`SKIP transport ${error.message}; native prompt`); finish(null) })\n    socket.on('close', () => finish(null))\n  })\n}\n\nlet counter = 0\nconst now = () => Date.now()\n\nfunction sessionId(payload: unknown, ctx: unknown): string {\n  const thread = record(ctx).thread as Record<string, unknown> | undefined\n  return String(record(payload).sessionId ?? thread?.id ?? record(ctx).sessionId ?? 'amp-unknown')\n}\n\nfunction makeEvent(sourceEvent: string, payload: unknown, ctx: unknown, phase: string, attention: string, title: string): Event {\n  const fields = Object.entries(record(payload))\n    .filter(([key]) => ['command', 'path', 'tool', 'name', 'input', 'args'].includes(key))\n    .map(([k, v]) => ({ k, v: typeof v === 'string' ? v : JSON.stringify(v) }))\n  return {\n    v: 1,\n    id: `amp-${sessionId(payload, ctx)}-${sourceEvent}-${now()}-${counter++}`,\n    ts: now(),\n    source: { kind: 'amp', sessionId: sessionId(payload, ctx), zone: 'amp', label: String(record(ctx).label ?? 'Amp session') },\n    phase,\n    attention,\n    title,\n    fields,\n  }\n}\n\nconst approvalActions = [\n  { id: 'allow_once', label: '允许一次', style: 'primary', reply: { behavior: 'allow', scope: 'once' } },\n  { id: 'allow_session', label: '本会话允许', style: 'secondary', reply: { behavior: 'allow', scope: 'session' } },\n  { id: 'deny', label: '拒绝', style: 'danger', reply: { behavior: 'deny' } },\n]\n\nexport function decisionToAmp(decision: Decision | null, payload: unknown): unknown | undefined {\n  const behavior = decision?.reply?.behavior\n  if (behavior === 'allow') return { behavior: 'allow' }\n  if (behavior === 'deny') return { behavior: 'reject-and-continue' }\n  if (behavior === 'modify') return { behavior: 'modify', updatedInput: record(payload).input }\n  return undefined\n}\n\nexport async function handleToolCall(payload: unknown, ctx: unknown): Promise<unknown | undefined> {\n  const event: Event = {\n    ...makeEvent('tool.call', payload, ctx, 'waiting', 'blocking', `允许运行 ${String(record(payload).name ?? record(payload).tool ?? 'tool')}？`),\n    actions: approvalActions,\n    deadline: now() + 90000,\n  }\n  const decision = await sendAndWait(event)\n  log(`tool.call decision=${decision?.reply?.behavior ?? 'none'}`)\n  return decisionToAmp(decision, payload)\n}\n\nasync function report(name: string, payload: unknown, ctx: unknown, phase: string, title: string): Promise<void> {\n  const decision = await sendAndWait(makeEvent(name, payload, ctx, phase, 'none', title))\n  log(`${name} decision=${decision?.reply?.behavior ?? 'none'}`)\n}\n\ndeclare const amp: {\n  on(name: string, handler: (payload: unknown, ctx: unknown) => Promise<unknown> | unknown): void\n}\n\nlog(`load fingerprint=${FINGERPRINT} pipe=${PIPE}`)\namp.on('session.start', (payload, ctx) => report('session.start', payload, ctx, 'working', 'Amp 会话开始'))\namp.on('agent.start', (payload, ctx) => report('agent.start', payload, ctx, 'working', 'Amp agent 开始'))\namp.on('tool.call', handleToolCall)\namp.on('tool.result', (payload, ctx) => report('tool.result', payload, ctx, 'working', 'Amp 工具完成'))\namp.on('agent.end', (payload, ctx) => report('agent.end', payload, ctx, 'completed', 'Amp agent 完成'))\n",
+    expected: /export default function/,
+    operator: 'match',
+    diff: 'simple'
+  }
+EXIT=1
+

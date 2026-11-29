@@ -1,0 +1,7 @@
+ITEM class=KPersonalUserInfoAction rect=2025,879,552,416 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KSpaceWidgetAction rect=2025,1295,552,16 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KTrayMenuCloudServiceCardAction rect=2025,1311,552,398 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KSpaceWidgetAction rect=2025,1709,552,16 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KTrayMenuAIAreaAction rect=2025,1725,552,88 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KSpaceWidgetAction rect=2025,1813,552,16 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern
+ITEM class=KTrayMenuExitAction rect=2025,1829,552,88 patterns=InvokePatternIdentifiers.Pattern,ValuePatternIdentifiers.Pattern

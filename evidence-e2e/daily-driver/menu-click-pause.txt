@@ -1,0 +1,4 @@
+CLICK pause submenu x=2520 y=1433
+SUBITEM 暂停 5 分钟 rect=2659,1411,2954,1455
+CLICK pause5 x=2806 y=1433
+CLICKED_PAUSE5

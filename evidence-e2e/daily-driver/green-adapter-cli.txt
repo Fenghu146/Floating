@@ -1,0 +1,16 @@
+✔ plugin templates register through the host-provided default export (3.2609ms)
+✔ status reports all three adapters absent before enable (219.0421ms)
+✔ enable records fingerprints and backups; disable restores exact SHA (1195.6058ms)
+✔ second enable is idempotent and creates no extra backup (952.4154ms)
+✔ disable refuses drift instead of deleting edited plugin files (839.5482ms)
+✔ status detects a replaced fingerprint (458.5105ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3878.0868
+EXIT=0
+

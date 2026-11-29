@@ -1,0 +1,19 @@
+BTN name=[显示隐藏的图标] class=SystemTray.NormalButton rect=2507,1904,64,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[] class=SystemTray.NormalButton rect=2571,1904,64,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[任务栏输入指示 中/英文] class=SystemTray.NormalButton rect=2635,1904,64,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[任务栏输入指示 简体中文(中国大陆)
+搜狗拼音输入法
+
+若要切换输入法，请按 Windows 键 + 空格键。] class=SystemTray.NormalButton rect=2699,1904,88,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[网络 JLU.WIFI
+Internet 访问
+
+MAOMAOYUN
+已连接] class=SystemTray.AccentButton rect=2795,1904,48,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[音量 扬声器 (Realtek(R) Audio): 16%] class=SystemTray.OmniButtonCenter rect=2851,1904,48,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[电源 电池状态: 80% 剩余
+全智能充电
+节能模式开启] class=SystemTray.AccentButton rect=2907,1904,108,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[时钟 20:56
+‎2026/‎11/‎29] class=SystemTray.OmniButton rect=3031,1904,137,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern
+BTN name=[显示桌面] class=SystemTray.ShowDesktopButton rect=3176,1904,24,96 patterns=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern

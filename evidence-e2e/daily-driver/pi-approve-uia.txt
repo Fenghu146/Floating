@@ -1,0 +1,3 @@
+UIA_MATCHES name=允许一次 count=1
+UIA_FOUND name=允许一次 class=action primary rect=1,148,347,157,67
+UIA_INVOKED name=允许一次

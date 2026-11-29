@@ -1,0 +1,142 @@
+warning: unused import: `std::path::PathBuf`
+ --> crates\protocol\src\transport.rs:2:5
+  |
+2 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-protocol` (lib) generated 1 warning (run `cargo fix --lib -p floating-protocol` to apply 1 suggestion)
+warning: `floating-protocol` (lib test) generated 1 warning (1 duplicate)
+   Compiling floating-desktop v0.1.0 (D:\Amp\Floating-daily-driver\apps\desktop\src-tauri)
+warning: unused import: `Manager`
+ --> apps\desktop\src-tauri\src\window_layer.rs:3:13
+  |
+3 | use tauri::{Manager, WebviewWindow};
+  |             ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `uninstall` is never used
+   --> apps\desktop\src-tauri\src\autostart.rs:147:8
+    |
+147 | pub fn uninstall() -> Result<Action, String> {
+    |        ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `floating-desktop` (bin "floating-desktop" test) generated 2 warnings (run `cargo fix --bin "floating-desktop" -p floating-desktop --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.89s
+     Running unittests src\lib.rs (D:\Amp\targets\floating-daily\debug\deps\floating_bridge-9c181a6e712192bf.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (D:\Amp\targets\floating-daily\debug\deps\island_bridge-9ffc8dbe97e5dc98.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:\Amp\targets\floating-daily\debug\deps\floating_core-36d4d46c72485169.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\island-audit.rs (D:\Amp\targets\floating-daily\debug\deps\island_audit-3585d03b90809a11.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\island-core.rs (D:\Amp\targets\floating-daily\debug\deps\island_core-1af9bba44090c36c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\audit_log.rs (D:\Amp\targets\floating-daily\debug\deps\audit_log-90826213bb26b54b.exe)
+
+running 6 tests
+test decision_record_captures_command_rule_elapsed_and_human ... ok
+test prompt_is_recorded_only_with_explicit_opt_in ... ok
+test small_retention_threshold_prunes_expired_files ... ok
+test append_applies_retention_cleanup ... ok
+test daily_rotation_writes_one_jsonl_file_per_day ... ok
+test export_filters_by_time_range ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\core_behavior.rs (D:\Amp\targets\floating-daily\debug\deps\core_behavior-426af8c71c709ce6.exe)
+
+running 8 tests
+test invalid_events_are_rejected_at_ingest ... ok
+test same_priority_orders_longest_waiting_first ... ok
+test same_session_event_replaces_previous_event ... ok
+test suppression_keeps_only_status_dots ... ok
+test high_risk_approval_requires_hold_confirmation ... ok
+test high_risk_patterns_are_detected_from_payload ... ok
+test limited_width_degrades_instead_of_growing ... ok
+test approval_card_is_not_covered_by_transient_events ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (D:\Amp\targets\floating-daily\debug\deps\floating_desktop-2adb7dc8c49219d3.exe)
+
+running 8 tests
+test autostart::tests::launch_agent_plist_escapes_xml_and_uses_program_arguments ... ok
+test tray::tests::idle_snapshot_uses_idle_icon ... ok
+test tray::tests::non_blocking_card_does_not_claim_approval ... ok
+test tray::tests::unread_completion_uses_unread_icon ... ok
+test tray::tests::blocking_approval_wins_over_unread ... ok
+test autostart::tests::foreign_run_value_is_not_ours ... ok
+test tray::tests::paused_keeps_the_underlying_state ... ok
+test autostart::tests::command_line_quotes_paths_with_spaces ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\island-autostart.rs (D:\Amp\targets\floating-daily\debug\deps\island_autostart-85f7976660868e76.exe)
+
+running 3 tests
+test autostart::tests::command_line_quotes_paths_with_spaces ... ok
+test autostart::tests::foreign_run_value_is_not_ours ... ok
+test autostart::tests::launch_agent_plist_escapes_xml_and_uses_program_arguments ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:\Amp\targets\floating-daily\debug\deps\floating_protocol-9fd46446047ebe99.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\roundtrip.rs (D:\Amp\targets\floating-daily\debug\deps\roundtrip-5d538374fa495f71.exe)
+
+running 2 tests
+test fallback_decision_is_not_a_decided_envelope ... ok
+test event_envelope_roundtrips_through_generated_types ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests floating_bridge
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests floating_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests floating_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+
