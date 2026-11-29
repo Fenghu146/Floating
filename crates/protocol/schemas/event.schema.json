@@ -92,7 +92,9 @@
         "behavior": { "$ref": "#/$defs/replyBehavior" },
         "scope": { "$ref": "#/$defs/replyScope" },
         "updatedInput": { "type": "string" },
-        "confirmHighRisk": { "type": "boolean" }
+        "confirmHighRisk": { "type": "boolean" },
+        "message": { "type": "string", "description": "Denial message passed back to the source tool" },
+        "interrupt": { "type": "boolean", "description": "Ask the source tool to stop after a denial" }
       }
     },
     "replyBehavior": {

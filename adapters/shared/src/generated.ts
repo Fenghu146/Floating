@@ -61,6 +61,10 @@ export interface Reply {
   scope?: ReplyScope;
   updatedInput?: string;
   confirmHighRisk?: boolean;
+  /** Denial message passed back to the source tool */
+  message?: string;
+  /** Ask the source tool to stop after a denial */
+  interrupt?: boolean;
 }
 
 export type ReplyBehavior = "allow" | "deny" | "modify" | "none";

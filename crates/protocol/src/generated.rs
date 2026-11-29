@@ -138,6 +138,12 @@ pub struct Reply {
     #[serde(rename = "confirmHighRisk")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confirm_high_risk: Option<bool>,
+    /// Denial message passed back to the source tool
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    /// Ask the source tool to stop after a denial
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interrupt: Option<bool>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]

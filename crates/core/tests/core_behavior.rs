@@ -40,6 +40,8 @@ fn event(id: &str, session: &str, zone: Zone, phase: Phase, attention: Attention
                     scope: Some(ReplyScope::Once),
                     updated_input: None,
                     confirm_high_risk: None,
+                    message: None,
+                    interrupt: None,
                 },
             },
             Action {
@@ -51,6 +53,8 @@ fn event(id: &str, session: &str, zone: Zone, phase: Phase, attention: Attention
                     scope: None,
                     updated_input: None,
                     confirm_high_risk: None,
+                    message: None,
+                    interrupt: None,
                 },
             },
         ]),
