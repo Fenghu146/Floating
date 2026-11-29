@@ -1,6 +1,6 @@
 # STATUS
 
-日期：2026-11-29。开发环境：Linux orb（x86_64，Rust 1.100.1，Node 26.13.1）。分支：`feat/m0-island`，未推送。
+日期：2026-11-29。原 M0/M1 开发环境：Linux orb（x86_64，Rust 1.100.1，Node 26.13.1）；本轮真机环境：Windows runner（x86_64，Rust 1.99.0，Node 24.22.1）。当前分支：`main`（已推送，HEAD 以 `git rev-parse HEAD` 为准）。
 
 ## M0：骨架 + 端到端往返 + 基线数字（已完成）
 
@@ -177,8 +177,4 @@ SNAPSHOT_POLL_ON_EVENT_PATH_US=0 (ingest publishes immediately; 200ms tick is fo
 - 审计日志（30 天保留、导出）尚未实现。
 - 永久授权写回各工具自己的 allow 规则尚未实现；协议里预留了 `scope: always`。
 - 浏览器、Claude Code、Codex、Gemini 适配器尚未开始。
-<<<<<<< HEAD
-- M0 合并已推送（`b308a3c`）；本轮窗口层/文档/验证脚本尚未推送。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
-=======
-- M0 commit `ddff9203` 已推送；M1 收口 commit 的 SHA 见本次回信。未打 tag、未发版。按 AGENTS.md，这些动作和远端删除、force-push 必须先问人。
->>>>>>> amp/feat/m0-island
+- M0 合并 `b308a3c`、M1 合并 `f9f9a21`、窗口层与真机验证 `d11e3cd` 均已推送到 GitHub `Fenghu146/Floating`；当前 HEAD 以 `git rev-parse HEAD` 为准（本次修正的 SHA 见回信）。未打 tag、未发版。按 AGENTS.md，打 tag、发版、远端删除和 force-push 必须先问人。

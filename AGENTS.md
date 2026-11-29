@@ -14,6 +14,7 @@ Floating 是自用桌面信息岛（Tauri 2 + React + Rust）。三条不可动�
 
 - Commit message 用英文祈使句，说明做了什么；例如 `Add priority arbiter tests`。
 - 一个分支一个 worktree；已推送的提交不改写历史。
+- 合并后提交前必须扫一遍冲突标记：`rg -n '<<<<<<<|=======|>>>>>>>'`（或 `grep -n`），确认没有标记残留再提交。冲突标记进过 main 一次，Green 那条线的 `docs/compatibility.md` 也栽过。
 - 数字必须实测。报告结果要给出命令原文、字节数、测试输出和 SHA，不只说“通过了”。
 - 新断言要先验证它会失败，再写实现让它通过；保留失败证据。
 - 只有 FAIL 影响退出码；skip 必须显式打印（例如 `SKIP ...`），不能静默略过。
