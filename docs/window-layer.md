@@ -19,14 +19,22 @@ protocol and React rendering stay with the other workstream.
   `\\.\pipe\floating-<USERNAME>`. On this machine it is
   `\\.\pipe\floating-35015`.
 
-## macOS (尽力实现、未验证)
+## macOS (真机已验证，见 `docs/macos-verification.md`)
 
-`apply_noactivate` asks the Tauri-owned `NSWindow` not to become key, joins all
-Spaces and raises the window level. This is **尽力实现、未验证**: Tauri creates
-an `NSWindow`, not an `NSPanel`. A real `NSPanel` with `nonactivatingPanel`
-does not become key by design and can be configured for cross-Space behaviour;
-we only set flags on an existing window. Safe-area/刘海避让 is not implemented
-at all. Both need a real Mac to verify.
+The Tauri/tao `NSWindow` could not be made non-activating: clicking it made the
+app frontmost. The shell now moves Tauri's webview content view onto a real
+`NSPanel` subclass (`nonactivatingPanel`, `canBecomeKeyWindow = false`,
+`canBecomeMainWindow = false`, all-Spaces + fullscreen-auxiliary behaviour),
+keeps the original window hidden, and frames the panel in physical-to-logical
+converted points below the menu bar or `NSScreen.safeAreaInsets.top`, whichever
+is larger. The panel is created on macOS only; the Windows code path is
+unchanged.
+
+Measured results, commands and screenshots are in `docs/macos-verification.md`:
+transparency, always-on-top over fullscreen Safari, no focus steal on launch or
+button click, reversible click-through, and top-centre positioning. Notch
+avoidance is implemented but unverified on this display (`safeAreaInsets.top =
+0`); a second ordinary Space was unavailable.
 
 ## Contract for the React workstream
 

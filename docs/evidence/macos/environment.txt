@@ -1,0 +1,45 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+
+$ xcodebuild -version
+xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+
+$ rustc --version
+rustc 1.99.0 (b940084d7 2026-09-28)
+
+$ node --version
+v22.23.1
+
+$ pnpm --version
+[WARN] The "workspaces" field in package.json is not supported by pnpm. Create a "pnpm-workspace.yaml" file instead.
+11.17.0
+
+$ system_profiler SPDisplaysDataType
+Graphics/Displays:
+
+    Apple A18 Pro:
+
+      Chipset Model: Apple A18 Pro
+      Type: GPU
+      Bus: Built-In
+      Total Number of Cores: 5
+      Vendor: Apple (0x106b)
+      Metal Support: Metal 4
+      Displays:
+        Color LCD:
+          Display Type: Built-in Liquid Retina Display
+          Resolution: 2408 x 1506 Retina
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Automatically Adjust Brightness: Yes
+          Connection Type: Internal
+
+
+$ swift .amp/in/probe.swift | grep SCREEN[0]
+SCREEN[0] name=Built-in Retina Display frame=0,0 1408x881 visible=0,62 1408x789 scale=2.0 safeAreaInsets.top=0.0 bottom=0.0 left=0.0 right=0.0 main=true
+
+$ xcode-select -p
+/Library/Developer/CommandLineTools

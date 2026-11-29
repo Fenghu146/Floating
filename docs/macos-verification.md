@@ -1,0 +1,247 @@
+# macOS 窗口层真机验证（2026-11-29）
+
+分支 `feat/macos-window`。机器：MacBook Neo（Mac17,5，Apple A18 Pro），macOS 27.2.1。
+一切结论只依据本机实际命令输出；未实测的一律写“未验证”。
+
+## 1. 环境与屏幕探底（命令原文）
+
+```text
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+
+$ xcodebuild -version
+xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+
+$ rustc --version
+rustc 1.99.0 (b940084d7 2026-09-28)
+
+$ node --version
+v22.23.1
+
+$ pnpm --version
+[WARN] The "workspaces" field in package.json is not supported by pnpm. Create a "pnpm-workspace.yaml" file instead.
+11.17.0
+
+$ xcode-select -p
+/Library/Developer/CommandLineTools
+```
+
+本机没有安装完整 Xcode，`xcodebuild -version` 原样报错；Tauri 打包仍由 Command Line Tools
+成功完成，未为这项验证安装 Xcode。
+
+屏幕：
+
+```text
+$ system_profiler SPDisplaysDataType
+...
+Resolution: 2408 x 1506 Retina
+Main Display: Yes
+
+$ swift docs/evidence/macos/probe.swift | grep SCREEN[0]
+SCREEN[0] name=Built-in Retina Display frame=0,0 1408x881 visible=0,62 1408x789 scale=2.0 safeAreaInsets.top=0.0 bottom=0.0 left=0.0 right=0.0 main=true
+```
+
+即**单块内置屏**，无外接显示器；AppKit 坐标空间 1408x881 pt，backing scale=2。
+菜单栏占顶部 30 pt（881 − 62 − 789），Dock 占底部 62 pt。
+`system_profiler` 报的 2408x1506 是面板物理分辨率，与 HiDPI 缩放后的逻辑坐标不同。
+`safeAreaInsets` 四项全为 0 → 本机没有刘海/挖孔区域需要避让。
+完整原始输出：[`evidence/macos/environment.txt`](evidence/macos/environment.txt)、
+[`evidence/macos/safe-area.txt`](evidence/macos/safe-area.txt)。
+
+## 2. 构建与启动
+
+```text
+$ npm ci
+added 78 packages in 5s
+
+$ npm run build --workspace floating-desktop-ui
+✓ built in 342ms
+
+$ cargo build -p floating-desktop
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.44s
+
+$ cd apps/desktop && npm exec -- tauri build --bundles app,dmg
+Built application at: .../target/release/floating-desktop
+Bundling Floating.app .../target/release/bundle/macos/Floating.app
+Bundling Floating_0.1.0_aarch64.dmg .../target/release/bundle/dmg/Floating_0.1.0_aarch64.dmg
+Finished 2 bundles at:
+  .../target/release/bundle/macos/Floating.app (11.10 MiB)
+  .../target/release/bundle/dmg/Floating_0.1.0_aarch64.dmg (3.07 MiB)
+
+$ open target/release/bundle/macos/Floating.app
+```
+
+调试构建使用 `devUrl`，必须先跑 `npm run dev --workspace floating-desktop-ui`；
+最初未启动 dev server 时 WKWebView 加载的是空白的 `http://127.0.0.1:1420/`，
+窗口截图全白——这不是“透明已验证”。正式 bundle 内嵌前端，不依赖 dev server。
+
+启动后窗口实测位置：`x=574, y=38, width=260, height=56`（AppKit/左上原点）。
+屏宽 1408 → 左右各 (1408−260)/2=574，顶部菜单栏 30 + 8 margin = 38，**顶部居中**。
+窗口层级截图见下面的逐项结论。
+
+## 3. 逐项结论
+
+| 项 | 结论 | 关键证据 |
+| --- | --- | --- |
+| 透明 + 无边框 | **PASS** | 2x 窗口截图 520x112；圆角外 alpha≈0.02，岛体内 alpha≈0.9 |
+| 始终置顶（含 Safari 全屏） | **PASS** | `CGWindowListCopyWindowInfo`：岛 layer=3、onscreen=true，排在 Chrome/Safari 窗口之前 |
+| 不抢焦点（启动 + 点按钮） | **PASS** | `lsappinfo front` 前后同一 ASN；`osascript` 前台始终 Google Chrome |
+| 点击穿透开关 | **PASS（插桩版验证，同一命令路径）** | ignore=true 命中 Chrome，ignore=false 命中岛，开→关可逆；见说明 |
+| 跨 Space / 全屏 / 刘海避让 | 全屏 **PASS**；跨普通 Space **未验证**；刘海避让 **代码已做、本机无法实测** | Safari 全屏窗口列表；本机只有 1 个普通 Space 且 safeAreaInsets=0 |
+
+### 3.1 透明无边框
+
+Tauri 配置 `decorations: false`、`transparent: true`；面板 styleMask =
+`Borderless | NonactivatingPanel`（`0 | 1<<7`），背景 `NSColor.clearColor`，
+`opaque = NO`，无 shadow。
+
+```text
+$ screencapture -x -l <panel-window-id> -t png docs/evidence/macos/panel-before-click.png
+$ swift docs/evidence/macos/pixels.swift docs/evidence/macos/panel-before-click.png
+SIZE 520x112
+PIXEL 10,10 = NSCalibratedRGBColorSpace 0 0 0 0.0196078
+PIXEL 40,50 = NSCalibratedRGBColorSpace 0.141176 0.14902 0.176471 0.909804
+PIXEL 260,56 = NSCalibratedRGBColorSpace 0.0627451 0.0705882 0.101961 0.901961
+```
+
+截图：[按钮点击前](evidence/macos/panel-before-click.png)、
+[按钮点击后](evidence/macos/panel-after-click.png)。原始像素输出：
+[`evidence/macos/transparency.txt`](evidence/macos/transparency.txt)。
+
+### 3.2 置顶（浏览器普通窗口与全屏）
+
+窗口层级原始输出（前→后）：
+
+```text
+$ swift docs/evidence/macos/probe.swift
+WINDOW number=6956 owner=Floating pid=54948 layer=3 name= alpha=1.0 onscreen=true bounds=["Height": 56, "Width": 260, "Y": 38, "X": 574]
+WINDOW number=6713 owner=Google Chrome pid=44718 layer=0 name= alpha=1.0 onscreen=true bounds=["Height": 41, "Y": 0, "X": 0, "Width": 1408]
+...
+```
+
+全屏 Safari：`Ctrl+Cmd+F` 后 Safari 窗口 bounds 1408x881，菜单栏窗口从列表消失；
+岛仍在列表上方、`layer=3`、`onscreen=true`：
+
+```text
+WINDOW number=6872 owner=floating-desktop pid=50420 layer=3 name= alpha=1.0 onscreen=true bounds=[... 260x56 at 574,38]
+WINDOW number=6886 owner=Safari浏览器 pid=50640 layer=0 name=起始页 alpha=1.0 onscreen=true bounds=[... 1408x881 at 0,0]
+```
+
+原始输出：[`evidence/macos/fullscreen.txt`](evidence/macos/fullscreen.txt)。
+代码设置 `NSFloatingWindowLevel (3)` 与
+`CanJoinAllSpaces | Stationary | IgnoresCycle | FullScreenAuxiliary`。
+
+### 3.3 不抢焦点
+
+先做**失败基线**：原来的 Tauri `NSWindow` 即使调用 `setCanBecomeKey:false`，
+点击后前台也从 Google Chrome 变成 `floating-desktop`。因此换成真正的 `NSPanel`。
+
+最终版（直接打开 build 出来的 `.app`）：
+
+```text
+$ lsappinfo front
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)"
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front)
+
+$ open target/release/bundle/macos/Floating.app
+$ lsappinfo front
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)"
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front)
+
+$ swift docs/evidence/macos/click.swift 599 78   # 岛上的“岛”按钮
+CLICK 599.0,78.0
+$ lsappinfo front
+ASN:0x0-0x2fd2fd:
+$ lsappinfo info -only name "$(lsappinfo front)"
+"Google Chrome" ASN:0x0-0x2fd2fd: (in front)
+```
+
+点击确实进了按钮：两张窗口截图 SHA256 不同，UI 从收起 pill 变成展开列表，
+见 3.1 的截图。`FLOATING_TEST_PASSTHROUGH` 插桩版还打印过按钮触发的
+`FLOATING_DEBUG_HOVER` / `FLOATING_DEBUG_EXPAND`，插桩已删除。
+原始输出：[`evidence/macos/launch-focus-click.txt`](evidence/macos/launch-focus-click.txt)。
+
+同时把 app 的 activation policy 设为 `Accessory`；否则即使面板是 nonactivating，
+WKWebView 页面加载后 app 仍会成为前台（已实测两次差异）。
+
+### 3.4 点击穿透开关
+
+React 侧契约仍是 `invoke("set_click_through", { ignore: bool })`，当前 React UI
+没有开关按钮（UI 属另一条线，本轮未改 `apps/desktop/src/**`）。为了在真机验证
+原生开关，曾临时在 setup 里按环境变量调用同一个
+`window_layer::set_click_through`，验证后删除该插桩、重新构建。
+
+坐标 (700,60) 同时落在岛窗口内和 Chrome 地址栏上。用 AX hit 区分谁拿到命中：
+
+```text
+$ # 默认 ignore=false
+$ swift docs/evidence/macos/axhit.swift 700 60
+AX hit status=-25208 point=(700.0,60.0)
+
+$ # 插桩版：FLOATING_TEST_PASSTHROUGH=on，内部先 set(true)
+FLOATING_DEBUG_PASSTHROUGH set=true actual=true
+$ swift docs/evidence/macos/axhit.swift 700 60
+AX hit status=0 point=(700.0,60.0)
+role=Optional(AXTextField) title=Optional(地址和搜索栏) description=Optional(地址和搜索栏)
+pid=44718
+
+$ # 插桩版：先 set(true) 再 set(false)
+FLOATING_DEBUG_PASSTHROUGH set=true actual=true
+FLOATING_DEBUG_PASSTHROUGH set=false actual=false
+$ swift docs/evidence/macos/axhit.swift 700 60
+AX hit status=-25208 point=(700.0,60.0)
+```
+
+`pid=44718` 是 Google Chrome；`actual=true/false` 直接读取面板的
+`ignoresMouseEvents`。原始输出：
+[`evidence/macos/click-through.txt`](evidence/macos/click-through.txt)。
+
+### 3.5 跨 Space / 全屏 / 刘海避让
+
+- 全屏 Safari：**PASS**，见 3.2。
+- 两个普通 Space 之间切换：**未验证/做不到**。本机当前只有一个普通 Space；
+  `Ctrl+Right`（`swift docs/evidence/macos/keys.swift 124 control`）前后
+  `CGWindowListCopyWindowInfo` 列表未变化，无法构造第二个普通 Space 来取前后证据。
+  只宣称“全屏 Space 中可见”，不宣称“所有普通 Space 已实测”。
+- 刘海/挖孔避让：**代码已实现，本机无法实测**。`apply_layout` 取
+  `max(NSScreen.safeAreaInsets.top, 菜单栏高度)`；本机 `safeAreaInsets.top = 0`、
+  无刘海/挖孔，因此没有可避让的区域。需要有刘海的 Mac 真机把岛放在刘海下方截图确认。
+
+## 4. 未签名首启 / Gatekeeper（实际做法）
+
+打包产物未做 Developer ID 签名和 notarization：
+`codesign -dv` 显示 `Signature=adhoc`、`TeamIdentifier=not set`；
+`spctl --assess --type execute --verbose=4` 返回
+`code has no resources but signature indicates they must be present`。
+长期分发必须签名 + notarize；本机自用先这样处理（没有装到 `/Applications`）：
+
+```bash
+# 从 dmg 挂载后把 Floating.app 拷到任意目录，然后：
+xattr -dr com.apple.quarantine /path/to/Floating.app
+open /path/to/Floating.app
+# 若仍被拦：右键 app -> Open，或 System Settings -> Privacy & Security -> Open Anyway
+```
+
+本机诚实结论：用 `xattr -w com.apple.quarantine '0083;...'` 模拟下载后，
+`spctl --status` 为 `assessments enabled`，但 `open` 返回 0 且进程被 App Translocated，
+50 秒内未出现窗口——**没能在本机复现“被 Gatekeeper 拦截”的弹窗**；
+因此不写“已实测拦截”。删除 quarantine 后 `open` 返回 0，岛窗口出现在
+`x=574,y=38,260x56`。原始输出：
+[`evidence/macos/gatekeeper.txt`](evidence/macos/gatekeeper.txt)。
+
+## 5. 与 Windows 的差异
+
+| 维度 | Windows（已实测） | macOS（本轮） |
+| --- | --- | --- |
+| 不激活 | `WS_EX_NOACTIVATE \| WS_EX_TOOLWINDOW` | 真 `NSPanel` 子类：`nonactivatingPanel`、`canBecomeKey/canBecomeMain=false`；Tauri NSWindow 隐藏 |
+| 置顶 | `set_always_on_top(true)` | `NSFloatingWindowLevel`，all-Spaces + fullscreen auxiliary |
+| 点击穿透 | Tauri `set_ignore_cursor_events`，依赖 `WS_EX_TRANSPARENT + WS_EX_LAYERED` | 面板 `ignoresMouseEvents`；原生命令同一名称 |
+| 定位 | 物理像素 + `monitor.work_area()` + `TOP_MARGIN=16` | 逻辑点 = 物理常量 / `backingScaleFactor`，顶部取菜单栏与 `safeAreaInsets.top` 的较大值 |
+| 多屏/DPI | 单屏同 DPI 已验；切缩放、真双屏未验 | 本机单屏 @2x；多显示器未验 |
+| 刘海 | 不适用 | 代码已做 safe area，本机无刘海无法实测 |
+
+不改 `crates/core`、`adapters/**`、`STATUS.md`；Windows 分支代码保持原样。
