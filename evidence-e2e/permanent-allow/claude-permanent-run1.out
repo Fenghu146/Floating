@@ -1,3 +1,15 @@
-Ran it. Raw output was empty — the command produced no stdout or stderr, and the shell reported success (the only line shown was the harness note that the cwd was reset to `C:\Users\35015\AppData\Local\Temp\floating-permanent-f68db5fb\work`).
+Command run:
 
-`permanent.txt` now contains `CLAUDE_PERMANENT_OK` (no trailing newline, since `printf` doesn't add one).
+```
+printf CLAUDE_PERMANENT_OK > permanent.txt
+```
+
+**Raw output:** *(none)* — the command printed nothing to stdout/stderr and exited successfully.
+
+The only text the tool returned was the harness's shell notice:
+
+```
+Shell cwd was reset to C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work
+```
+
+**Verified result:** `permanent.txt` now contains `CLAUDE_PERMANENT_OK` (no trailing newline, since `printf` was given no `\n`).

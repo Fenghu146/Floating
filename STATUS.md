@@ -391,6 +391,81 @@ roundtrip 2 全过，EXIT=0（证据 3448 字节）。
 审批卡截图 `.amp/in/artifacts/claude-permanent-actions.png`，25788 字节，DOM 实测按钮
 `允许一次 / 本会话允许 / 本机永远允许 / 拒绝 / 打开源窗口`；四个授权动作换行显示，没有遮挡。
 
+## 收口：Windows 交叉验证、负向测试与真实 UIA 路径（2026-11-29）
+
+macOS 线把共用窗口层改到 `c7c3c8a` 后，在本分支执行 `git fetch && git merge origin/main`，
+无冲突（`git merge` 输出 `Merge made by the 'ort' strategy.`）。合并后 `rg -n '^(<<<<<<<|=======|>>>>>>>)'`
+输出 `NO_CONFLICT_MARKERS`。
+
+Windows 交叉验证命令原文与结果：
+
+```text
+cargo check -p floating-desktop
+warning: unused import: `Manager`  (apps\desktop\src-tauri\src\window_layer.rs:3:13)
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.65s
+EXIT=0
+```
+
+证据 `evidence-e2e/browser/cargo-check-desktop-merge.txt`，1148 字节，
+SHA256 `7926711284c7d9c325c662bbfbb28072f5518125de602e62ddcb7e1a38ebb3dd`。
+只有既有的 `PathBuf`/`Manager` 未使用警告，无错误；MSVC 目标编译通过，macOS 的 cfg 分支没有污染 Windows 构建。
+
+合并后全量测试：
+
+```text
+npm test        ℹ tests 3 / 27 / 7，全部 0 FAIL、0 skipped，EXIT=0
+cargo test -p floating-core -p floating-protocol
+                audit 6 / core 8 / roundtrip 2 全过，EXIT=0
+```
+
+证据 `npm-test-after-merge.txt` 3487 字节、`cargo-test-after-merge.txt` 3246 字节。
+发布构建 `cargo build --release -p floating-desktop --target-dir D:\Amp\targets\floating` 也通过，
+产物 `floating-desktop.exe` 10691072 字节，EXIT=0。
+
+负向测试（只改参数的同前缀命令）命令原文 `node scripts/e2e-claude-permanent.mjs`：
+
+```text
+RUN2 ... permission_requests=0
+RUN3 ... "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent2.txt..."
+CORE ... PermissionRequest ... approval=true
+RUN3 exit=0 stdout_bytes=143 stderr_bytes=81 permission_requests=1
+PASS negative run asked once for printf CLAUDE_PERMANENT_OK > permanent2.txt; rules stayed exact
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/negative-run.txt`，5452 字节，
+SHA256 `5d58b8ad5a310d3f109cf2ab40862831bbbe058df23f2af2e91a7ab02322fdd6`。
+同前缀但参数不同的命令**仍然弹了一次** PermissionRequest，没有静默放行，规则也没有扩成前缀通配。
+
+真实 UI 路径命令原文 `node scripts/e2e-claude-uia-permanent.mjs`：
+
+```text
+UIA_CMD powershell ... uia-click-permanent.ps1 "本机永远允许"
+UIA_EXIT 0 UIA_MATCHES name=本机永远允许 count=1
+UIA_FOUND name=本机永远允许 class=action secondary rect=1,579,571,246,67
+UIA_INVOKED name=本机永远允许
+HOOK ... outcome=decided behavior=allow
+PERMANENT rules=2 destination=localSettings command=printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt | uia-always.txt
+SETTINGS bytes=137 sha256=4645e8ee1c3d292cecca52e9be272cdc48449bbb32447ec4b5cba96f3c0edbf7
+SETTINGS allow=["Bash(printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt)","Edit(uia-always.txt)"]
+ARTIFACT bytes=20
+PASS UIA click used the same scope=always path and wrote the same exact rules
+EXIT=0
+```
+
+证据 `evidence-e2e/permanent-allow/uia-run.txt`，3296 字节，
+SHA256 `5b6c18712b7c2d2f56f1cb8ec1f4de07e65143a613269d4d2c3132d28f5dbd30`；
+UIA 树快照 2787 字节。按钮不是 mock：桌面从 Vite 1420 + release Tauri 外壳启动，
+`chrome`-free 的原生 WebView 里真实出现四个按钮，InvokePattern 点中后走同一条 `scope: always` 决策。
+
+README 已补日常使用提示：品牌版 Chrome 158 忽略 `--load-extension`，需用 Chrome for Testing /
+Chromium，或在 `chrome://extensions` 手动“加载已解压的扩展程序”；商店版另说。
+
+临时 profile 清理：先按用户给的命令删除
+`C:\Users\35015\AppData\Local\Temp\floating-browser-01c556bf`（`BEFORE_EXISTS=True`、`AFTER_EXISTS=False`），
+再把调试过程中本脚本创建的 `floating-browser-*` 全部删除，最后
+`REMAINING_BROWSER_PROFILES=0`。日常浏览器配置未触碰。
+
 ## 待验（不得写成已验证）
 
 | 项 | 状态 | 原因 |
@@ -406,7 +481,7 @@ roundtrip 2 全过，EXIT=0（证据 3448 字节）。
 | Claude Code 原生交互提示 | 待验 | 真机只跑了 `-p`；Core 不在时 Claude Code 按自己的策略阻断，没有可点的原生提示 |
 | 高风险卡“按住 800ms 确认” | 待验 | UIA 确认按钮存在、单击通过按钮不存在；按住动作本身未点 |
 | Claude Code Linux/macOS 安装器 | 待验 | 只在 Windows 真机跑了安装、代批、回退和还原 |
-| Claude Code“本机永远允许”按钮真实 UIA 点击 | 待验 | DOM/截图确认按钮存在；反证用假 Core 直接回 `scope: always`，没有真实点按 |
+| Claude Code“本机永远允许”按钮真实 UIA 点击 | 已验（Windows） | Vite 1420 + release Tauri 外壳，InvokePattern 真点按钮，hook 走 `scope: always` 并写回精确规则 |
 | 浏览器下载失败真机事件 | 待验 | `interrupted` 翻译有单测；真机只跑了进度与完成 |
 | 品牌版 Chrome `--load-extension` | 已验不可用（158.0.8127.37） | 真机测试改用 Chrome for Testing 158.0.8127.88 + 独立 profile |
 

@@ -1,0 +1,40 @@
+window name=Floating rect=1220,16,786,535
+ui type=ControlType.Pane name= id= rect=1,233,18,760,520
+ui type=ControlType.Pane name=Floating 信息岛 id= rect=1,233,18,760,520
+ui type=ControlType.Pane name= id= rect=1,233,18,1,024,1,024
+ui type=ControlType.Pane name=Floating 信息岛 - Web 内容 id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Pane name= id= rect=1,234,18,760,520
+ui type=ControlType.Document name=Floating 信息岛 id=RootWebArea rect=1,234,18,760,520
+ui type=ControlType.Group name= id= rect=1,339,50,520,104
+ui type=ControlType.Button name=展开列表 id= rect=1,353,64,100,76
+ui type=ControlType.Group name= id= rect=1,468,85,31,34
+ui type=ControlType.Text name=待批 id= rect=1,793,89,44,26
+ui type=ControlType.Group name= id= rect=1,133,204,692,37
+ui type=ControlType.Text name=其他 id= rect=1,133,208,44,29
+ui type=ControlType.Text name= ·  id= rect=1,177,208,19,29
+ui type=ControlType.Text name=Claude Code id= rect=1,195,208,135,29
+ui type=ControlType.Text name=详情 id= rect=1,767,208,44,29
+ui type=ControlType.Text name=Claude Code asks: printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt id= rect=1,133,261,692,84
+ui type=ControlType.Text name=Tool: Bash id= rect=1,133,353,106,29
+ui type=ControlType.List name= id= rect=1,133,402,692,103
+ui type=ControlType.ListItem name=tool id= rect=1,133,402,144,29
+ui type=ControlType.Text name=tool id= rect=1,133,402,42,29
+ui type=ControlType.Text name=Bash id= rect=1,293,403,44,22
+ui type=ControlType.ListItem name=command id= rect=1,133,439,144,29
+ui type=ControlType.Text name=command id= rect=1,133,439,107,29
+ui type=ControlType.Text name=printf CLAUDE_UIA_ALWAYS_OK > uia-always.txt id= rect=1,293,440,484,22
+ui type=ControlType.ListItem name=cwd id= rect=1,133,476,144,29
+ui type=ControlType.Text name=cwd id= rect=1,133,476,43,29
+ui type=ControlType.Text name=C:\Users\35015\AppData\Local\Temp\floating-uia-permanent-98082137\work id= rect=1,293,477,528,22
+ui type=ControlType.Text name=命中规则： id= rect=1,133,521,100,26
+ui type=ControlType.Text name=PermissionRequest(Bash) → ask id= rect=1,233,521,302,26
+ui type=ControlType.Group name= id= rect=1,133,571,692,148
+ui type=ControlType.Button name=允许一次 id= rect=1,133,571,198,67
+ui type=ControlType.Button name=本会话允许 id= rect=1,344,571,222,67
+ui type=ControlType.Button name=本机永远允许 id= rect=1,579,571,246,67
+ui type=ControlType.Button name=拒绝 id= rect=1,133,652,518,67
+ui type=ControlType.Button name=打开源窗口 id= rect=1,665,652,160,67
+ui type=ControlType.Pane name= id= rect=∞,∞,-∞,-∞

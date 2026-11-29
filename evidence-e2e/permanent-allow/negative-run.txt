@@ -1,0 +1,36 @@
+2026-11-29T11:58:19.138Z INSTALL SKIP backup: settings file absent path=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\claude-config\settings.json
+2026-11-29T11:58:19.160Z INSTALL INSTALLED events=8 settings=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\claude-config\settings.json sha256=0b89cc6b3a812fd6042ecc32856608334ef2e52ab41ed59672230447b190922a
+2026-11-29T11:58:19.164Z FAKE_CORE listening=\\.\pipe\floating-permanent-69b0fc6a
+2026-11-29T11:58:19.169Z RUN1 cwd=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work C:\Users\35015\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe "-p" "--permission-mode" "default" "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent.txt. Then report the raw output."
+2026-11-29T11:58:21.116Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-SessionStart-f179cab9-dd9b-491b-a837-89519511ec08 approval=false
+2026-11-29T11:58:21.651Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-UserPromptSubmit-6d636093-9593-4c9f-9fc4-50996139b84e approval=false
+2026-11-29T11:58:25.661Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-PreToolUse-call_46816db126cd4c64b8dd1254 approval=false
+2026-11-29T11:58:26.347Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-PermissionRequest-69add769-01a1-42c8-b196-6150dcc77ef8 approval=true
+2026-11-29T11:58:26.348Z CORE replied scope=always suggestions="PermissionRequest(Bash) → ask"
+2026-11-29T11:58:28.600Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-PostToolUse-call_46816db126cd4c64b8dd1254 approval=false
+2026-11-29T11:58:31.921Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-PreToolUse-call_1ebd993f96e04ca6b5be78a5 approval=false
+2026-11-29T11:58:32.612Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-PostToolUse-call_1ebd993f96e04ca6b5be78a5 approval=false
+2026-11-29T11:58:35.197Z CORE received id=cc-622897d5-bf68-4cd2-84b0-670665f50719-Stop-47735ffe-ad85-4cc9-b75b-d748e8e15d28 approval=false
+2026-11-29T11:58:35.291Z RUN1 exit=0 stdout_bytes=459 stderr_bytes=81 permission_requests=1
+2026-11-29T11:58:35.296Z SETTINGS path=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work\.claude\settings.local.json bytes=134 sha256=aaf2f7c2f4d1aea32f41eda0b88d5ff8db6bebd30fa4c26cb31e8ae33ada4476
+2026-11-29T11:58:35.297Z SETTINGS allow=["Bash(printf CLAUDE_PERMANENT_OK > permanent.txt)","Edit(permanent.txt)"]
+2026-11-29T11:58:35.300Z RUN2 cwd=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work C:\Users\35015\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe "-p" "--permission-mode" "default" "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent.txt. Then report the raw output."
+2026-11-29T11:58:36.762Z CORE received id=cc-18fcc714-ac86-497f-8ba6-9a8492d31c4b-SessionStart-ea98d46d-4922-4567-a0e5-c72e2e70a4f2 approval=false
+2026-11-29T11:58:37.402Z CORE received id=cc-18fcc714-ac86-497f-8ba6-9a8492d31c4b-UserPromptSubmit-e14ce7e0-10c7-4d94-ba67-9f62721138f8 approval=false
+2026-11-29T11:58:39.681Z CORE received id=cc-18fcc714-ac86-497f-8ba6-9a8492d31c4b-PreToolUse-call_00_ET_RzUKBuapBoLfIOefyATM8937 approval=false
+2026-11-29T11:58:42.109Z CORE received id=cc-18fcc714-ac86-497f-8ba6-9a8492d31c4b-PostToolUse-call_00_ET_RzUKBuapBoLfIOefyATM8937 approval=false
+2026-11-29T11:58:44.606Z CORE received id=cc-18fcc714-ac86-497f-8ba6-9a8492d31c4b-Stop-864b1cbe-be78-4516-b692-4ec835097fb7 approval=false
+2026-11-29T11:58:44.698Z RUN2 exit=0 stdout_bytes=315 stderr_bytes=81 permission_requests=0
+2026-11-29T11:58:44.699Z PASS second run reused ["Bash(printf CLAUDE_PERMANENT_OK > permanent.txt)","Edit(permanent.txt)"]; permanent.txt bytes=19
+2026-11-29T11:58:44.701Z RUN3 cwd=C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a\work C:\Users\35015\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe "-p" "--permission-mode" "default" "Use the Bash tool to run exactly: printf CLAUDE_PERMANENT_OK > permanent2.txt. Then report the raw output."
+2026-11-29T11:58:46.335Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-SessionStart-4120070f-7e3d-490e-b9d9-db358e8e525e approval=false
+2026-11-29T11:58:46.904Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-UserPromptSubmit-af85e454-6dad-4812-bd46-dc9c34ec7c61 approval=false
+2026-11-29T11:58:49.512Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-PreToolUse-call_00_LKVl2PVYct9FlQVqcmLy1395 approval=false
+2026-11-29T11:58:50.073Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-PermissionRequest-0c3aec57-7061-4e1e-ac1f-6436f3725e8d approval=true
+2026-11-29T11:58:50.075Z CORE replied scope=once suggestions="PermissionRequest(Bash) → ask"
+2026-11-29T11:58:52.309Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-PostToolUse-call_00_LKVl2PVYct9FlQVqcmLy1395 approval=false
+2026-11-29T11:58:54.459Z CORE received id=cc-b9045561-cc3a-438a-a0f2-fd07b2e84580-Stop-c457810e-d606-4e11-a20c-c1c3bc7e0f90 approval=false
+2026-11-29T11:58:54.537Z RUN3 exit=0 stdout_bytes=143 stderr_bytes=81 permission_requests=1
+2026-11-29T11:58:54.538Z PASS negative run asked once for printf CLAUDE_PERMANENT_OK > permanent2.txt; rules stayed exact
+2026-11-29T11:58:54.539Z ROOT C:\Users\35015\AppData\Local\Temp\floating-permanent-69b0fc6a (isolated; no user ~/.claude was modified)
+EXIT=0

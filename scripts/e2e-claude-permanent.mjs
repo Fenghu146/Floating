@@ -17,7 +17,7 @@ const logPath = path.join(evidenceDir, `native-${id}.log`);
 const settingsPath = path.join(configDir, "settings.json");
 const pipe = `\\\\.\\pipe\\floating-permanent-${id}`;
 const command = "printf CLAUDE_PERMANENT_OK > permanent.txt";
-const prompt = `Use the Bash tool to run exactly: ${command}. Then report the raw output.`;
+const otherCommand = "printf CLAUDE_PERMANENT_OK > permanent2.txt";
 
 mkdirSync(evidenceDir, { recursive: true });
 mkdirSync(configDir, { recursive: true });
@@ -102,7 +102,8 @@ async function listen() {
   });
 }
 
-function runClaude(run) {
+function runClaude(run, targetCommand = command) {
+  const prompt = `Use the Bash tool to run exactly: ${targetCommand}. Then report the raw output.`;
   const args = ["-p", "--permission-mode", "default", prompt];
   const userSettings = JSON.parse(
     readFileSync(path.join(os.homedir(), ".claude", "settings.json"), "utf8"),
@@ -192,6 +193,14 @@ async function main() {
   const content = readFileSync(artifact);
   assert(content.toString("utf8").trim() === "CLAUDE_PERMANENT_OK", "permanent.txt content matches");
   log(`PASS second run reused ${JSON.stringify(expected)}; permanent.txt bytes=${content.length}`);
+
+  state.permissionRequests = 0;
+  state.scope = "once";
+  const third = await runClaude(3, otherCommand);
+  assert(third.code === 0, "negative claude run exits 0");
+  assert(state.permissionRequests === 1, "same-prefix command with a different argument still asks");
+  assert(!allow.some((rule) => rule.includes("permanent2.txt")), "no rule was written for the negative command");
+  log(`PASS negative run asked once for ${otherCommand}; rules stayed exact`);
   log(`ROOT ${root} (isolated; no user ~/.claude was modified)`);
 }
 
