@@ -92,6 +92,11 @@ button {
   background: rgba(255, 255, 255, 0.045);
 }
 
+.zone.compact.idle-dot {
+  padding: 5px 4px;
+  background: transparent;
+}
+
 .zone-head {
   display: flex;
   align-items: center;

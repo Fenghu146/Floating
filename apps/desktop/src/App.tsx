@@ -87,13 +87,13 @@ function HoldButton({ onConfirm }: { onConfirm: () => void }) {
 
 function ZoneChip({ zone, expanded }: { zone: ZoneSnapshot; expanded: boolean }) {
   const lines = expanded ? zone.lines.slice(0, 2) : [];
+  const idleDot = !expanded && zone.count === 0;
   return (
-    <div className={`zone ${zone.status} ${expanded ? "expanded" : "compact"}`} data-zone={zone.zone}>
+    <div className={`zone ${zone.status} ${expanded ? "expanded" : "compact"} ${idleDot ? "idle-dot" : ""}`} data-zone={zone.zone} title={`${ZONE_LABEL[zone.zone]} · ${STATUS_LABEL[zone.status]}`}>
       <div className="zone-head">
         <span className="status-dot" />
-        <span className="zone-name">{ZONE_LABEL[zone.zone]}</span>
+        {!idleDot && <span className="zone-name">{ZONE_LABEL[zone.zone]}</span>}
         {zone.count > 0 && <span className="count">{zone.count}</span>}
-        {!expanded && zone.count === 0 && <span className="zone-label">{STATUS_LABEL[zone.status]}</span>}
       </div>
       {expanded && (
         <div className="zone-lines">
@@ -210,6 +210,16 @@ export default function App() {
     }));
   }, [command, inTauri]);
 
+  const onToggle = useCallback(() => {
+    if (inTauri) {
+      command(snapshot.display === "list" ? "collapse" : "expand");
+      return;
+    }
+    setSnapshot((current) => current.display === "list"
+      ? { ...current, display: "collapsed", detailLevel: "l0" }
+      : { ...current, display: "list", detailLevel: "l1" });
+  }, [command, inTauri, snapshot.display]);
+
   const onOpen = useCallback((source: string) => command("open_source", { source }), [command]);
   const expanded = snapshot.display === "list";
   const visibleZones = snapshot.zones.slice(0, snapshot.visibleZoneCount ?? 3);
@@ -222,7 +232,7 @@ export default function App() {
         <button
           type="button"
           className="brand"
-          onClick={() => command(expanded ? "collapse" : "expand")}
+          onClick={onToggle}
           aria-label={expanded ? "收起列表" : "展开列表"}
           data-testid="toggle-list"
         >
@@ -233,7 +243,11 @@ export default function App() {
           {visibleZones.map((zone) => <ZoneChip key={zone.zone} zone={zone} expanded={expanded} />)}
           {hidden > 0 && <span className="hidden-badge">+{hidden}</span>}
         </div>
-        <span className="state-label">{snapshot.suppressed ? "免打扰" : expanded ? "列表" : snapshot.display}</span>
+        {(expanded || snapshot.display === "blocking" || snapshot.suppressed) && (
+          <span className="state-label">
+            {snapshot.suppressed ? "免打扰" : expanded ? "列表" : "待批"}
+          </span>
+        )}
       </div>
       {expanded && (
         <div className="list-hint">L1 · 点“岛”收起，卡片显示详情</div>

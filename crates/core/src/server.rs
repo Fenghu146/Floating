@@ -15,6 +15,10 @@ pub fn now_millis() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as i64
 }
 
+pub fn now_us() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_micros() as i64
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ServerCommand {
     Ui(UiCommand),
@@ -27,6 +31,7 @@ struct Context {
     snapshots: broadcast::Sender<IslandSnapshot>,
     pending: Arc<Mutex<HashMap<String, oneshot::Sender<DecisionEnvelope>>>>,
     last_snapshot: Arc<Mutex<String>>,
+    last_tick_us: Arc<Mutex<i64>>,
     auto_approve_fake: bool,
 }
 
@@ -67,6 +72,7 @@ impl CoreServer {
                 snapshots,
                 pending: Arc::new(Mutex::new(HashMap::new())),
                 last_snapshot: Arc::new(Mutex::new(String::new())),
+                last_tick_us: Arc::new(Mutex::new(now_us())),
                 auto_approve_fake: false,
             },
             commands,
@@ -188,6 +194,7 @@ async fn tick_loop(context: Context) {
     let mut ticker = tokio::time::interval(Duration::from_millis(200));
     loop {
         ticker.tick().await;
+        *context.last_tick_us.lock().await = now_us();
         context.state.lock().await.tick(now_millis());
         publish_if_changed(&context, false).await;
     }
@@ -213,6 +220,7 @@ where
         if line.trim().is_empty() {
             continue;
         }
+        let received_us = now_us();
         let event: IslandEvent = match serde_json::from_str(&line) {
             Ok(event) => event,
             Err(error) => {
@@ -256,7 +264,13 @@ where
         let timing = std::env::var_os("FLOATING_TIMING_LOG").is_some();
         publish_if_changed(&context, timing).await;
         if timing {
-            eprintln!("event_to_snapshot_us={}", (now_millis() - source_ts).saturating_mul(1000));
+            let published_us = now_us();
+            let tick_age_us = received_us.saturating_sub(*context.last_tick_us.lock().await);
+            eprintln!("core_received_us={received_us}");
+            eprintln!("snapshot_published_us={published_us}");
+            eprintln!("ingest_to_snapshot_us={}", published_us.saturating_sub(received_us));
+            eprintln!("source_ts_to_snapshot_us={}", (now_millis() - source_ts).saturating_mul(1000));
+            eprintln!("publish_trigger=ingest snapshot_push_interval_ms=200 last_tick_age_us={tick_age_us}");
         }
 
         let decision = if let Some(decision) = immediate {

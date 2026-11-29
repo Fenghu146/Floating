@@ -2,7 +2,7 @@
 
 自用桌面信息岛：把浏览器、Amp、Pi 与其他 AI 工具的进度和审批收进屏幕顶部一条常驻小岛。技术栈为 Tauri 2 + React + Rust，许可为 Apache-2.0。
 
-架构与验收边界见 [docs/design.md](docs/design.md)；当前实测数字、待验项与已知缺口见 [STATUS.md](STATUS.md)。
+架构与验收边界见 [docs/design.md](docs/design.md)；窗口层接口与跨线分工见 [docs/window-layer-interface.md](docs/window-layer-interface.md)；当前实测数字、待验项与已知缺口见 [STATUS.md](STATUS.md)。
 
 ## 三条约束
 
