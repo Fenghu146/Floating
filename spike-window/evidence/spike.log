@@ -1,0 +1,71 @@
+1795942188094 startup hwnd=0x310B42 scale_factor=2
+1795942188095 startup hwnd=0x310B42 exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942188096 after_noactivate hwnd=0x310B42 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942188096 after_topmost hwnd=0x310B42 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+=== restart withGlobalTauri=true ===
+1795942512700 startup hwnd=0x580AF0 scale_factor=2
+1795942512701 startup hwnd=0x580AF0 exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942512701 after_noactivate hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942512702 after_topmost hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942530770 button_click payload={"clicks":1}
+1795942566193 button_click payload={"clicks":2}
+1795942581995 pass_on hwnd=0x580AF0 exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942585166 button_click payload={"clicks":3}
+1795942628097 button_click payload={"clicks":4}
+1795942628616 button_click payload={"clicks":5}
+1795942628904 button_click payload={"clicks":6}
+1795942629449 pass_off hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942629906 pass_on hwnd=0x580AF0 exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942630480 move requested=(900, 400)
+1795942630483 move actual=PhysicalPosition { x: 900, y: 400 }
+1795942631499 move requested=(900, 400)
+1795942631501 move actual=PhysicalPosition { x: 900, y: 400 }
+1795942633401 move requested=(900, 400)
+1795942633404 move actual=PhysicalPosition { x: 900, y: 400 }
+1795942633873 pass_off hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942634232 button_click payload={"clicks":7}
+1795942634690 pass_on hwnd=0x580AF0 exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942635147 move requested=(900, 400)
+1795942635149 move actual=PhysicalPosition { x: 900, y: 400 }
+1795942635506 pass_off hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942635865 move requested=(900, 400)
+1795942635866 move actual=PhysicalPosition { x: 900, y: 400 }
+1795942636313 button_click payload={"clicks":8}
+1795942636584 button_click payload={"clicks":9}
+1795942636769 button_click payload={"clicks":10}
+1795942636951 button_click payload={"clicks":11}
+1795942637136 button_click payload={"clicks":12}
+1795942639426 pass_on hwnd=0x580AF0 exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942640370 pass_off hwnd=0x580AF0 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+=== restart with WM_NCHITTEST subclass ===
+1795942694155 startup hwnd=0x1610BC scale_factor=2
+1795942694156 startup hwnd=0x1610BC exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942694156 after_noactivate hwnd=0x1610BC exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942694157 after_topmost hwnd=0x1610BC exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942694157 wndproc subclass installed for WM_NCHITTEST click-through
+1795942703721 button_click payload={"clicks":1}
+1795942717802 pass_on hwnd=0x1610BC exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942721474 button_click payload={"clicks":2}
+=== restart with child-window subclass ===
+1795942827459 startup hwnd=0x90AB2 scale_factor=2
+1795942827460 startup hwnd=0x90AB2 exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942827460 after_noactivate hwnd=0x90AB2 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942827461 after_topmost hwnd=0x90AB2 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942828962 wndproc subclass installed on 3 windows (root + descendants)
+1795942838419 button_click payload={"clicks":1}
+1795942844601 pass_on hwnd=0x90AB2 exstyle=0x80401B8 transparent=true noactivate=true toolwindow=true layered=false topmost=true
+1795942847947 button_click payload={"clicks":2}
+=== restart with set_ignore_cursor_events ===
+1795942953551 startup hwnd=0x160756 scale_factor=2
+1795942953551 startup hwnd=0x160756 exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942953552 after_noactivate hwnd=0x160756 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942953552 after_topmost hwnd=0x160756 exstyle=0x8040198 transparent=false noactivate=true toolwindow=true layered=false topmost=true
+1795942955054 wndproc subclass installed on 3 windows (root + descendants)
+1795942965185 button_click payload={"clicks":1}
+1795942971451 set_ignore_cursor_events(true) result=Ok(())
+1795942971454 pass_on hwnd=0x160756 exstyle=0x80C0138 transparent=true noactivate=true toolwindow=false layered=true topmost=true
+1795942990582 set_ignore_cursor_events(false) result=Ok(())
+1795942990582 pass_off hwnd=0x160756 exstyle=0x8040118 transparent=false noactivate=true toolwindow=false layered=false topmost=true
+1795942994009 button_click payload={"clicks":2}
+1795943007309 move requested=(900, 400)
+1795943007312 move actual=PhysicalPosition { x: 900, y: 400 }

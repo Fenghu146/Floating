@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    body { color: #eaf6ff; font: 13px/1.2 "Segoe UI", sans-serif; }
+    #island {
+      box-sizing: border-box;
+      position: relative;
+      width: 372px; height: 96px;
+      border: 1px solid rgba(110, 231, 255, 0.9);
+      border-radius: 24px;
+      background: rgba(9, 18, 32, 0.78);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    .dot { position: absolute; left: 16px; top: 42px; width: 10px; height: 10px; border-radius: 50%; background: #ffb454; box-shadow: 0 0 12px #ffb454; }
+    .title { position: absolute; left: 34px; top: 36px; font-weight: 600; }
+    button { position: absolute; top: 30px; width: 62px; height: 32px; color: #eaf6ff; background: #1d3550; border: 1px solid #5fd0ff; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #265075; }
+    #click { left: 150px; }
+    #toggle { left: 220px; }
+    #move { left: 290px; }
+  </style>
+</head>
+<body>
+  <div id="island">
+    <span class="dot"></span>
+    <span class="title">Floating</span>
+    <button id="click">Click 0</button>
+    <button id="toggle">Pass OFF</button>
+    <button id="move">Move</button>
+  </div>
+  <script>
+    const { emit, listen } = window.__TAURI__.event;
+    let clicks = 0;
+    document.getElementById('click').addEventListener('click', async () => {
+      clicks += 1;
+      document.getElementById('click').textContent = 'Click ' + clicks;
+      await emit('spike-click', { clicks });
+    });
+    document.getElementById('toggle').addEventListener('click', () => emit('spike-toggle'));
+    document.getElementById('move').addEventListener('click', () => emit('spike-move', '900,400'));
+    listen('spike-state', (event) => {
+      document.getElementById('toggle').textContent = event.payload === 'on' ? 'Pass ON' : 'Pass OFF';
+    });
+  </script>
+</body>
+</html>

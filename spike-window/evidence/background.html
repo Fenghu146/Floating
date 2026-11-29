@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BG_CLICK_0</title>
+  <style>
+    html, body { margin: 0; height: 100%; font: 28px "Segoe UI", sans-serif; color: #fff; }
+    body { background: repeating-linear-gradient(90deg, #d7191c 0 120px, #1a9641 120px 240px, #2c7fb8 240px 360px); }
+    #pad { padding: 20px; text-shadow: 2px 2px 0 #000; }
+  </style>
+</head>
+<body>
+  <div id="pad">BACKGROUND WINDOW — CLICK ANYWHERE<br />title counts clicks</div>
+  <script>
+    let n = 0;
+    document.body.addEventListener('click', () => { n += 1; document.title = 'BG_CLICK_' + n; });
+  </script>
+</body>
+</html>

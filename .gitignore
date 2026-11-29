@@ -1,0 +1,13 @@
+# Build output is kept in D:\Amp\targets\floating, outside this checkout.
+/target/
+/node_modules/
+spike-window/src-tauri/target/
+spike-window/src-tauri/gen/
+
+# Full-screen captures include unrelated local windows; only cropped island shots are committed.
+spike-window/evidence/01-transparent-topmost.png
+spike-window/evidence/01-crop.png
+spike-window/evidence/02-dpi-aware.png
+spike-window/evidence/03-after-click.png
+spike-window/evidence/04-uia-click.png
+spike-window/evidence/05-after-move.png
