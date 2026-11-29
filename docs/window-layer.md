@@ -19,12 +19,14 @@ protocol and React rendering stay with the other workstream.
   `\\.\pipe\floating-<USERNAME>`. On this machine it is
   `\\.\pipe\floating-35015`.
 
-## macOS (implemented, not verified here)
+## macOS (尽力实现、未验证)
 
-`apply_noactivate` asks the NSWindow not to become key, joins all Spaces and
-raises the window level. This is best-effort: Tauri creates an `NSWindow`, not
-an `NSPanel`. True `nonactivatingPanel` behaviour and safe-area avoidance need
-a custom panel/AppKit layer and a real Mac to verify.
+`apply_noactivate` asks the Tauri-owned `NSWindow` not to become key, joins all
+Spaces and raises the window level. This is **尽力实现、未验证**: Tauri creates
+an `NSWindow`, not an `NSPanel`. A real `NSPanel` with `nonactivatingPanel`
+does not become key by design and can be configured for cross-Space behaviour;
+we only set flags on an existing window. Safe-area/刘海避让 is not implemented
+at all. Both need a real Mac to verify.
 
 ## Contract for the React workstream
 
@@ -43,6 +45,5 @@ a custom panel/AppKit layer and a real Mac to verify.
   value again. Changing it needs an interactive sign-out, so this remains
   "single-screen scaling: unverified". True dual-monitor scaling is also
   unverified (only one display exists on this machine).
-- `island-core` needs `--features tokio/io-util` when built with Cargo directly
-  on Windows; `crates/core/Cargo.toml` does not list that feature. This is left
-  for the Core workstream to fix.
+- `crates/core/Cargo.toml` now includes tokio's `io-util` feature, so
+  `island-core` builds on Windows without extra Cargo flags.

@@ -44,7 +44,11 @@ function decision(eventId: string): DecisionEnvelope {
 }
 
 async function serve(reply: (line: string) => string | null): Promise<string> {
-  const socketPath = path.join(os.tmpdir(), `floating-ts-${process.pid}-${servers.length}.sock`);
+  // Windows named pipes are the local transport there; Unix sockets cannot be
+  // created from a filesystem path on Windows.
+  const socketPath = process.platform === "win32"
+    ? `\\\\.\\pipe\\floating-ts-${process.pid}-${servers.length}`
+    : path.join(os.tmpdir(), `floating-ts-${process.pid}-${servers.length}.sock`);
   const server = net.createServer((socket) => {
     let buffer = "";
     socket.on("data", (chunk) => {

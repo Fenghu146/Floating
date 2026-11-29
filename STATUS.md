@@ -98,9 +98,9 @@ NOTE event_to_snapshot_us is ingest -> Core snapshot broadcast; final GPU paint 
 透明 + 置顶：PASS（evidence/06-transparent-topmost-crop.png，WS_EX_TOPMOST=true）
 不抢焦点：PASS（点击前后前台均为 chrome hwnd=0x60AAE pid=29764；岛按钮 click 事件落盘）
 点击穿透：PASS（Tauri set_ignore_cursor_events 后浏览器标题 BG_CLICK_0 -> BG_CLICK_1；单加 WS_EX_TRANSPARENT 无效）
-单屏定位：PASS（requested (900,400) -> physical rect 900,400 744x192；scale_factor=2，无拉伸）
-单屏切换缩放：未验证（GetDpiForMonitor 保持 192 DPI；注册表 LogPixels 改动未生效且已还原）
-真双屏不同缩放：未验证（本机只有 \\.\DISPLAY1，3200x2000 @192 DPI）
+单屏同 DPI：已验证（requested (900,400) -> physical rect 900,400 744x192；scale_factor=2，无拉伸）
+单屏切换缩放：待验（不为此交互式注销；注册表 LogPixels 改动未生效且已还原）
+真双屏：待验（本机只有 \\.\DISPLAY1，3200x2000 @192 DPI）
 Windows 命名管道 P95：508us，n=50，min=186us，median=299us，max=2356us；orb 假源 P95=535us
 ```
 
